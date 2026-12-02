@@ -1511,6 +1511,9 @@ html:not(.js) .hud-controls, html:not(.js) .hud-zero, html:not(.js) .hud-cmp { d
 .wc-hero--photo h1,
 .wc-hero--photo p.lead { text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
 .wc-hero--photo p.lead { color: #DDE3D8; max-width: 36em; }
+.wc-hero--photo p.lead a.wc-hero-link { color: #fff; font-weight: 600; text-decoration: underline 2px #7FB2E5; text-underline-offset: 4px; transition: color .15s; }
+.wc-hero--photo p.lead a.wc-hero-link:hover,
+.wc-hero--photo p.lead a.wc-hero-link:focus-visible { color: #7FB2E5; }
 .wc-hero--photo + section.flush { padding-top: 24px; }   /* room for the fade above the cards */
 
 /* Phones and tablets ------------------------------------------------------ */
