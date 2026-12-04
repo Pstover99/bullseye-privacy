@@ -134,6 +134,10 @@ PAGES = [
     ("app-update-history/index.html", "_pages/app-update-history.html", "../",
      "App Update History · Bullseye Ballistics",
      "What changed in each Bullseye Ballistics release, newest first."),
+    ("bullet-library/index.html", "_pages/bullet-library.html", "../",
+     "Bullet Library · Bullseye Ballistics",
+     "More than 700 match and hunting bullets inside the Bullseye Ballistics app. Search by "
+     "caliber, maker or weight, tap your bullet, and its BC, weight and length land in your load."),
     ("contact/index.html", "_pages/contact.html", "../",
      "Contact us · Bullseye Ballistics",
      "Contact Bullseye Ballistics for questions or support. Send a message, email or call. "
@@ -165,11 +169,11 @@ NAV = {
     "TRUING": "truing/", "HOOD": "under-the-hood/", "HITPROB": "hit-probability/", "COMPARISON": "comparison/",
     "SOLVER": "choosing-a-solver/", "OPEN": "open-ecosystem/", "GET": "get-the-app/",
     "CHRONO": "chrono/", "ADAPTIVEMV": "adaptive-mv/", "AUTOLOG": "auto-logging/",
-    "DATACAPTURE": "Ballistic-Data-Capture/",
+    "DATACAPTURE": "Ballistic-Data-Capture/", "BULLETLIB": "bullet-library/",
 }
 # The dropdowns, by the {{GROUP_...}} key: the group of the page you're on is marked too.
 NAV_GROUPS = {
-    "FEATURES": ["FEATURES", "SAGITTA", "SENSORS", "WIND", "EXTERNAL", "CHRONO", "ADAPTIVEMV", "AUTOLOG"],
+    "FEATURES": ["FEATURES", "SAGITTA", "SENSORS", "WIND", "EXTERNAL", "CHRONO", "ADAPTIVEMV", "BULLETLIB", "AUTOLOG"],
     "FIELD": ["HUNTING", "MATCHES", "LIVEWIND"],
     "HOOD": ["TRUING", "HOOD", "HITPROB", "LOADDEV", "DATACAPTURE"],
     "COMPARE": ["SOLVER", "OPEN", "COMPARISON"],
@@ -186,6 +190,7 @@ READING_ORDER = [
     ("sensors/", "Sensors", "Live velocity, wind and weather"),
     ("chrono/", "Chrono Live Feed", "Every shot's velocity, live"),
     ("adaptive-mv/", "Adaptive MV", "Solve with today's real velocity"),
+    ("bullet-library/", "Bullet Library", "700+ bullets, ready to pick"),
     ("auto-logging/", "Auto Logging", "Every shot logged the moment it's fired"),
     ("hunting/", "Hunting", "Hunting Zero and Hunt Mode"),
     ("matches/", "Matches", "From match book to first shot"),
