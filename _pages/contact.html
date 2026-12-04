@@ -1,0 +1,101 @@
+<section class="sp">
+  <div class="wrap">
+    <div class="label">Contact us</div>
+    <h1>Contact <span>Bullseye</span></h1>
+    <p class="sp-lead">Bullseye support is provided by Core Bridge, LLC., the company behind the app. Send us a message below, email us, or call. A real person reads every message.</p>
+
+    <div class="sp-grid">
+      <div class="panel sp-form-panel">
+        <h2>Send a message</h2>
+        <p class="sp-note">Tell us what happened and what you expected. The app version and your phone model help us reproduce a problem quickly.</p>
+
+        <div class="sp-msg sp-msg--ok" data-fs-success role="status">Thanks, your message is on its way. We'll reply to the email address you gave.</div>
+        <div class="sp-msg sp-msg--err" data-fs-error="" role="alert"></div>
+
+        <form id="support-form" class="sp-form" action="https://formspree.io/f/xwlbeqno" method="POST">
+          <input type="hidden" name="_subject" value="Bullseye support request">
+          <div class="sp-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="sp-row">
+            <div class="sp-field">
+              <label for="sp-name">Name</label>
+              <input id="sp-name" name="name" type="text" autocomplete="name" required data-fs-field>
+              <span class="sp-err" data-fs-error="name"></span>
+            </div>
+            <div class="sp-field">
+              <label for="sp-email">Email</label>
+              <input id="sp-email" name="email" type="email" autocomplete="email" required data-fs-field>
+              <span class="sp-err" data-fs-error="email"></span>
+            </div>
+          </div>
+
+          <div class="sp-row">
+            <div class="sp-field">
+              <label for="sp-version">App version <small>optional</small></label>
+              <input id="sp-version" name="app_version" type="text" placeholder="e.g. 1.3.12" data-fs-field>
+              <span class="sp-err" data-fs-error="app_version"></span>
+            </div>
+            <div class="sp-field">
+              <label for="sp-device">Phone and OS <small>optional</small></label>
+              <input id="sp-device" name="device_os" type="text" placeholder="e.g. Pixel 8, Android 15" data-fs-field>
+              <span class="sp-err" data-fs-error="device_os"></span>
+            </div>
+          </div>
+
+          <div class="sp-field">
+            <label for="sp-topic">Topic</label>
+            <select id="sp-topic" name="topic" required data-fs-field>
+              <option value="" selected disabled>Choose a topic</option>
+              <option>Problem or bug in the app</option>
+              <option>Sensors and Bluetooth (wind meters, weather, chronograph)</option>
+              <option>Wind Corridor</option>
+              <option>External Display</option>
+              <option>Sagitta Ballistics AI</option>
+              <option>Account and backup</option>
+              <option>Purchase or subscription</option>
+              <option>Feature request</option>
+              <option>Something else</option>
+            </select>
+            <span class="sp-err" data-fs-error="topic"></span>
+          </div>
+
+          <div class="sp-field">
+            <label for="sp-message">Message</label>
+            <textarea id="sp-message" name="message" rows="7" required data-fs-field></textarea>
+            <span class="sp-err" data-fs-error="message"></span>
+          </div>
+
+          <button class="btn sp-submit" type="submit" data-fs-submit-btn>Send message</button>
+        </form>
+      </div>
+
+      <aside class="sp-aside" aria-label="Other ways to reach us">
+        <div class="panel">
+          <div class="label">Email</div>
+          <p class="sp-big sp-email"><a class="mail" href="mailto:info@BullsEyeBallisticsCalculator.com">info@BullsEyeBallisticsCalculator.com</a></p>
+          <p>Write to us any time. Include your app version and phone model if you can.</p>
+        </div>
+        <div class="panel">
+          <div class="label">Phone</div>
+          <p class="sp-big"><a class="mail" href="tel:+15715822315">(571) 582-2315</a></p>
+          <p>Bullseye support is provided by Core Bridge, LLC., the company behind the app.</p>
+        </div>
+        <div class="panel">
+          <div class="label">Self help</div>
+          <ul class="sp-links">
+            <li><a href="{{ROOT}}assets/docs/bullseye-ballistics-user-guide.pdf" target="_blank" rel="noopener">User Guide (PDF)</a></li>
+            <li><a href="{{ROOT}}app-update-history/">App Update History</a></li>
+            <li><a href="{{ROOT}}delete-account/">Delete your account</a></li>
+            <li><a href="{{ROOT}}privacy/">Privacy policy</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#support-form', formId: 'xwlbeqno', useDefaultStyles: false });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1.1.5/dist/global.js" defer></script>

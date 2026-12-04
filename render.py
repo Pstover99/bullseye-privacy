@@ -134,6 +134,10 @@ PAGES = [
     ("app-update-history/index.html", "_pages/app-update-history.html", "../",
      "App Update History · Bullseye Ballistics",
      "What changed in each Bullseye Ballistics release, newest first."),
+    ("contact/index.html", "_pages/contact.html", "../",
+     "Contact us · Bullseye Ballistics",
+     "Contact Bullseye Ballistics for questions or support. Send a message, email or call. "
+     "Support is provided by Core Bridge, LLC., the company behind the app."),
     ("privacy/index.html", "PRIVACY_POLICY.md", "../",
      "Privacy policy · Bullseye Ballistics",
      "What Bullseye Ballistics accesses on your phone, what an optional backup contains, and how "
