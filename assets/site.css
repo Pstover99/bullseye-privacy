@@ -3081,3 +3081,29 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 /* The support email stays on one line: its size follows the panel's width (22.5em of monospace fits the 37-character address). */
 .sp-aside .panel:has(.sp-email) { container-type: inline-size; }
 .sp-aside .panel p.sp-email { font-size: min(0.95rem, calc(100cqw / 22.5)); white-space: nowrap; }
+
+/* Bullet Library hero: Sean's range photo fills the right side, fading into a dark ground behind the title (as on Adaptive MV). Dark in both themes. */
+.paper.bl { padding-top: 0; }
+.bl .bl-hero {
+  --fg: #ECF0E8; --muted: #C9D0C3; --accent: #7FB2E5; --accent-soft: rgba(127,178,229,.16); --flag: #E8B931;
+  position: relative; isolation: isolate; color: var(--fg); background: #101311; margin-bottom: 48px; padding-block: 80px 64px;
+}
+.bl .bl-hero .wrap { max-width: 1080px; }
+.bl .bl-hero::before {
+  content: ""; position: absolute; inset: 0 0 0 46%; z-index: -1;
+  background-repeat: no-repeat; background-size: 100% 100%, cover; background-position: 0 0, 0% 40%;
+  background-image: linear-gradient(90deg, rgba(16,19,17,1) 0%, rgba(16,19,17,0.96) 4%, rgba(16,19,17,0.85) 8%, rgba(16,19,17,0.66) 12%, rgba(16,19,17,0.44) 16%, rgba(16,19,17,0.23) 20%, rgba(16,19,17,0.07) 24%, rgba(16,19,17,0) 28%), url("img/bl-hero-bg-1500.jpg");
+  background-image: linear-gradient(90deg, rgba(16,19,17,1) 0%, rgba(16,19,17,0.96) 4%, rgba(16,19,17,0.85) 8%, rgba(16,19,17,0.66) 12%, rgba(16,19,17,0.44) 16%, rgba(16,19,17,0.23) 20%, rgba(16,19,17,0.07) 24%, rgba(16,19,17,0) 28%),
+    image-set(url("img/bl-hero-bg-1500.webp") type("image/webp"), url("img/bl-hero-bg-1500.jpg") type("image/jpeg"));
+}
+.paper.bl .bl-hero h1 { font: 700 clamp(2.6rem, 6.4vw, 4.6rem)/0.95 var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; margin: 14px 0 22px; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+.paper.bl .bl-hero .bl-lede { max-width: 500px; color: #D6DCD0; font-size: 1.125rem; margin: 0; }
+@media (max-width: 1100px) {
+  .bl .bl-hero { padding-block: 64px 48px; }
+  .bl .bl-hero::before {
+    inset: 0; background-position: 0 0, 30% 40%;
+    background-image: linear-gradient(180deg, rgba(16,19,17,.55) 0%, rgba(16,19,17,.75) 45%, rgba(16,19,17,.9) 100%), url("img/bl-hero-bg-900.jpg");
+    background-image: linear-gradient(180deg, rgba(16,19,17,.55) 0%, rgba(16,19,17,.75) 45%, rgba(16,19,17,.9) 100%),
+      image-set(url("img/bl-hero-bg-900.webp") type("image/webp"), url("img/bl-hero-bg-900.jpg") type("image/jpeg"));
+  }
+}
