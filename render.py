@@ -78,7 +78,7 @@ PAGES = [
     ("adaptive-mv/index.html", "_pages/adaptive-mv.html", "../",
      "Adaptive MV · Bullseye Ballistics",
      "With a chronograph connected, Bullseye Ballistics compares each reading to your load's MV. "
-     "After ten readings it solves with the speed your rifle is actually shooting today, and keeps "
+     "After ten readings it solves with the velocity your rifle is currently shooting, and keeps "
      "adjusting as the day goes on."),
     ("auto-logging/index.html", "_pages/auto-logging.html", "../",
      "Auto Logging · Bullseye Ballistics",
@@ -189,7 +189,7 @@ READING_ORDER = [
     ("external-display/", "External display", "Your solution on the rifle"),
     ("sensors/", "Sensors", "Live velocity, wind and weather"),
     ("chrono/", "Chrono Live Feed", "Every shot's velocity, live"),
-    ("adaptive-mv/", "Adaptive MV", "Solve with today's real velocity"),
+    ("adaptive-mv/", "Adaptive MV", "Solve with your current velocity"),
     ("bullet-library/", "Bullet Library", "700+ bullets, ready to pick"),
     ("auto-logging/", "Auto Logging", "Every shot logged the moment it's fired"),
     ("hunting/", "Hunting", "Hunting Zero and Hunt Mode"),

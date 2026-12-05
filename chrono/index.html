@@ -44,7 +44,7 @@
           <a href="../external-display/"><b>External display</b><span>Your solution on the rifle</span></a>
           <a href="../sensors/"><b>Sensors</b><span>Live velocity, wind and weather</span></a>
           <a href="../chrono/" aria-current="page"><b>Chrono Live Feed</b><span>Every shot's velocity, live</span></a>
-          <a href="../adaptive-mv/"><b>Adaptive MV</b><span>Solve with today's real velocity</span></a>
+          <a href="../adaptive-mv/"><b>Adaptive MV</b><span>Solve with your current velocity</span></a>
           <a href="../bullet-library/"><b>Bullet Library</b><span>700+ bullets, ready to pick</span></a>
           <a href="../auto-logging/"><b>Auto Logging</b><span>Every shot logged the moment it's fired</span></a>
         </div>
@@ -165,8 +165,8 @@
   <div class="ch-cards ch-four">
     <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">MORNING TO AFTERNOON</div><h3>Ammo that warms up</h3><p>Your temperature table predicts how the load should change as it heats up in the sun. Adaptive MV checks that prediction against the chrono and corrects what the table misses, shot by shot.</p></div></div>
     <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">NEW LOT</div><h3>Same recipe, new components</h3><p>A new lot of powder or primers can move a load's speed. Instead of a separate chrono session before you trust your dope again, your first 10 rounds of the day put the solver back on.</p></div></div>
-    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">BARREL LIFE</div><h3>A barrel that's slowing down</h3><p>Velocity falls as a barrel wears. Each reading is compared with what the load should do at that barrel's round count, so today's real speed takes over wherever the trend runs out.</p></div></div>
-    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">MATCH DAY</div><h3>Stage one to the last stage</h3><p>Shoot your warm-up and first stage over the chrono. From then on you're dialing today's speed, not last month's, without stopping to true your dope.</p></div></div>
+    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">BARREL LIFE</div><h3>A barrel that's slowing down</h3><p>Velocity falls as a barrel wears. Each reading is compared with what the load should do at that barrel's round count, so the velocity your rifle is currently shooting takes over wherever the trend runs out.</p></div></div>
+    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">MATCH DAY</div><h3>Stage one to the last stage</h3><p>Shoot your warm-up and first stage over the chrono. From then on you're dialing your current velocity, not last month's, without stopping to true your dope.</p></div></div>
   </div>
 
   <h3 style="margin-top:56px">The math, in plain terms</h3>
@@ -212,7 +212,7 @@
     <div>
       <h3>Always know what you're dialing</h3>
       <p>The MV chip makes the state impossible to miss: plain when it's off, amber while it collects, orange when the adaptive value is in your solution, and dimmed and marked <i>held</i> if the chrono disconnects, so it keeps the last result rather than jumping back mid-string. A new string starts fresh.</p>
-      <p>Tap the chip to see every reading behind the number, which ones were left out and why, and how far today's speed is from your load's MV. If today's number looks right, save it as the load's MV or as a velocity check in one tap.</p>
+      <p>Tap the chip to see every reading behind the number, which ones were left out and why, and how far your current velocity is from your load's MV. If that number looks right, save it as the load's MV or as a velocity check in one tap.</p>
     </div>
     <figure><div class="ch-ph" role="img" aria-label="Placeholder: Target Solution after the 10th chrono shot: the orange Adaptive MV chip, ±N vs MV"><span class="ch-ph-k">SCREEN TO CAPTURE · P2</span><span class="ch-ph-t">Target Solution after the 10th chrono shot: the orange Adaptive MV chip, ±N vs MV</span><span class="ch-ph-s">Next live-fire test</span></div><figcaption>Orange means the adaptive MV is in your solution.</figcaption></figure>
   </div>
@@ -280,7 +280,7 @@
     <p class="ch-muted" style="margin:0 0 24px;max-width:720px">Chrono paired and Adaptive MV on, just before the first shot of the string.</p>
     <div class="ch-anat-g">
       <figure class="ch-anat-fig"><div class="ch-shot"><img src="../assets/img/chrono-solution-callouts.webp" width="680" height="1457" loading="lazy" decoding="async" alt="Bullseye Solution screen at 1024 yd with numbered callouts: holds, live wind, the MV chip waiting 0 of 10, the open space for your own chips, the chrono string line, and Hit and Miss"></div></figure>
-      <ol class="ch-anat-l"><li ><span class="ch-amk">1</span><div><b>Elevation and windage</b><p>Dialed with the muzzle velocity on the MV chip. Once Adaptive MV is live, that's the speed your rifle is shooting today, not the load's book number.</p></div></li><li ><span class="ch-amk">2</span><div><b>Live wind</b><p>The wind meter is streaming. Windage follows it, and every logged shot stamps the wind at that instant.</p></div></li><li class="ch-or"><span class="ch-amk ch-or">3</span><div><b>MV chip · Adaptive MV (optional)</b><p>It's on and counting. Amber <span style="color:var(--ch-amber)">Waiting 0/10</span> means it's collecting warm-bore readings. At 10 it turns orange, <span style="color:var(--ch-orange)">Adaptive</span>, and the solver dials today's speed. Tap the chip to see every reading behind the number.</p></div></li><li class="ch-sp"><span class="ch-amk ch-sp">4</span><div><b>Your space</b><p>Free room for whatever you want on screen while you shoot. Pick and arrange it in Solver settings: the Chrono chip (last velocity, ±N, Avg, SD, ES), hit probability, Mach and more.</p></div></li><li ><span class="ch-amk">5</span><div><b>Chrono string line</b><p>The chrono is connected and waiting on you. Start a session on the chrono and every reading logs a shot to today's string, <i>Rangeday Nov 9</i>. The line then reads <span style="color:var(--ch-amber)">Shot 1 · call it</span>.</p></div></li><li ><span class="ch-amk">6</span><div><b>Hit and Miss</b><p>Call it by tap or <a href="../features/#voice">by voice</a>. The call lands on the chrono's shot instead of logging a new one.</p></div></li></ol>
+      <ol class="ch-anat-l"><li ><span class="ch-amk">1</span><div><b>Elevation and windage</b><p>Dialed with the muzzle velocity on the MV chip. Once Adaptive MV is live, that's the velocity your rifle is currently shooting, not the load's book number.</p></div></li><li ><span class="ch-amk">2</span><div><b>Live wind</b><p>The wind meter is streaming. Windage follows it, and every logged shot stamps the wind at that instant.</p></div></li><li class="ch-or"><span class="ch-amk ch-or">3</span><div><b>MV chip · Adaptive MV (optional)</b><p>It's on and counting. Amber <span style="color:var(--ch-amber)">Waiting 0/10</span> means it's collecting warm-bore readings. At 10 it turns orange, <span style="color:var(--ch-orange)">Adaptive</span>, and the solver dials your current velocity. Tap the chip to see every reading behind the number.</p></div></li><li class="ch-sp"><span class="ch-amk ch-sp">4</span><div><b>Your space</b><p>Free room for whatever you want on screen while you shoot. Pick and arrange it in Solver settings: the Chrono chip (last velocity, ±N, Avg, SD, ES), hit probability, Mach and more.</p></div></li><li ><span class="ch-amk">5</span><div><b>Chrono string line</b><p>The chrono is connected and waiting on you. Start a session on the chrono and every reading logs a shot to today's string, <i>Rangeday Nov 9</i>. The line then reads <span style="color:var(--ch-amber)">Shot 1 · call it</span>.</p></div></li><li ><span class="ch-amk">6</span><div><b>Hit and Miss</b><p>Call it by tap or <a href="../features/#voice">by voice</a>. The call lands on the chrono's shot instead of logging a new one.</p></div></li></ol>
     </div>
   </div>
 </div></section>
@@ -355,7 +355,7 @@
     </div></div><figcaption>A .22 at 40 yd: Mach 0.91 at the target.</figcaption></figure>
     <ol class="ch-anat-l">
       <li class="ch-sp"><span class="ch-amk ch-sp">1</span><div><b>The Mach chip</b><p>The solver shows the bullet's speed at the target as a Mach number, so you can see at a glance that this shot stays below the speed of sound: <span style="color:var(--ch-green)">0.91 · subsonic</span>. Add it to the Solution screen in Solver settings.</p></div></li>
-      <li><span class="ch-amk">2</span><div><b>The MV chip</b><p>1100 fps is the load's muzzle velocity, with Adaptive MV waiting on the chrono. After 10 readings it dials today's measured speed, subsonic or not.</p></div></li>
+      <li><span class="ch-amk">2</span><div><b>The MV chip</b><p>1100 fps is the load's muzzle velocity, with Adaptive MV waiting on the chrono. After 10 readings it dials the velocity your rifle is currently shooting, subsonic or not.</p></div></li>
       <li><span class="ch-amk ch-nomk">◎</span><div><b>The chrono: 65 to 5000 fps</b><p>The Athlon Rangecraft Velocity Pro is a Doppler radar, rated by Athlon from 65 to 5000 fps. No sky screens to shoot through, and slow rounds read as cleanly as fast ones.</p></div></li>
       <li><span class="ch-amk ch-nomk">✓</span><div><b>Tested at 1026 fps</b><p>We ran the full live-fire test on a Tikka T1x with Norma Tac-22. Live strings, velocity checks, imports, auto-logging and Adaptive MV all passed, exactly as on a centerfire rifle.</p></div></li>
     </ol>
@@ -430,7 +430,7 @@
 </div>
 <nav class="next-page" aria-label="Next page">
   <div class="wrap">
-    <a class="next-link" href="../adaptive-mv/"><span class="label">Next</span><b>Adaptive MV</b><span>Solve with today's real velocity</span></a>
+    <a class="next-link" href="../adaptive-mv/"><span class="label">Next</span><b>Adaptive MV</b><span>Solve with your current velocity</span></a>
   </div>
 </nav>
 </main>
