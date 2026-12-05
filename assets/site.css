@@ -3103,3 +3103,6 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
   .bl-summary { grid-template-columns: minmax(0, 1fr); }
   .bl-summary div:nth-child(2) { border-top: 1px solid var(--line); }
 }
+/* Bullet Library body: the same 1080px column as Adaptive MV, so the text starts at the same left edge as the hero. */
+.paper.bl .wrap { max-width: 1080px; }
+.paper.bl > .wrap > p:not(.bl-stats), .paper.bl > .wrap > ul, .paper.bl .bl-summary { max-width: 80ch; }
