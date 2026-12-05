@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=7b83ff538e">
+<link rel="stylesheet" href="../assets/site.css?v=299c81949e">
 <script src="../assets/site.js?v=7ecf365084" defer></script>
 </head>
 <body>
@@ -128,12 +128,12 @@
     <p class="ch-muted">Every feature uses the readings you already shoot. Nothing new to carry, nothing to set up after the first pairing. <b style="color:var(--ch-text)">All six lead to more accurate hold calculations, particularly Adaptive MV.</b></p>
   </div>
   <div class="ch-cards">
-    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">01</div><h3>Auto-logging</h3><p><a href="../auto-logging/">Auto-logging</a> instantly captures and logs 44 data points with every shot. On the Solution screen, every reading logs a shot with its measured velocity and the conditions at that moment. Call it by tap or <a href="../features/#voice">by voice</a>.</p></div></div>
-    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">02</div><h3>Adaptive muzzle velocity (optional)</h3><p>A recency-weighted rolling average of today's readings, each measured against what your load should do at that temperature and round count. Strays are rejected, the trend is kept, and the solver dials <a href="../adaptive-mv/">the speed your rifle is really shooting</a>.</p></div></div>
-    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">03</div><h3>Chrono mode</h3><p>A live string screen. Watch each reading, the shot count, low, high, average, SD and ES as you shoot, with a table listing every shot. Then save the string as a velocity check, a workup rung, or a brand new load.</p></div></div>
-    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">04</div><h3>Import from chrono</h3><p>Reads any string stored on the chronograph directly over Bluetooth. No exporting, no files, no cables. It lands in a velocity check with its date, after you untick the strays.</p></div></div>
-    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">05</div><h3>Import from shot log</h3><p>Turn a range day's logged shots into a velocity check, with the date, temperatures and barrel count filled in for you.</p></div></div>
-    <div class="ch-card ch-cut"><div class="ch-cut"><div class="ch-n">06</div><h3>Load development imports</h3><p>Fill charge and seating-depth rungs from the chrono or the shot log. One ladder string, split rung by rung.</p></div></div>
+    <div class="ch-card ch-cut"><div class="ch-cut"><h3>Auto-logging</h3><p><a href="../auto-logging/">Auto-logging</a> instantly captures and logs 44 data points with every shot. On the Solution screen, every reading logs a shot with its measured velocity and the conditions at that moment. Call it by tap or <a href="../features/#voice">by voice</a>.</p></div></div>
+    <div class="ch-card ch-cut"><div class="ch-cut"><h3>Adaptive muzzle velocity (optional)</h3><p>A recency-weighted rolling average of today's readings, each measured against what your load should do at that temperature and round count. Strays are rejected, the trend is kept, and the solver dials <a href="../adaptive-mv/">the speed your rifle is really shooting</a>.</p></div></div>
+    <div class="ch-card ch-cut"><div class="ch-cut"><h3>Chrono mode</h3><p>A live string screen. Watch each reading, the shot count, low, high, average, SD and ES as you shoot, with a table listing every shot. Then save the string as a velocity check, a workup rung, or a brand new load.</p></div></div>
+    <div class="ch-card ch-cut"><div class="ch-cut"><h3>Import from chrono</h3><p>Reads any string stored on the chronograph directly over Bluetooth. No exporting, no files, no cables. It lands in a velocity check with its date, after you untick the strays.</p></div></div>
+    <div class="ch-card ch-cut"><div class="ch-cut"><h3>Import from shot log</h3><p>Turn a range day's logged shots into a velocity check, with the date, temperatures and barrel count filled in for you.</p></div></div>
+    <div class="ch-card ch-cut"><div class="ch-cut"><h3>Load development imports</h3><p>Fill charge and seating-depth rungs from the chrono or the shot log. One ladder string, split rung by rung.</p></div></div>
   </div>
 </div></section>
 
@@ -172,11 +172,11 @@
   <h3 style="margin-top:56px">The math, in plain terms</h3>
   <p class="ch-intro" style="margin-top:8px">It isn't a simple average of your last 10 shots.</p>
   <div class="ch-math">
-    <ol class="ch-steps">
+    <ul class="ch-steps">
       <li><b>It works in gaps, not raw speeds.</b> For every reading, Bullseye works out what your load should have done for that shot's air and ammo temperature and that barrel round count. The gap is the difference. A string that warms up through the afternoon doesn't look like a change in speed, because the prediction moves with it.</li>
       <li><b>Newest counts most.</b> Weights halve every 4 shots (age 0 is the newest shot). The shot 4 back counts half as much as the newest, the shot 8 back a quarter. With a full window of 10, the newest 4 shots carry about 60% of the result and the oldest about 4%, so it follows a barrel that's heating or a load that's drifting.</li>
       <li><b>Strays are left out.</b> Bullseye takes the median gap and drops any reading farther from it than 3 times the typical spread (the median absolute deviation), or 15 fps if that's larger. A neighbor's shot or a misread doesn't drag your dial.</li>
-    </ol>
+    </ul>
     <p class="ch-muted" style="margin:14px 0 0">Only warm-bore readings on this rifle and load from today's string count, so cold and clean-bore shots don't skew it. Nothing reaches your dial until 10 readings are in.</p>
   </div>
 
