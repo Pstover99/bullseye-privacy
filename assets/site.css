@@ -3115,3 +3115,53 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .paper.bdc .wrap { max-width: 1080px; }
 .paper.bdc > .wrap > p, .paper.bdc > .wrap > ul { max-width: 80ch; }
 .paper.bl > .wrap > p:not(.bl-stats), .paper.bl > .wrap > ul, .paper.bl .bl-summary { max-width: 80ch; }
+
+/* Data Capture hero: Sean's photo of the External Display on the rifle fills the right side, fading into a dark ground behind the title (as on Adaptive MV). Dark in both themes. */
+.paper.bdc { padding-top: 0; }
+.bdc .bdc-hero {
+  --fg: #ECF0E8; --muted: #C9D0C3; --accent: #7FB2E5; --accent-soft: rgba(127,178,229,.16);
+  position: relative; isolation: isolate; color: var(--fg); background: #101311; margin-bottom: 40px; padding-block: 80px 64px;
+}
+.bdc .bdc-hero::before {
+  content: ""; position: absolute; inset: 0 0 0 50%; z-index: -1;
+  background-repeat: no-repeat; background-size: 100% 100%, cover; background-position: 0 0, 40% 45%;
+  background-image: linear-gradient(90deg, rgba(16,19,17,1) 0%, rgba(16,19,17,0.96) 4%, rgba(16,19,17,0.85) 8%, rgba(16,19,17,0.66) 12%, rgba(16,19,17,0.44) 16%, rgba(16,19,17,0.23) 20%, rgba(16,19,17,0.07) 24%, rgba(16,19,17,0) 28%), url("img/dc-hero-bg-1500.jpg");
+    background-image: linear-gradient(90deg, rgba(16,19,17,1) 0%, rgba(16,19,17,0.96) 4%, rgba(16,19,17,0.85) 8%, rgba(16,19,17,0.66) 12%, rgba(16,19,17,0.44) 16%, rgba(16,19,17,0.23) 20%, rgba(16,19,17,0.07) 24%, rgba(16,19,17,0) 28%),
+      image-set(url("img/dc-hero-bg-1500.webp") type("image/webp"), url("img/dc-hero-bg-1500.jpg") type("image/jpeg"));
+}
+.paper.bdc .bdc-hero h1 { font: 700 clamp(2.6rem, 6.4vw, 4.6rem)/0.95 var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; margin: 14px 0 22px; max-width: 600px; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+.paper.bdc .bdc-hero .bdc-lede { max-width: 560px; color: #D6DCD0; margin: 0; }
+@media (max-width: 1100px) {
+  .bdc .bdc-hero { padding-block: 56px 40px; }
+  .bdc .bdc-hero::before { inset: 0; background-position: 0 0, 45% 45%;
+    background-image: linear-gradient(180deg, rgba(16,19,17,.62) 0%, rgba(16,19,17,.8) 45%, rgba(16,19,17,.92) 100%), url("img/dc-hero-bg-900.jpg");
+    background-image: linear-gradient(180deg, rgba(16,19,17,.62) 0%, rgba(16,19,17,.8) 45%, rgba(16,19,17,.92) 100%),
+      image-set(url("img/dc-hero-bg-900.webp") type("image/webp"), url("img/dc-hero-bg-900.jpg") type("image/jpeg"));
+  }
+}
+/* Load Development hero: Sean's photo of a micrometer seating die on the loading bench, fading into a dark ground behind the title. The three app screens sit in a row just below. */
+.ld-hero {
+  --fg: #ECF0E8; --muted: #C9D0C3; --accent: #7FB2E5; --accent-soft: rgba(127,178,229,.16); --line: rgba(236,240,232,.22); --line-strong: rgba(236,240,232,.4);
+  position: relative; isolation: isolate; color: var(--fg); background: #101311; border-bottom: 0;
+}
+.ld-hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 80px 64px; }
+.ld-hero .wrap > div { max-width: 620px; }
+.ld-hero h1 { text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+.ld-hero p.lead { color: #D6DCD0; }
+.ld-hero::before {
+  content: ""; position: absolute; inset: 0 0 0 52%; z-index: -1;
+  background-repeat: no-repeat; background-size: 100% 100%, cover; background-position: 0 0, 50% 30%;
+  background-image: linear-gradient(90deg, rgba(16,19,17,1) 0%, rgba(16,19,17,0.96) 4%, rgba(16,19,17,0.85) 8%, rgba(16,19,17,0.66) 12%, rgba(16,19,17,0.44) 16%, rgba(16,19,17,0.23) 20%, rgba(16,19,17,0.07) 24%, rgba(16,19,17,0) 28%), url("img/ld-hero-bg-1500.jpg");
+    background-image: linear-gradient(90deg, rgba(16,19,17,1) 0%, rgba(16,19,17,0.96) 4%, rgba(16,19,17,0.85) 8%, rgba(16,19,17,0.66) 12%, rgba(16,19,17,0.44) 16%, rgba(16,19,17,0.23) 20%, rgba(16,19,17,0.07) 24%, rgba(16,19,17,0) 28%),
+      image-set(url("img/ld-hero-bg-1500.webp") type("image/webp"), url("img/ld-hero-bg-1500.jpg") type("image/jpeg"));
+}
+.ld-hero-phones-row .wrap { padding-block: 48px 8px; }
+.ld-hero-phones-row .mx-hero-phones { max-width: 760px; margin-inline: auto; }
+@media (max-width: 1100px) {
+  .ld-hero .wrap { padding-block: 56px 40px; }
+  .ld-hero::before { inset: 0; background-position: 0 0, 50% 30%;
+    background-image: linear-gradient(180deg, rgba(16,19,17,.62) 0%, rgba(16,19,17,.8) 45%, rgba(16,19,17,.92) 100%), url("img/ld-hero-bg-900.jpg");
+    background-image: linear-gradient(180deg, rgba(16,19,17,.62) 0%, rgba(16,19,17,.8) 45%, rgba(16,19,17,.92) 100%),
+      image-set(url("img/ld-hero-bg-900.webp") type("image/webp"), url("img/ld-hero-bg-900.jpg") type("image/jpeg"));
+  }
+}
