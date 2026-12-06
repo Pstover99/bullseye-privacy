@@ -317,13 +317,13 @@ h2 {
    card and its band in the log entry, so they follow the cards at any width; below 760px the
    diagram stacks and a down arrow replaces them. Source colors are these tokens. */
 .al {
-  --al-g1: var(--accent); --al-g2: #5FB8C4; --al-g3: #7FC4A0; --al-g4: #E393B6; --al-g5: #E8955A; --al-g6: #A898DE; --al-g7: #E0A84A;
+  --al-g1: var(--accent); --al-g2: #5FB8C4; --al-g3: #7FC4A0; --al-g4: #E393B6; --al-g5: #E8955A; --al-g6: #A898DE; --al-g7: #E0A84A; --al-g8: #C9C36A; --al-g9: #8FB8E8; --al-g10: #4FC3E0; --al-g11: #B89A72; --al-g12: #86D0C0;
   --al-line2: #3A4237; --al-blue-soft: #3F6795; --al-blue-wash: #17232F; --al-amber: #E0A84A; --al-amber-wash: #2A2416;
   padding-bottom: 24px;
 }
 @media (prefers-color-scheme: light) {
   .al {
-    --al-g2: #2E8C9A; --al-g3: #5A9E7C; --al-g4: #C2668F; --al-g5: #C96F2E; --al-g6: #7E6BB8; --al-g7: #B7791F;
+    --al-g2: #2E8C9A; --al-g3: #5A9E7C; --al-g4: #C2668F; --al-g5: #C96F2E; --al-g6: #7E6BB8; --al-g7: #B7791F; --al-g8: #8A8420; --al-g9: #4A78B0; --al-g10: #1F8FAF; --al-g11: #8A6A40; --al-g12: #3E9484;
     --al-line2: #C2C7B6; --al-blue-soft: #A8C7EA; --al-blue-wash: #DCE7F3; --al-amber: #8F6210; --al-amber-wash: #F4EAD5;
   }
 }
@@ -339,6 +339,7 @@ h2 {
 .al .al-flow { position: relative; display: grid; grid-template-columns: minmax(0, 1.55fr) 64px minmax(0, 1fr); align-items: center; }
 .al .al-c1 { --gc: var(--al-g1); } .al .al-c2 { --gc: var(--al-g2); } .al .al-c3 { --gc: var(--al-g3); } .al .al-c4 { --gc: var(--al-g4); }
 .al .al-c5 { --gc: var(--al-g5); } .al .al-c6 { --gc: var(--al-g6); } .al .al-c7 { --gc: var(--al-g7); }
+.al .al-c8 { --gc: var(--al-g8); } .al .al-c9 { --gc: var(--al-g9); } .al .al-c10 { --gc: var(--al-g10); } .al .al-c11 { --gc: var(--al-g11); } .al .al-c12 { --gc: var(--al-g12); }
 .al .al-srcs { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; min-width: 0; }
 .al .al-src { background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--gc); border-radius: 6px; padding: 11px 13px 12px; }
 .al .al-src.al-c1, .al .al-band.al-c1 { background: var(--al-blue-wash); border-color: var(--al-blue-soft); border-left-color: var(--gc); }
@@ -2735,7 +2736,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
   .chrono .ch-cards.ch-four, .chrono .ch-verdict { grid-template-columns:1fr }
   .chrono .ch-cost { flex-direction:column; align-items:flex-start }
 }
-.chrono .ch-flow { --c1:var(--ch-green); --c2:var(--ch-blue); --c3:#7FD6C8; --c4:#F2A0C4; --c5:var(--ch-orange); --c6:#C8A8F0; --c7:var(--ch-amber); position:relative; display:grid; grid-template-columns:minmax(0,1.5fr) 96px minmax(0,.8fr); align-items:center }
+.chrono .ch-flow { --c1:var(--ch-green); --c2:var(--ch-blue); --c3:#7FD6C8; --c4:#F2A0C4; --c5:var(--ch-orange); --c6:#C8A8F0; --c7:var(--ch-amber); --c8:#C9C36A; --c9:#8FB8E8; --c10:#4FC3E0; --c11:#B89A72; --c12:#86D0C0; position:relative; display:grid; grid-template-columns:minmax(0,1.5fr) 96px minmax(0,.8fr); align-items:center }
 .chrono .ch-fsrcs { display:flex; flex-direction:column; gap:12px; position:relative; z-index:1 }
 .chrono .ch-fsrc { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--gc); padding:12px 14px 13px }
 .chrono .ch-fsrc.ch-c1 { background:linear-gradient(90deg,rgba(61,220,132,.10),var(--panel) 60%); border-color:rgba(61,220,132,.45); border-left-color:var(--gc) }
@@ -2746,6 +2747,11 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .chrono .ch-c5 { --gc:var(--c5) }
 .chrono .ch-c6 { --gc:var(--c6) }
 .chrono .ch-c7 { --gc:var(--c7) }
+.chrono .ch-c8 { --gc:var(--c8) }
+.chrono .ch-c9 { --gc:var(--c9) }
+.chrono .ch-c10 { --gc:var(--c10) }
+.chrono .ch-c11 { --gc:var(--c11) }
+.chrono .ch-c12 { --gc:var(--c12) }
 .chrono .ch-fh { display:flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:19px; line-height:1.2 }
 .chrono .ch-fh b { font-weight:700 }
 .chrono .ch-fdot { width:9px; height:9px; border-radius:50%; background:var(--gc); flex:none }
@@ -3105,4 +3111,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 }
 /* Bullet Library body: the same 1080px column as Adaptive MV, so the text starts at the same left edge as the hero. */
 .paper.bl .wrap { max-width: 1080px; }
+/* Data points page: the same 1080px column as Adaptive MV; text capped at a readable width. */
+.paper.bdc .wrap { max-width: 1080px; }
+.paper.bdc > .wrap > p, .paper.bdc > .wrap > ul { max-width: 80ch; }
 .paper.bl > .wrap > p:not(.bl-stats), .paper.bl > .wrap > ul, .paper.bl .bl-summary { max-width: 80ch; }
