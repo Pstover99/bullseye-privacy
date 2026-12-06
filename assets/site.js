@@ -774,7 +774,7 @@
       path.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2);
       path.setAttribute('stroke', getComputedStyle(src).getPropertyValue('--gc').trim() || '#888');
       if (g === 'c1') path.setAttribute('class', 'ch-live ch-main');
-      else if (g === 'c2' || g === 'c3' || g === 'c4') path.setAttribute('class', 'ch-live');
+      else if (g === 'c2' || g === 'c3' || g === 'c4' || g === 'c10' || g === 'c12') path.setAttribute('class', 'ch-live');
       if (g === 'c7') path.setAttribute('class', 'ch-later');
       svg.appendChild(path);
     });
@@ -946,7 +946,7 @@
       path.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2);
       path.setAttribute('stroke', getComputedStyle(src).getPropertyValue('--gc').trim() || '#888');
       if (g === 'al-c1') path.setAttribute('class', 'live main');
-      else if (g === 'al-c2' || g === 'al-c3' || g === 'al-c4') path.setAttribute('class', 'live');
+      else if (g === 'al-c2' || g === 'al-c3' || g === 'al-c4' || g === 'al-c10' || g === 'al-c12') path.setAttribute('class', 'live');
       else if (g === 'al-c7') path.setAttribute('class', 'later');
       svg.appendChild(path);
     });

@@ -71,10 +71,11 @@ PAGES = [
      "zone, your group size and the conditions where you hunt. Hunt Mode then tells you to hold "
      "center or gives the exact hold, and checks every shot is ethical."),
     ("Ballistic-Data-Capture/index.html", "_pages/ballistic-data-capture.html", "../",
-     "44 data points per shot · Bullseye Ballistics",
-     "Every shot in the Bullseye Ballistics shot log carries up to 44 data points: the call, "
-     "the predicted solution, the conditions and where each came from, the equipment, and the "
-     "measured velocity. Why that depth of record matters for finding the cause of a miss."),
+     "100+ data points per shot · Bullseye Ballistics",
+     "Every shot in the Bullseye Ballistics shot log carries 63 data points, and over 100 with the "
+     "Wind Corridor: the call, the predicted solution, the conditions and where each came from, "
+     "the equipment, and the measured velocity. Why that depth of record matters for finding the "
+     "cause of a miss."),
     ("adaptive-mv/index.html", "_pages/adaptive-mv.html", "../",
      "Adaptive MV · Bullseye Ballistics",
      "With a chronograph connected, Bullseye Ballistics compares each reading to your load's MV. "
@@ -199,7 +200,7 @@ READING_ORDER = [
     ("truing/", "Truing the Solver", "Match the solver to your rifle"),
     ("hit-probability/", "Hit Probability", "How your odds of a hit are worked out"),
     ("load-development/", "Load Development", "Better Records. Better Loads."),
-    ("Ballistic-Data-Capture/", "44 data points per shot", "What every logged shot records"),
+    ("Ballistic-Data-Capture/", "100+ data points per shot", "What every logged shot records"),
     ("choosing-a-solver/", "Choosing a Solver", "Six questions to ask of any solver"),
     ("open-ecosystem/", "Open vs. Closed", "Who a closed ecosystem really serves"),
     ("comparison/", "Side by side", "Every feature, next to other apps"),
