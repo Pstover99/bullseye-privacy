@@ -3,9 +3,9 @@
       <div>
         <div class="label feature-label">Load development</div>
         <h1>Every ladder rung. Every group.<br><span>Every result, kept.</span></h1>
-        <p class="lead">Run charge ladders and seating depth tests in Bullseye Ballistics. Each rung keeps its chronograph readings and the actual groups you shot with it, from a photo of the target or the group's dimensions, filed under the rifle that fired them.</p>
+        <p class="lead">Run charge ladders and seating depth tests in Bullseye Ballistics. Each rung keeps its chronograph readings, brought in straight from your chronograph over Bluetooth or pasted from its app, and the actual groups you shot with it, from a photo of the target or the group's dimensions, filed under the rifle that fired them.</p>
         <p class="lead">Compare the rungs on one chart. Turn the winner into a load with one tap. Months from now, the whole test is still there for the next decision.</p>
-        <div class="hz-chips"><span class="hz-chip on">Charge ladders</span><span class="hz-chip">Seating depth tests</span><span class="hz-chip">Velocity per rung</span><span class="hz-chip">Groups per rung</span><span class="hz-chip">Velocity checks</span></div>
+        <div class="hz-chips"><span class="hz-chip on">Charge ladders</span><span class="hz-chip">Seating depth tests</span><span class="hz-chip">Chronograph over Bluetooth</span><span class="hz-chip">Velocity per rung</span><span class="hz-chip">Groups per rung</span><span class="hz-chip">Velocity checks</span></div>
       </div>
     </div>
   </section>
@@ -50,7 +50,7 @@
           <h3>Built for the bench and the range</h3>
           <ul>
             <li><strong>Filed by rifle,</strong> with the test type, the charges or depths and the rungs fired on every row.</li>
-            <li><strong>No math by hand.</strong> Copy the velocities from your chronograph's app and paste them into the rung. The app works out the average, SD and ES for you.</li>
+            <li><strong>No retyping, no math by hand.</strong> Bring each rung's velocities in straight from your chronograph over Bluetooth, or paste them from its app. The app works out the average, SD and ES for you.</li>
             <li><strong>Real groups on every rung:</strong> a photo of the target measured in the app, or the group's dimensions typed in. Saved for later analysis.</li>
             <li><strong>Brass firings kept with every test,</strong> so you know how many times the brass had been fired when you shot it.</li>
             <li><strong>One tap to a load.</strong> Use this step writes the charge, seating and velocity into your load and the solver.</li>
@@ -66,7 +66,7 @@
       <h2>From first rung to finished load</h2>
       <div class="mx-steps">
         <article class="panel"><h3>Set up</h3><p>Pick the test type and rifle, enter starting point, ending point and desired step size, and let the app build the rungs.</p></article>
-        <article class="panel"><h3>Shoot</h3><p>Paste each rung's chronograph readings and add the groups you shot with it: a target photo or the dimensions.</p></article>
+        <article class="panel"><h3>Shoot</h3><p>Bring in each rung's readings from your chronograph, or paste them, and add the groups you shot with it: a target photo or the dimensions.</p></article>
         <article class="panel"><h3>Compare</h3><p>Velocity and group size for every rung, side by side on one chart.</p></article>
         <article class="panel"><h3>Use it</h3><p>Turn the rung you choose into a new load, or update one you have.</p></article>
       </div>
@@ -136,9 +136,13 @@
       <div class="mx-copy">
         <div class="label">Walkthrough</div>
         <h2>Record each rung at the range</h2>
-        <p class="mx-intro">Tap a rung to open it.</p>
+        <p class="mx-intro">Tap a rung to open it. Readings come in from your chronograph, your shot log or a paste, and you see them before they count.</p>
         <ul>
-          <li><strong>Paste readings</strong> straight from your chronograph app. Spaces, commas or new lines all work. Or type them one at a time.</li>
+          <li><strong>Import from chrono</strong> <span class="sn-tag sn-tag--soon">Coming soon</span> reads the strings stored on your <a href="{{ROOT}}chrono/">Athlon Rangecraft Velocity Pro</a> over Bluetooth. No exporting, no files. Most ladders are shot as one string, so on a rung every shot starts unticked: tick the ones that belong to this rung. Shots you've already used are marked with their rung, so the next rung picks up where the last one left off.</li>
+          <li><strong>Save from Chrono mode.</strong> Shoot the string live in Chrono mode, and when it ends, save it to a workup rung or add a new rung right there. Bullseye opens the rung with the readings in place.</li>
+          <li><strong>Import from shot log</strong> brings in shots you logged, using the ones that have a chrono reading.</li>
+          <li><strong>Paste readings</strong> straight from your chronograph app or your notes. Spaces, commas or new lines all work. Or type them one at a time.</li>
+          <li><strong>Never counted twice.</strong> If readings are already in another rung, Bullseye asks before adding them again.</li>
           <li><strong>The stats fill in:</strong> average velocity, SD, ES and the number of shots. Remove a reading and they update.</li>
           <li><strong>SD with a range.</strong> Under the SD you see how far the true SD could be, at 95% confidence. Ten shots at SD 5.8 could really be anywhere from 4.0 to 10.5. More shots narrow it, so you know when a rung's numbers are solid and when they're luck.</li>
           <li><strong>When it was shot</strong> keeps the date and the ammo and air temperature with the test.</li>
@@ -256,11 +260,11 @@
     <div class="wrap">
       <div class="label">After the workup</div>
       <h2>Keep checking velocity as the barrel wears</h2>
-      <p class="mx-intro">A load isn't finished when the ladder is. Barrels speed up or slow down over their life. <strong>Velocity checks</strong> on each load keep a running record, and every check made on the day it's shot is stamped with the barrel and its round count.</p>
+      <p class="mx-intro">A load isn't finished when the ladder is. Barrels speed up or slow down over their life. <strong>Velocity checks</strong> on each load keep a running record, and every check made on the day it's shot is stamped with the barrel and its round count. Checks fill the same way as rungs: from the chrono, from Chrono mode, from your shot log, or pasted.</p>
       <div class="mx-phones" style="--n:3">
         <figure>
           <div class="frame"><img src="{{ROOT}}assets/img/ld-vc-paste.webp" width="720" height="1457" loading="lazy" decoding="async" alt="A new velocity check for Sample 109 on Oct 16, 2026, with ten readings pasted in and an Add 10 readings button."></div>
-          <figcaption><div class="label">Paste</div><p>Paste a chronograph session. The button counts the readings it found.</p></figcaption>
+          <figcaption><div class="label">Paste</div><p>Paste or import a chronograph session. The button counts the readings it found.</p></figcaption>
         </figure>
         <figure>
           <div class="frame"><img src="{{ROOT}}assets/img/ld-vc-result.webp" width="720" height="1457" loading="lazy" decoding="async" alt="The saved check: average 2,905 fps, SD 4.6 with a range of 3.2 to 8.5, ES 14, 10 readings."></div>
