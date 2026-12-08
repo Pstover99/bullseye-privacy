@@ -181,7 +181,7 @@
           <div class="frame lw-phone">
             <video class="wc-vid" src="{{ROOT}}assets/video/bts-corridor.mp4" poster="{{ROOT}}assets/img/bts-corridor.webp" width="576" height="1280" muted loop playsinline controls preload="none" aria-label="Screen recording of Wind Corridor's See the Wind view over a satellite photo of a 1,024-yard range with contour lines. The firing-line meter reads about 6.5 to 7 mph from 9 o'clock, meter 1 at 500 yards about 4 mph from 7:30, and meter 2 at 800 yards about 4.5 mph from 3:30 to 4 o'clock. The stretch past 800 yards is labeled Assumed, a gold label marks Max clearance 57 ft at 268 yards, and the NET WIND bar reads about 3 to 3.5 mph."></video>
           </div>
-          <figcaption><span class="bts-k">Wind Corridor · See the Wind <span class="sn-tag sn-tag--soon">Coming soon</span></span>Three live meters on a 1,024-yard line of fire, with the wind between them drawn over the range itself.</figcaption>
+          <figcaption><span class="bts-k">Wind Corridor · See the Wind</span>Three live meters on a 1,024-yard line of fire, with the wind between them drawn over the range itself.</figcaption>
         </figure>
         <figure class="bts-clip">
           <div class="frame lw-phone">
@@ -207,9 +207,9 @@
       <div class="bts-grid">
         <article class="panel"><h3>Multi-sensor fusion along the flight path</h3><p>A Calypso Ultrasonic Mini at the firing line, LoRa wind meters relayed from downrange through a LoRa receiver, and a Calypso Weather Dot feeding temperature, pressure and humidity. Each wind reading is pinned to its distance on the line of fire and fused into one continuous wind field from muzzle to target, with shape-preserving interpolation between meters.</p></article>
         <article class="panel"><h3>Every reading earns its place</h3><p>Data is validated as it arrives. Physically impossible values are thrown out, and sudden jumps in speed or direction are held until the next readings confirm them. Real wind changes come through a second or two later. Radio glitches never reach your hold.</p></article>
-        <article class="panel"><h3>Advanced Ballistics weighting <span class="sn-tag sn-tag--soon">Coming soon</span></h3><p>Bullseye flies your exact load through the measured wind field with the full solver, then back-solves the single full-value crosswind that lands the bullet in the same place. Wind near the muzzle counts for more, because it has the rest of the flight to act. Coverage is measured by influence on the bullet, not by yards.</p></article>
-        <article class="panel"><h3>LiDAR, ground to flight path <span class="sn-tag sn-tag--soon">Coming soon</span></h3><p>A 1 m LiDAR profile of the ground under your shot, with the line of sight drawn over it, shows how high the bullet flies above the terrain and where. You know whether a meter on a short mast is reading the same air your bullet passes through.</p></article>
-        <article class="panel"><h3>Satellite and terrain overlays <span class="sn-tag sn-tag--soon">Coming soon</span></h3><p>The wind is drawn over satellite imagery of your own range, with contour lines from elevation data and optional tree heights. Between meters the picture follows the ground, and anything past the last meter is clearly labeled as assumed.</p></article>
+        <article class="panel"><h3>Advanced Ballistics weighting</h3><p>Bullseye flies your exact load through the measured wind field with the full solver, then back-solves the single full-value crosswind that lands the bullet in the same place. Wind near the muzzle counts for more, because it has the rest of the flight to act. Coverage is measured by influence on the bullet, not by yards.</p></article>
+        <article class="panel"><h3>LiDAR, ground to flight path</h3><p>A 1 m LiDAR profile of the ground under your shot, with the line of sight drawn over it, shows how high the bullet flies above the terrain and where. You know whether a meter on a short mast is reading the same air your bullet passes through.</p></article>
+        <article class="panel"><h3>Satellite and terrain overlays</h3><p>The wind is drawn over satellite imagery of your own range, with contour lines from elevation data and optional tree heights. Between meters the picture follows the ground, and anything past the last meter is clearly labeled as assumed.</p></article>
         <article class="panel"><h3>Geometry, solved for you</h3><p>GPS and the compass set your line of fire, with magnetic declination corrected from the World Magnetic Model. Latitude and direction of fire feed Coriolis, and every meter's wind is resolved into crosswind and head or tail wind against that exact line.</p></article>
         <article class="panel"><h3>A full point-mass solver</h3><p>G1 or G7 drag as it changes with Mach number, live atmospherics and density altitude, powder-temperature muzzle velocity, spin drift, aerodynamic jump and Coriolis, all rolled into one dial.</p></article>
         <article class="panel"><h3>Reads like a coach</h3><p>A two-minute wind history with a hold for each extreme, plain labels like "Steady" or "Switchy tailwind", and <a href="{{ROOT}}hit-probability/">hit probability</a> that tells you where a miss would come from: wind, range, velocity, BC or you.</p></article>
@@ -259,7 +259,7 @@
           <div class="label">What goes in</div>
           <ul>
             <li>Static MV, and its change with powder temperature</li>
-            <li><strong>Live velocity,</strong> from your chronograph <span class="sn-tag sn-tag--soon">Coming soon</span></li>
+            <li><strong>Live velocity,</strong> from your chronograph</li>
             <li>Bullet BC and drag model</li>
             <li>Zero offsets and zero conditions</li>
             <li>Sight height and twist rate</li>
@@ -290,7 +290,6 @@
   <section class="flush lw-home wc-home" aria-labelledby="wc-home-h">
     <div class="wrap">
       <div>
-        <div class="label feature-label"><span class="lw-dot lw-dot--soon" aria-hidden="true"></span>Coming soon</div>
         <h2 id="wc-home-h">Wind Corridor. <span>See the wind downrange.</span></h2>
         <p class="intro">Set Calypso LoRa wind meters out along your line of fire, and Wind Corridor draws the wind between you and the target over a satellite photo of your range. <strong>Then it turns every meter into one number: the crosswind your bullet actually feels.</strong></p>
         <ul>
@@ -340,7 +339,7 @@
           <button class="sc-tab" role="tab" id="sc-t1" aria-controls="sc-p1" aria-selected="true" type="button"><span class="sc-title">Sagitta AI</span><span class="sc-desc">Ask about your rifles, loads, shots and groups. Sagitta answers from your own records, and explains why you missed and how to fix it. Kinda like having your own team of ballisticians, shooting coaches, wind coaches and data analysts available to you around the clock.</span></button>
           <button class="sc-tab" role="tab" id="sc-t2" aria-controls="sc-p2" aria-selected="false" tabindex="-1" type="button"><span class="sc-title">Solution</span><span class="sc-desc">The firing solution, large and bright, with your hit chance. Display the things you care about, and don't clutter it with the things you don't.</span></button>
           <button class="sc-tab" role="tab" id="sc-t3" aria-controls="sc-p3" aria-selected="false" tabindex="-1" type="button"><span class="sc-title">Sensors</span><span class="sc-desc">Connect and stay connected to several Bluetooth sensors at once, your chronograph included. Velocity, wind and weather feed the solution in real time.</span></button>
-          <button class="sc-tab" role="tab" id="sc-t4" aria-controls="sc-p4" aria-selected="false" tabindex="-1" type="button"><span class="sc-title">Chrono Live Feed <span class="sn-tag sn-tag--soon">Coming soon</span></span><span class="sc-desc">Pair your chronograph and every shot's velocity streams in live over Bluetooth: into a velocity check, a load workup, your shot log or the solution you're about to dial. No retyping numbers off a tiny screen.</span></button>
+          <button class="sc-tab" role="tab" id="sc-t4" aria-controls="sc-p4" aria-selected="false" tabindex="-1" type="button"><span class="sc-title">Chrono Live Feed</span><span class="sc-desc">Pair your chronograph and every shot's velocity streams in live over Bluetooth: into a velocity check, a load workup, your shot log or the solution you're about to dial. No retyping numbers off a tiny screen.</span></button>
           <button class="sc-tab" role="tab" id="sc-t5" aria-controls="sc-p5" aria-selected="false" tabindex="-1" type="button"><span class="sc-title">Adaptive MV</span><span class="sc-desc">Bullseye compares each chrono reading to your load's MV. After ten readings it solves with the velocity your rifle is currently shooting, and keeps adjusting. The MV chip always shows when it's in use.</span></button>
           <button class="sc-tab" role="tab" id="sc-t6" aria-controls="sc-p6" aria-selected="false" tabindex="-1" type="button"><span class="sc-title">Auto Logging</span><span class="sc-desc">Every shot logged the moment it's fired: its measured velocity, the wind and weather at that instant, what the solver dialed, and the rifle, load and barrel round count. <strong>100+ data points per shot.</strong> Call hit or miss when you're ready.</span></button>
           <button class="sc-tab" role="tab" id="sc-t7" aria-controls="sc-p7" aria-selected="false" tabindex="-1" type="button"><span class="sc-title">Wind</span><span class="sc-desc">Wind pulled from sensors or entered manually. Manually entered wind by clock position or bearing. Calypso Ultrasonic sensor is set and forget.</span></button>
@@ -440,7 +439,7 @@
         </article>
         <article class="panel">
           <div class="label">Velocity</div>
-          <h3>Chrono Live Feed <span class="sn-tag sn-tag--soon">Coming soon</span></h3>
+          <h3>Chrono Live Feed</h3>
           <p>Pair your chronograph and every shot streams in live over Bluetooth: into a velocity check, a load workup, your shot log or the solution you're about to dial. No retyping numbers off a tiny screen. See <a href="{{ROOT}}chrono/">Chrono Live Feed</a>.</p>
         </article>
         <article class="panel">
@@ -542,10 +541,10 @@
         <h2 id="bt-works-with">Works with</h2>
         <ul>
           <li><a href="https://www.ballisticswindmeters.com/portable-mini?utm_source=bullseyeballistics&amp;utm_medium=referral&amp;utm_campaign=solver_partner&amp;utm_content=website_mini" target="_blank" rel="noopener"><strong>Calypso Ultrasonic</strong></a> wind meter, for wind speed and direction</li>
-          <li><a href="https://www.ballisticswindmeters.com/lora-receiver?utm_source=bullseyeballistics&amp;utm_medium=referral&amp;utm_campaign=solver_partner&amp;utm_content=website_lora_receiver" target="_blank" rel="noopener" aria-label="Calypso LoRa (opens in a new tab)"><strong>Calypso LoRa</strong></a> <span class="sn-tag sn-tag--soon">Coming soon</span> wind meters. See the wind. Learn from what you see. <a href="{{ROOT}}wind-corridor/">See it in action</a></li>
+          <li><a href="https://www.ballisticswindmeters.com/lora-receiver?utm_source=bullseyeballistics&amp;utm_medium=referral&amp;utm_campaign=solver_partner&amp;utm_content=website_lora_receiver" target="_blank" rel="noopener" aria-label="Calypso LoRa (opens in a new tab)"><strong>Calypso LoRa</strong></a> wind meters. See the wind. Learn from what you see. <a href="{{ROOT}}wind-corridor/">See it in action</a></li>
           <li><a href="https://www.ballisticswindmeters.com/weatherdot?utm_source=bullseyeballistics&amp;utm_medium=referral&amp;utm_campaign=solver_partner&amp;utm_content=website_weatherdot" target="_blank" rel="noopener"><strong>Calypso WeatherDot</strong></a> - Temperature, Humidity &amp; Pressure</li>
           <li><strong>WeatherFlow Tempest</strong> shooting weather meter</li>
-          <li><a href="https://athlonoptics.com/product/rangecraft-velocity-pro-radar-chronograph/" target="_blank" rel="noopener"><strong>Athlon Rangecraft Velocity Pro</strong></a> <span class="sn-tag sn-tag--soon">Coming soon</span> - Doppler radar chronograph. Every shot's velocity, live. <a href="{{ROOT}}chrono/">See it in action</a></li>
+          <li><a href="https://athlonoptics.com/product/rangecraft-velocity-pro-radar-chronograph/" target="_blank" rel="noopener"><strong>Athlon Rangecraft Velocity Pro</strong></a> - Doppler radar chronograph. Every shot's velocity, live. <a href="{{ROOT}}chrono/">See it in action</a></li>
           <li><a href="{{ROOT}}external-display/"><strong>Bullseye Ballistics External Display</strong></a> as an external HUD, with level (rifle cant left or right) and shot angle</li>
         </ul>
         <h3 class="bt-subhead">Calypso Gunship Grey Line</h3>
@@ -553,7 +552,7 @@
           <li><a href="https://www.ballisticswindmeters.com/gunship-grey?utm_source=bullseyeballistics&amp;utm_medium=referral&amp;utm_campaign=solver_partner&amp;utm_content=website_gg_mini#mini" target="_blank" rel="noopener"><strong>Calypso Portable Mini</strong></a> - Ultrasonic wind speed and direction</li>
           <li><a href="https://www.ballisticswindmeters.com/gunship-grey?utm_source=bullseyeballistics&amp;utm_medium=referral&amp;utm_campaign=solver_partner&amp;utm_content=website_gg_wdot#wdot" target="_blank" rel="noopener"><strong>Calypso WeatherDot</strong></a> - Temperature, Humidity &amp; Pressure</li>
           <li><a href="https://www.ballisticswindmeters.com/gunship-grey?utm_source=bullseyeballistics&amp;utm_medium=referral&amp;utm_campaign=solver_partner&amp;utm_content=website_gg_aio#aio" target="_blank" rel="noopener"><strong>Calypso Mini All-in-One</strong></a> - Wind speed, direction, temperature, humidity &amp; pressure in one unit</li>
-          <li><a href="https://www.ballisticswindmeters.com/gunship-grey?utm_source=bullseyeballistics&amp;utm_medium=referral&amp;utm_campaign=solver_partner&amp;utm_content=website_gg_handheld#handheld" target="_blank" rel="noopener"><strong>Calypso Handheld</strong></a> <span class="sn-tag sn-tag--soon">Coming soon</span> - Wind and full atmosphere on a built-in screen</li>
+          <li><a href="https://www.ballisticswindmeters.com/gunship-grey?utm_source=bullseyeballistics&amp;utm_medium=referral&amp;utm_campaign=solver_partner&amp;utm_content=website_gg_handheld#handheld" target="_blank" rel="noopener"><strong>Calypso Handheld</strong></a> - Wind and full atmosphere on a built-in screen</li>
         </ul>
         <p class="bt-all"><a href="{{ROOT}}sensors/">See the full list of compatible devices</a></p>
       </article>
