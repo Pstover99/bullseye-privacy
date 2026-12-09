@@ -3118,6 +3118,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 
 /* Data Capture hero: Sean's photo of the External Display on the rifle fills the right side, fading into a dark ground behind the title (as on Adaptive MV). Dark in both themes. */
 .paper.bdc { padding-top: 0; }
+.paper.bdc h4 { font: 600 1.05rem/1.35 var(--font-body); margin: 28px 0 8px; }
 .bdc .bdc-hero {
   --fg: #ECF0E8; --muted: #C9D0C3; --accent: #7FB2E5; --accent-soft: rgba(127,178,229,.16);
   position: relative; isolation: isolate; color: var(--fg); background: #101311; margin-bottom: 40px; padding-block: 80px 64px;
