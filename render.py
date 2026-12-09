@@ -125,7 +125,7 @@ PAGES = [
      "Sagitta Ballistics AI connects what the solver predicted, what the environment did, what "
      "you called and what actually happened, then explains why you missed and how to fix it."),
     ("sensors/index.html", "_pages/sensors.html", "../",
-     "Sensors · Bullseye Ballistics",
+     "Supported Devices · Bullseye Ballistics",
      "Bluetooth wind and weather sensors that work with Bullseye Ballistics: Calypso and "
      "WeatherFlow Tempest, several at once."),
     ("get-the-app/index.html", "_pages/get-the-app.html", "../",
@@ -188,7 +188,7 @@ READING_ORDER = [
     ("sagitta/", "Sagitta Ballistics AI", "The ballistics AI at the core"),
     ("wind-corridor/", "Wind Corridor", "See the wind downrange"),
     ("external-display/", "External display", "Your solution on the rifle"),
-    ("sensors/", "Sensors", "Live velocity, wind and weather"),
+    ("sensors/", "Supported Devices", "Live velocity, wind and weather"),
     ("chrono/", "Chrono Live Feed", "Every shot's velocity, live"),
     ("adaptive-mv/", "Adaptive MV", "Solve with your current velocity"),
     ("bullet-library/", "Bullet Library", "700+ bullets, ready to pick"),
