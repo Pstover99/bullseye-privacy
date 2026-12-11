@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=13de41eef2">
+<link rel="stylesheet" href="../assets/site.css?v=b2edd6b733">
 <script src="../assets/site.js?v=8141a3c197" defer></script>
 </head>
 <body>
@@ -228,7 +228,10 @@
           <div class="label">Line of fire</div>
           <h2>Match the map to what you see</h2>
           <p>Stand at the firing line, point your phone at the target, and tap <strong class="wc-key">Capture</strong>. Your GPS position and direction of fire are recorded, in both magnetic and true north, so the corridor on screen lines up with the ground in front of you.</p>
-          <p>Fine-tune the direction 1° at a time, or type it in. Set your target distance by typing it or with quick ±50-yard buttons.</p>
+          <p>Fine-tune the direction 2° at a time with Align, or Reset it. Set your target distance by typing it or with quick ±50-yard buttons.</p>
+          <figure class="wc-align-shot">
+            <img src="../assets/img/wc-align.webp" width="1152" height="784" loading="lazy" decoding="async" alt="The bottom of the See the Wind map, above the Capture, Align and Path Profile buttons. A callout points to Align: turns the line of fire 2 degrees at a time, or Reset it.">
+          </figure>
         </article>
       </div>
     </div>
@@ -256,7 +259,7 @@
             <li><strong>Three looks:</strong> Trails, Fog or Streaks.</li>
             <li><strong>Particle density and speed:</strong> a busier or calmer picture, and faster or slower motion.</li>
             <li><strong>Gust swirl:</strong> shows the air churning as gusts come through.</li>
-            <li><strong>Show or hide</strong> the meter badges, satellite photo, terrain relief, contour lines, ground clearance, terrain wind and tree heights.</li>
+            <li><strong>Show or hide</strong> the meter badges, satellite photo, terrain relief, contour lines, ground clearance, terrain wind, tree heights and suggested meter spots, shown as green dots on the map.</li>
             <li><strong>Photo dimming:</strong> fade the satellite photo so the wind stands out.</li>
             <li><strong>Your units:</strong> yards or meters; mph, km/h, m/s or knots.</li>
           </ul>
@@ -654,6 +657,8 @@
           <li><strong>Wind:</strong> 2.7–2.9 mph from 8 o'clock, live.</li>
           <li><strong>Shot angle:</strong> solved for a 0.6° downhill shot.</li>
         </ul>
+        <h3>Choose the wind your display shows</h3>
+        <p class="wc-p">In the External display settings you can pick which wind your <a href="../external-display/">Bullseye External Display</a> shows: <strong>Full-Value Crosswind</strong>, the part of the wind that pushes your bullet sideways and the number you hold for, such as <span class="wc-mono">0.4 mph @3</span>, or <strong>Net Wind/Direction</strong>, the total wind speed and the clock direction it's coming from, including any head or tail wind, such as <span class="wc-mono">1.5 mph @5:30</span>.</p>
       </div>
       <figure class="lw-media wc-lesson-media">
         <div class="frame lw-phone">
@@ -727,6 +732,7 @@
           <li><strong>The gap is the point.</strong> The space between the orange line of sight and the ground is the air under your bullet. Here it peaks at 76 ft.</li>
           <li><strong>The app tells you where it matters:</strong> <span class="wc-mono">181–512 yd · Terrain data shows the shot 76 ft over the ground. Ground meters here won't match its wind.</span></li>
           <li><strong>Best meter spots.</strong> The app searches the whole area, not just the line of fire, for spots where a meter sits in the same air as your bullet. Here it found three: 161 yd, 322 yd and 506 yd, each 561–668 yd right of the line, on ground 117–263 ft above the shot, with high influence and a clear radio path.</li>
+          <li><strong>Show them on the map.</strong> Turn on Suggest Meter Placement in Visualization &amp; Recording and the best spots appear as green dots on See the Wind. Tap a dot to see why it was picked.</li>
           <li><strong>Wind that matters most comes first.</strong> Spots near the muzzle score higher, because wind there moves the bullet the most.</li>
         </ul>
       </div>
@@ -739,14 +745,44 @@
     </div>
   </section>
 
+  <section class="wc-x wc-maxord" id="max-ordinate" aria-labelledby="wc-mo-h">
+    <div class="wrap">
+      <div class="wc-lesson-copy">
+        <h2 id="wc-mo-h">Max ordinate: how high your bullet climbs above your line of sight</h2>
+        <p class="wc-p">Max ordinate is the highest your bullet rises above your line of sight on its way to the target. When you solve for a target, the app runs your load's whole flight in small steps, five meters or less apart, using the same muzzle velocity, air, shot angle and wind as your solution. At every step it measures how far the bullet sits above the straight line from your muzzle to the point of impact, and keeps the highest point and where it happened.</p>
+        <p class="wc-p">You'll see it in the Solver's trajectory preview and on the range card, for example <span class="wc-mono">Max ordinate +2.1 in at 180 yd</span>.</p>
+        <p class="wc-p"><strong>It's saved with every shot you log</strong>, along with where the bullet peaks, where it drops below Mach 1.2 and Mach 1.0, and its descent angle at the target. With Wind Corridor running, the shot also saves how high it flew above the ground and above the treetops, highest and lowest. All of it comes out in your CSV export, so you can look back at what the bullet did on any shot.</p>
+        <p class="wc-note">Max ordinate and clearance answer different questions. Max ordinate is how far the bullet climbs above your sight line. Clearance is how far it is above the ground underneath, which decides whether a meter on the ground is reading the same air.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wc-x wc-lesson" id="shot-angle" aria-labelledby="wc-sa-h">
+    <div class="wrap">
+      <div class="wc-lesson-copy">
+        <h2 id="wc-sa-h">Shot angle from LiDAR</h2>
+        <p class="wc-p">Once Wind Corridor knows where you're standing and which way you're shooting, it can work out your shot angle from the terrain. It looks up the ground height at your firing line and at the target from LiDAR data, adds your shooting height and the target's height, and gives you the angle between the two, corrected for the difference between slant and level distance.</p>
+        <p class="wc-p">Choose <strong>LiDAR (Wind Corridor)</strong> as the source for Angle on the Sensors screen. Target Solution then tells you, for example, <span class="wc-mono">Solved for a +7.2° uphill shot angle from LiDAR</span>, and updates it when you change the target distance or the line of fire. Tilting your phone to capture an angle overrides it for that shot.</p>
+        <p class="wc-note">Needs a captured site with terrain data.</p>
+      </div>
+      <figure class="lw-media wc-lesson-media">
+        <div class="frame lw-phone">
+          <img src="../assets/img/wc-lidar-shot-angle.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Target Solution at 1024 yd: elevation +7.73 mil up and windage -0.26 mil left. Three boxes mark the red Wind stale tag on the windage card, the Stale flag beside the wind field, and the line Solved for a +7.2 degree uphill shot angle from LiDAR.">
+        </div>
+        <figcaption class="wc-cap">Target Solution at 1024 yd: solved for a +7.2° uphill angle from LiDAR.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="wc-x" aria-labelledby="wc-clr5-h">
     <div class="wrap">
       <div class="label">Honest by design</div>
       <h2 id="wc-clr5-h">You always know what the data is</h2>
-      <ul class="wc-honest">
+      <ul class="wc-honest wc-honest--4">
         <li><h3>LiDAR means LiDAR</h3><p>"LiDAR" appears only where the terrain data really is LiDAR (1 m). Elsewhere the app says "terrain data" and shows the true resolution.</p></li>
-        <li><h3>Line of sight, not the arc</h3><p>Clearance is drawn along your line of sight. The real bullet arcs a little higher mid-range, and the app says so.</p></li>
+        <li><h3>Line of sight, not the arc</h3><p>The app captures two different heights. <strong>Max clearance</strong> is how high your line of sight runs above the ground at its highest point between you and the target. It's measured along that straight line, not the bullet's arc, and it tells you whether a meter on the ground is reading the air your bullet passes through. <strong><a href="#max-ordinate">Max ordinate</a></strong> is how high the bullet itself climbs above your line of sight on its way to the target, so mid-range the bullet can fly up to that much higher than the clearance shows. Both are saved with every shot you log while Wind Corridor is running.</p></li>
         <li><h3>The photo isn't LiDAR</h3><p>The satellite photo is aerial photography. The LiDAR is the shape of the ground underneath it.</p></li>
+        <li><h3>Stale means stale</h3><p>If no new wind reading arrives within the time you set in Settings (3, 5 or 10 seconds), the wind is flagged "Wind stale" in red on the windage card and "Stale" beside the wind field, so you never hold off a number that has stopped updating. The screen in "<a href="#shot-angle">Shot angle from LiDAR</a>" shows both flags boxed.</p></li>
       </ul>
     </div>
   </section>
