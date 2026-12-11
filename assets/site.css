@@ -3175,3 +3175,17 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .wc-align-shot { margin: 18px 0 0; }
 .wc-align-shot img { display: block; width: 100%; height: auto; }
 .wc-lesson--cont .wc-lesson-copy .wc-list + h3 { margin-top: 30px; }
+/* Bullet Library app screens: a row of three under How it works, and one beside Your edits stay yours. */
+.bl-shot { margin: 0; width: 100%; max-width: 260px; justify-self: center; }
+.bl-shot .frame { padding: 10px; }
+.bl-shot figcaption { margin-top: 12px; text-align: center; }
+.bl-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: start; gap: 32px; margin: 32px 0 8px; }
+.bl-split { display: grid; grid-template-columns: minmax(0, 80ch) 260px; gap: 48px; align-items: start; }
+
+@media (max-width: 900px) {
+  .bl-shots { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 36px; }
+  .bl-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+.bl-split .bl-copy > h2:first-child { margin-top: 0; }
+.bl-split { margin-top: 60px; }
+.paper.bl .bl-split .bl-copy > p, .paper.bl .bl-split .bl-summary { max-width: 80ch; }

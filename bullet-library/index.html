@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=b2edd6b733">
+<link rel="stylesheet" href="../assets/site.css?v=9fc96d2800">
 <script src="../assets/site.js?v=8141a3c197" defer></script>
 </head>
 <body>
@@ -111,6 +111,20 @@
       <li><strong>Find your bullet.</strong> The list starts on your rifle's caliber. Narrow it by maker, weight or use, or just type "153.5 LRHT" or "ELD-M."</li>
       <li><strong>Tap it.</strong> BC, drag model, weight and length fill your load, and you're back on the Bullet screen to finish your load.</li>
     </ul>
+    <div class="bl-shots">
+      <figure class="bl-shot">
+        <div class="frame"><img src="../assets/img/bl-picker.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Bullet Library list filtered to 6mm (.243) from the rifle, with search, maker, weight and use filters and a sort by weight."></div>
+        <figcaption class="label">Your rifle's caliber first</figcaption>
+      </figure>
+      <figure class="bl-shot">
+        <div class="frame"><img src="../assets/img/bl-search.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Bullet Library search for 109 showing three bullets with G7 BCs."></div>
+        <figcaption class="label">Search by name or part #</figcaption>
+      </figure>
+      <figure class="bl-shot">
+        <div class="frame"><img src="../assets/img/bl-from-library.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Bullet section of a load showing Berger 6mm 109 gr LRHT from the library, G7 drag table, BC 0.292, weight, length and the twist check."></div>
+        <figcaption class="label">Tap it, your load fills in</figcaption>
+      </figure>
+    </div>
 
     <h2>What's in it</h2>
     <p>More than 700 bullets from the makers serious shooters use most: Berger, Hornady, Sierra, Nosler, Barnes, Lapua and Cutting Edge.</p>
@@ -121,16 +135,24 @@
     </ul>
     <p>Every entry is built from the maker's published data and measurements from the shooting community: BC, weight, diameter, overall length and recommended twist. Where a maker publishes more, like Hornady's BCs at several speeds or Berger's full dimensions, we keep that too, so the library is ready for what the solver does next.</p>
 
-    <h2>Your edits stay yours</h2>
-    <p>The library gives you a starting point, not a cage. Trued your BC on steel? Change it. Your calipers say the bullet runs a few thousandths long? Change that too.</p>
-    <p>Your edits apply to that load only. The library entry stays as the maker published it, and the app marks what you changed so you can always see the original or reset it with one tap.</p>
-    <p>Shooting something the library doesn't carry? Enter it by hand, or save it to <strong>My Bullets</strong> and pick it next time like any other bullet. Your bullets follow your account from phone to phone.</p>
-    <dl class="bl-summary">
-      <div><dt>Your edit</dt><dd>That load only</dd></div>
-      <div><dt>Library entry</dt><dd>As the maker published it</dd></div>
-      <div><dt>What you changed</dt><dd>Marked, with the original one tap away</dd></div>
-      <div><dt>My Bullets</dt><dd>Follow your account from phone to phone</dd></div>
-    </dl>
+    <div class="bl-split">
+      <div class="bl-copy">
+        <h2>Your edits stay yours</h2>
+        <p>The library gives you a starting point, not a cage. Trued your BC on steel? Change it. Your calipers say the bullet runs a few thousandths long? Change that too.</p>
+        <p>Your edits apply to that load only. The library entry stays as the maker published it, and the app marks what you changed so you can always see the original or reset it with one tap.</p>
+        <p>Shooting something the library doesn't carry? Enter it by hand, or save it to <strong>My Bullets</strong> and pick it next time like any other bullet. Your bullets follow your account from phone to phone.</p>
+        <dl class="bl-summary">
+          <div><dt>Your edit</dt><dd>That load only</dd></div>
+          <div><dt>Library entry</dt><dd>As the maker published it</dd></div>
+          <div><dt>What you changed</dt><dd>Marked, with the original one tap away</dd></div>
+          <div><dt>My Bullets</dt><dd>Follow your account from phone to phone</dd></div>
+        </dl>
+      </div>
+      <figure class="bl-shot">
+        <div class="frame"><img src="../assets/img/bl-edited-reset.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Bullet section marked From Library, Edited, with BC changed to 0.300 and a note showing the library value 0.292 and a Reset button."></div>
+        <figcaption class="label">Edits marked, one-tap reset</figcaption>
+      </figure>
+    </div>
 
     <h2>Works offline, stays current</h2>
     <p>The whole library lives on your phone. Works offline and new bullets are automatically added.</p>
