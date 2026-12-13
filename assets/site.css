@@ -35,7 +35,7 @@
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #EFF0EA; --panel: #FFFFFF; --panel-low: #F6F7F1; --line: #D3D7C8; --line-strong: #98A08C;
+    --bg: #ECEDEE; --panel: #FFFFFF; --panel-low: #F6F7F8; --line: #D2D5D9; --line-strong: #979DA4;
     --fg: #161A12; --muted: #525B48; --accent: #2E6596; --accent-soft: #D6E4F1; --flag: #9A7400; color-scheme: light;
   }
 }
@@ -239,7 +239,7 @@ h2 {
   padding-bottom: 24px;
 }
 @media (prefers-color-scheme: light) {
-  .amv { --amv-grid: #E0E3D8; --amv-blue-soft: #A8C7EA; --amv-blue-wash: #DCE7F3; --amv-load: #858C7F; --amv-amber: #8F6210; --amv-amber-wash: #F4EAD5; }
+  .amv { --amv-grid: #DFE1E4; --amv-blue-soft: #A8C7EA; --amv-blue-wash: #DCE7F3; --amv-load: #858C7F; --amv-amber: #8F6210; --amv-amber-wash: #F4EAD5; }
 }
 .paper.amv .wrap { max-width: 1080px; }   /* the same column as the chrono section below, so both line up */
 /* Adaptive MV hero: a range photo fills the right half (the chrono on the rail stays in view, clear of the title), fading into a dark ground behind the text. Dark in both themes. */
@@ -324,7 +324,7 @@ h2 {
 @media (prefers-color-scheme: light) {
   .al {
     --al-g2: #2E8C9A; --al-g3: #5A9E7C; --al-g4: #C2668F; --al-g5: #C96F2E; --al-g6: #7E6BB8; --al-g7: #B7791F; --al-g8: #8A8420; --al-g9: #4A78B0; --al-g10: #1F8FAF; --al-g11: #8A6A40; --al-g12: #3E9484;
-    --al-line2: #C2C7B6; --al-blue-soft: #A8C7EA; --al-blue-wash: #DCE7F3; --al-amber: #8F6210; --al-amber-wash: #F4EAD5;
+    --al-line2: #C1C5CA; --al-blue-soft: #A8C7EA; --al-blue-wash: #DCE7F3; --al-amber: #8F6210; --al-amber-wash: #F4EAD5;
   }
 }
 .paper.al .wrap { max-width: 1080px; }   /* the diagram's width, so the header lines up with it */
