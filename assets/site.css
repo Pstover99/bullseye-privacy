@@ -3002,6 +3002,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .bts-k { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; font: 500 0.72rem/1.3 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .bts-sub { font: 700 1.4rem/1.15 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 18px; }
 .bts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.bts-grid .bts-tag { display: inline-block; margin: 0 0 12px; }   /* "Wind Corridor" over the cards that describe it */
 .bts-grid h3 { font-size: 1.05rem; }
 .bts-grid h3 .sn-tag { display: inline-block; margin-top: 6px; vertical-align: 2px; }
 .bts-grid p { font-size: 0.9rem; }
