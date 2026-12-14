@@ -157,6 +157,9 @@ PAGES = [
     ("delete-data/index.html", "_pages/delete-data.html", "../",
      "Delete data · Bullseye Ballistics",
      "How to delete data from Bullseye Ballistics without deleting your account."),
+    ("calypso-reel-b3a43b/index.html", "_pages/calypso-reel-b3a43b.html", "../",
+     "Calypso · Bullseye Ballistics",
+     "Calypso video."),
     ("404.html", "_pages/404.html", "/",
      "Page not found · Bullseye Ballistics",
      "There is no page at this address."),
@@ -225,8 +228,8 @@ def next_button(path: str) -> str:
     )
 
 
-# Pages not linked from anywhere yet, kept out of search results until they are.
-NOINDEX = set()
+# Pages not linked from anywhere, kept out of search results: unlisted pages shared by link only.
+NOINDEX = {"calypso-reel-b3a43b/index.html"}
 
 
 def inline(text: str) -> str:
@@ -387,7 +390,7 @@ def build(output: str, source: str, root: str, title: str, description: str) -> 
         "{{BODY}}": body_for(source).rstrip("\n") + next_button(path),
         "{{TITLE}}": html.escape(title),
         "{{DESCRIPTION}}": html.escape(description),
-        "{{ROBOTS}}": '\n<meta name="robots" content="noindex">' if output in NOINDEX else "",
+        "{{ROBOTS}}": '\n<meta name="robots" content="noindex, nofollow">' if output in NOINDEX else "",
         "{{CSS_V}}": version("assets/site.css"),
         "{{JS_V}}": version("assets/site.js"),
         "{{URL}}": SITE + ("" if output == "404.html" else path),
