@@ -1,0 +1,90 @@
+<section class="sp">
+  <div class="wrap">
+    <div class="label">Feature request</div>
+    <h1>Request a <span>feature</span></h1>
+    <p class="sp-lead">Tell us what you want Bullseye Ballistics to do next. We read every request and use them to prioritize features on our development roadmap.</p>
+
+    <div class="sp-grid">
+      <div class="panel sp-form-panel">
+        <h2>Your idea</h2>
+        <p class="sp-note">Describe what the feature should do and the problem it solves for you. The more specific, the better.</p>
+
+        <div class="sp-msg sp-msg--ok" data-fs-success role="status">Thanks, your request is in. We'll factor it into our roadmap.</div>
+        <div class="sp-msg sp-msg--err" data-fs-error="" role="alert"></div>
+
+        <form id="feature-form" class="sp-form" action="https://formspree.io/f/xwlbbygj" method="POST">
+          <input type="hidden" name="_subject" value="Bullseye feature request">
+          <div class="sp-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="sp-field">
+            <label for="fr-title">Feature idea</label>
+            <input id="fr-title" name="feature" type="text" maxlength="120" placeholder="A short title" required data-fs-field>
+            <span class="sp-err" data-fs-error="feature"></span>
+          </div>
+
+          <div class="sp-field">
+            <label for="fr-description">Description</label>
+            <textarea id="fr-description" name="description" rows="7" placeholder="What should it do, and what problem does it solve?" required data-fs-field></textarea>
+            <span class="sp-err" data-fs-error="description"></span>
+          </div>
+
+          <div class="sp-row">
+            <div class="sp-field">
+              <label for="fr-area">Area of the app</label>
+              <select id="fr-area" name="area" required data-fs-field>
+                <option value="" selected disabled>Choose an area</option>
+                <option>Wind Corridor</option>
+                <option>Load Development</option>
+                <option>Bullet Library</option>
+                <option>Data Capture</option>
+                <option>Supported Devices</option>
+                <option>Other</option>
+              </select>
+              <span class="sp-err" data-fs-error="area"></span>
+            </div>
+            <div class="sp-field">
+              <label for="fr-discipline">Your shooting discipline <small>optional</small></label>
+              <input id="fr-discipline" name="discipline" type="text" placeholder="e.g. PRS, ELR, hunting, F-Class" data-fs-field>
+              <span class="sp-err" data-fs-error="discipline"></span>
+            </div>
+          </div>
+
+          <fieldset class="sp-field fr-choice">
+            <legend>How important is it to you?</legend>
+            <div class="fr-options">
+              <label><input type="radio" name="importance" value="Nice to have" required data-fs-field> Nice to have</label>
+              <label><input type="radio" name="importance" value="Important"> Important</label>
+              <label><input type="radio" name="importance" value="Must have"> Must have</label>
+            </div>
+            <span class="sp-err" data-fs-error="importance"></span>
+          </fieldset>
+
+          <div class="sp-field">
+            <label for="fr-email">Email <small>optional, in case you want us to follow up</small></label>
+            <input id="fr-email" name="email" type="email" autocomplete="email" data-fs-field>
+            <span class="sp-err" data-fs-error="email"></span>
+          </div>
+
+          <button class="btn sp-submit" type="submit" data-fs-submit-btn>Send request</button>
+        </form>
+      </div>
+
+      <aside class="sp-aside" aria-label="Other ways to reach us">
+        <div class="panel">
+          <div class="label">Need help instead?</div>
+          <p>If something in the app isn't working, or you have a question, <a href="{{ROOT}}contact/">contact us</a> and we'll get back to you.</p>
+        </div>
+        <div class="panel">
+          <div class="label">See what's new</div>
+          <p>Your idea may already be on its way. The <a href="{{ROOT}}app-update-history/">App Update History</a> lists what changed in each release.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#feature-form', formId: 'xwlbbygj', useDefaultStyles: false });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1.1.5/dist/global.js" defer></script>
