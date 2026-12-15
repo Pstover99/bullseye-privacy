@@ -143,6 +143,10 @@ PAGES = [
      "Contact us · Bullseye Ballistics",
      "Contact Bullseye Ballistics for questions or support. Send a message, email or call. "
      "Support is provided by Core Bridge, LLC., the company behind the app."),
+    ("feature-request/index.html", "_pages/feature-request.html", "../",
+     "Request a feature · Bullseye Ballistics",
+     "Tell us what you want Bullseye Ballistics to do next. Feature requests help us prioritize "
+     "our development roadmap."),
     ("privacy/index.html", "PRIVACY_POLICY.md", "../",
      "Privacy policy · Bullseye Ballistics",
      "What Bullseye Ballistics accesses on your phone, what an optional backup contains, and how "
