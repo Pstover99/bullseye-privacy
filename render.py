@@ -164,6 +164,9 @@ PAGES = [
     ("calypso-reel-b3a43b/index.html", "_pages/calypso-reel-b3a43b.html", "../",
      "Calypso · Bullseye Ballistics",
      "Calypso video."),
+    ("athlon-rangecraft-chrono-4706a1/index.html", "_pages/athlon-rangecraft-chrono-4706a1.html", "../",
+     "Athlon Rangecraft Chrono · Bullseye Ballistics",
+     "Athlon Rangecraft Chrono video."),
     ("404.html", "_pages/404.html", "/",
      "Page not found · Bullseye Ballistics",
      "There is no page at this address."),
@@ -233,7 +236,7 @@ def next_button(path: str) -> str:
 
 
 # Pages not linked from anywhere, kept out of search results: unlisted pages shared by link only.
-NOINDEX = {"calypso-reel-b3a43b/index.html"}
+NOINDEX = {"calypso-reel-b3a43b/index.html", "athlon-rangecraft-chrono-4706a1/index.html"}
 
 
 def inline(text: str) -> str:
