@@ -3199,3 +3199,73 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .bl-split .bl-copy > h2:first-child { margin-top: 0; }
 .bl-split { margin-top: 60px; }
 .paper.bl .bl-split .bl-copy > p, .paper.bl .bl-split .bl-summary { max-width: 80ch; }
+
+/* Match Sharing (unlisted page): share sheet mock, tables, QR mock, Bluetooth animation */
+.ms-hero .wrap { align-items: center; }
+.ms-accent { color: var(--accent); }
+.ms-p { margin: 14px 0 0; color: var(--muted); max-width: 56ch; }
+.ms-small { margin: 18px 0 0; color: var(--muted); font-size: 0.9rem; padding-left: 12px; border-left: 2px solid var(--line-strong); }
+.ms-sheet-wrap { justify-self: center; width: 100%; max-width: 380px; }
+.ms-caring { font: 700 2.1rem/1.1 "Caveat", cursive; color: var(--accent); transform: rotate(-4deg); margin: 0 0 14px 8px; }
+.ms-sheet { justify-self: center; width: 100%; max-width: 380px; background: var(--panel); border: 1px solid var(--line); border-radius: 22px 22px 14px 14px; padding: 18px 16px 10px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+.ms-sheet::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--line-strong); margin: 0 auto 14px; }
+.ms-sheet-head { padding: 0 6px 12px; border-bottom: 1px solid var(--line); }
+.ms-sheet-head .label { display: block; color: var(--accent); }
+.ms-sheet-head b { font: 700 1.3rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .03em; }
+.ms-opt { display: flex; gap: 14px; align-items: center; padding: 13px 6px; border-bottom: 1px solid var(--line); }
+.ms-opt:last-child { border-bottom: 0; }
+.ms-opt b { display: block; font-weight: 600; }
+.ms-opt small { color: var(--muted); font-size: .82rem; }
+.ms-opt small.ms-off { color: var(--accent); font-weight: 600; }
+.ms-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 1.1rem; }
+.ms-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+.ms-table { background: var(--panel); border: 1px solid var(--line); padding: 18px 18px 8px; overflow-x: auto; }
+.ms-table h3 { font: 700 1.25rem/1.15 var(--font-display); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 10px; }
+.ms-table table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.ms-table th { text-align: left; font: 500 .72rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line-strong); }
+.ms-table td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--muted); }
+.ms-table tr:last-child td { border-bottom: 0; }
+.ms-table td:first-child { color: var(--fg); font-weight: 500; }
+.ms-table td b { color: var(--fg); font-weight: 500; }
+.ms-need, .ms-free { white-space: nowrap; font: 500 .74rem/1 var(--font-mono); padding: 4px 7px; border-radius: 4px; border: 1px solid var(--line-strong); color: var(--muted); display: inline-block; }
+.ms-free { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.ms-cards { display: grid; gap: 16px; }
+.ms-cards .panel .label, .ms-two .panel .label { color: var(--accent); }
+.ms-cards .panel b { color: var(--fg); font-weight: 500; }
+.ms-qr { justify-self: center; text-align: center; background: var(--panel); border: 1px solid var(--line); padding: 26px; width: 100%; max-width: 320px; }
+.ms-qr-code { width: 200px; margin: 0 auto; background: #fff; padding: 8px; }
+.ms-qr-svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
+.ms-qr p { margin: 16px 0 12px; }
+.ms-qr-btns { display: flex; gap: 10px; justify-content: center; }
+.ms-qr-btns span { font: 600 .85rem/1 var(--font-body); color: var(--accent); background: var(--accent-soft); padding: 9px 14px; border-radius: 18px; }
+.ms-anim { margin: 32px auto 0; max-width: 620px; }
+.ms-anim svg { display: block; width: 100%; height: auto; }
+.ms-ph { fill: var(--panel); stroke: var(--line-strong); stroke-width: 2.5; }
+.ms-scr { fill: var(--accent-soft); }
+.ms-btn { fill: var(--line-strong); }
+.ms-bt-mark { font-size: 25px; fill: var(--accent); }
+.ms-sender { font: 700 13px var(--font-body); fill: var(--accent); }
+.ms-cap text { font: 600 12px var(--font-body); fill: var(--muted); }
+.ms-wave { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: 0; transform-box: view-box; transform-origin: 280px 180px; animation: ms-wave 3s linear infinite; }
+.ms-check { fill: #3DDC84; font-size: 18px; font-weight: 700; opacity: .25; animation: ms-check 3s linear infinite; }
+@media (prefers-color-scheme: light) { .ms-check { fill: #1B7F45; } }
+@keyframes ms-wave { 0% { transform: scale(.08); opacity: 0; } 12% { opacity: .65; } 75% { opacity: .35; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes ms-check { 0%, 20% { opacity: .25; } 50%, 80% { opacity: 1; } 100% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .ms-wave, .ms-check { animation: none; } .ms-check { opacity: 1; } }
+.ms-two, .ms-three { display: grid; gap: 16px; margin-top: 28px; }
+.ms-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ms-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ms-steps3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ms-steps3 strong, .ms-three strong { color: var(--fg); font-weight: 500; }
+.ms-result { justify-self: center; width: 100%; max-width: 360px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 18px 20px; }
+.ms-res-name { font: 700 1.3rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .03em; }
+.ms-res-meta, .ms-res-ver { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+.ms-res-who { margin-top: 12px; font-weight: 500; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ms-badge { font: 500 .72rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); background: var(--accent-soft); padding: 5px 8px; border-radius: 4px; }
+.ms-badge::before { content: "\2713  "; }
+.ms-res-rate { margin-top: 10px; color: var(--muted); }
+.ms-res-rate b { color: #3DDC84; font-weight: 600; }
+@media (prefers-color-scheme: light) { .ms-res-rate b { color: #1B7F45; } }
+@media (max-width: 860px) {
+  .ms-tables, .ms-two, .ms-three, .ms-steps3 { grid-template-columns: minmax(0, 1fr); }
+}
