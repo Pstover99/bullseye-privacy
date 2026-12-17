@@ -167,6 +167,10 @@ PAGES = [
     ("athlon-rangecraft-chrono-4706a1/index.html", "_pages/athlon-rangecraft-chrono-4706a1.html", "../",
      "Athlon Rangecraft Chrono · Bullseye Ballistics",
      "Athlon Rangecraft Chrono video."),
+    ("match-sharing/index.html", "_pages/match-sharing.html", "../",
+     "Match Sharing · Bullseye Ballistics",
+     "Share a match and get one: the Bullseye Shared Library, links, QR codes, and Broadcast "
+     "match over Bluetooth to phones nearby, which works offline."),
     ("404.html", "_pages/404.html", "/",
      "Page not found · Bullseye Ballistics",
      "There is no page at this address."),
@@ -236,7 +240,7 @@ def next_button(path: str) -> str:
 
 
 # Pages not linked from anywhere, kept out of search results: unlisted pages shared by link only.
-NOINDEX = {"calypso-reel-b3a43b/index.html", "athlon-rangecraft-chrono-4706a1/index.html"}
+NOINDEX = {"calypso-reel-b3a43b/index.html", "match-sharing/index.html", "athlon-rangecraft-chrono-4706a1/index.html"}
 
 
 def inline(text: str) -> str:
