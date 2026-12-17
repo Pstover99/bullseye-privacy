@@ -3269,3 +3269,32 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 @media (max-width: 860px) {
   .ms-tables, .ms-two, .ms-three, .ms-steps3 { grid-template-columns: minmax(0, 1fr); }
 }
+/* Match Sharing: hero link down to Match Directors, and the Match Directors section. */
+.ms-md-link { margin: 18px 0 0; color: var(--muted); }
+.ms-md-link a { color: var(--accent); font-weight: 500; }
+.md-sec .md-beat { margin-top: 64px; }
+.md-sec .mx-copy h3 { font: 700 1.5rem/1.15 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 12px; text-wrap: balance; }
+.md-sec .mx-copy > p { margin: 0 0 12px; color: var(--muted); max-width: 64ch; }
+.md-sec .mx-copy > p strong { color: var(--fg); font-weight: 500; }
+.md-sec .mx-split.rev { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.mx-copy .md-flags { margin: 4px 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.md-flags li { margin: 0; padding-left: 22px; position: relative; max-width: 54ch; color: var(--muted); }
+.md-flags li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 9px; height: 9px; background: var(--flag); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.md-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.md-ways .md-wide { grid-column: 1 / -1; }
+.md-ways .md-wide p { max-width: 90ch; }
+.md-ways .panel .label { color: var(--accent); }
+.md-ways h3 { margin: 8px 0 6px; }
+.md-ways p { margin: 0; color: var(--muted); }
+.md-ways strong { color: var(--fg); font-weight: 500; }
+.md-compare { margin-top: 8px; }
+.md-compare th:nth-child(3), .md-compare td:nth-child(3) { color: var(--fg); }
+.md-compare td:nth-child(3) b { color: var(--accent); }
+@media (max-width: 900px) { .md-sec .mx-split.rev { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .md-ways { grid-template-columns: minmax(0, 1fr); } .md-compare table { min-width: 560px; } }
+.md-sec .md-close { margin-top: 44px; max-width: 80ch; }
+.md-sec .md-close-lead { margin: 0; font-size: 1.2rem; font-weight: 500; color: var(--fg); }
+.md-sec .md-close ul { margin: 16px 0 0; padding-left: 1.1rem; color: var(--muted); }
+.md-sec .md-close li { margin-bottom: 10px; }
+.md-sec .md-close li strong { color: var(--fg); font-weight: 500; }
+.md-sec .md-close ul + .md-close-lead { margin-top: 18px; }
