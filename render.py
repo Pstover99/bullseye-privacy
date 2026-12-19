@@ -139,6 +139,10 @@ PAGES = [
      "Bullet Library · Bullseye Ballistics",
      "More than 700 match and hunting bullets inside the Bullseye Ballistics app. Search by "
      "caliber, maker or weight, tap your bullet, and its BC, weight and length land in your load."),
+    ("factory-ammo-library/index.html", "_pages/factory-ammo-library.html", "../",
+     "Factory Ammo Library · Bullseye Ballistics",
+     "Pick the exact factory load you shoot and Bullseye Ballistics fills in the bullet, BC and "
+     "muzzle velocity: 2,640 loads from 33 makers across 130 cartridges."),
     ("contact/index.html", "_pages/contact.html", "../",
      "Contact us · Bullseye Ballistics",
      "Contact Bullseye Ballistics for questions or support. Send a message, email or call. "
@@ -171,6 +175,9 @@ PAGES = [
      "Match Sharing · Bullseye Ballistics",
      "Share a match and get one: the Bullseye Shared Library, links, QR codes, and Broadcast "
      "match over Bluetooth to phones nearby, which works offline."),
+    ("sean/index.html", "_pages/sean.html", "../",
+     "Unlisted pages · Bullseye Ballistics",
+     "Unlisted pages."),
     ("404.html", "_pages/404.html", "/",
      "Page not found · Bullseye Ballistics",
      "There is no page at this address."),
@@ -240,7 +247,7 @@ def next_button(path: str) -> str:
 
 
 # Pages not linked from anywhere, kept out of search results: unlisted pages shared by link only.
-NOINDEX = {"calypso-reel-b3a43b/index.html", "match-sharing/index.html", "athlon-rangecraft-chrono-4706a1/index.html"}
+NOINDEX = {"calypso-reel-b3a43b/index.html", "match-sharing/index.html", "athlon-rangecraft-chrono-4706a1/index.html", "factory-ammo-library/index.html", "sean/index.html"}
 
 
 def inline(text: str) -> str:
