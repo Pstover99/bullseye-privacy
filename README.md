@@ -66,7 +66,7 @@ have drifted.
 | Hit Probability | `_pages/hit-probability.html`; its shot-cloud figure is inline SVG in the page |
 | Account deletion | `_pages/delete-account.html` |
 | Data deletion, keeping the account | `_pages/delete-data.html` |
-| Moving Target Coach (unlisted) | `_pages/moving-target.html`; the coach itself is `assets/moving-target-coach.html` |
+| Moving Target Coach | `_pages/moving-target.html`; the coach itself is `assets/moving-target-coach.html` |
 | App Update History (newest release first) | `_pages/app-update-history.html` |
 | Terms of Use | `_pages/terms.html`, from "Bullseye Ballistics - Terms of Use.docx" |
 | Not-found page | `_pages/404.html` |
