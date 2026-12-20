@@ -191,7 +191,7 @@ PAGES = [
 NAV = {
     "FEATURES": "features/", "SAGITTA": "sagitta/", "SENSORS": "sensors/", "LOADDEV": "load-development/",
     "WIND": "wind-corridor/", "EXTERNAL": "external-display/",
-    "HUNTING": "hunting/", "MATCHES": "matches/", "LIVEWIND": "live-wind/",
+    "HUNTING": "hunting/", "MATCHES": "matches/", "MOVINGTARGET": "moving-target/", "LIVEWIND": "live-wind/",
     "TRUING": "truing/", "HOOD": "under-the-hood/", "HITPROB": "hit-probability/", "COMPARISON": "comparison/",
     "SOLVER": "choosing-a-solver/", "OPEN": "open-ecosystem/", "GET": "get-the-app/",
     "CHRONO": "chrono/", "ADAPTIVEMV": "adaptive-mv/", "AUTOLOG": "auto-logging/",
@@ -200,7 +200,7 @@ NAV = {
 # The dropdowns, by the {{GROUP_...}} key: the group of the page you're on is marked too.
 NAV_GROUPS = {
     "FEATURES": ["FEATURES", "SAGITTA", "SENSORS", "WIND", "EXTERNAL", "CHRONO", "ADAPTIVEMV", "BULLETLIB", "AUTOLOG"],
-    "FIELD": ["HUNTING", "MATCHES", "LIVEWIND"],
+    "FIELD": ["HUNTING", "MATCHES", "MOVINGTARGET", "LIVEWIND"],
     "HOOD": ["TRUING", "HOOD", "HITPROB", "LOADDEV", "DATACAPTURE"],
     "COMPARE": ["SOLVER", "OPEN", "COMPARISON"],
 }
@@ -220,6 +220,7 @@ READING_ORDER = [
     ("auto-logging/", "Auto Logging", "Every shot logged the moment it's fired"),
     ("hunting/", "Hunting", "Hunting Zero and Hunt Mode"),
     ("matches/", "Matches", "From match book to first shot"),
+    ("moving-target/", "Moving Target Coach", "How the lead on a moving target works"),
     ("live-wind/", "Live Wind", "Your wind meter, live in the solver"),
     ("under-the-hood/", "Solver Technical Detail", "How wind and elevation become a hold"),
     ("truing/", "Truing the Solver", "Match the solver to your rifle"),
@@ -251,7 +252,7 @@ def next_button(path: str) -> str:
 
 
 # Pages not linked from anywhere, kept out of search results: unlisted pages shared by link only.
-NOINDEX = {"calypso-reel-b3a43b/index.html", "match-sharing/index.html", "athlon-rangecraft-chrono-4706a1/index.html", "factory-ammo-library/index.html", "moving-target/index.html", "sean/index.html"}
+NOINDEX = {"calypso-reel-b3a43b/index.html", "match-sharing/index.html", "athlon-rangecraft-chrono-4706a1/index.html", "factory-ammo-library/index.html", "sean/index.html"}
 
 
 def inline(text: str) -> str:
