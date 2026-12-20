@@ -3307,3 +3307,12 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .fa-makers li span { font: 500 0.85rem/1.5 var(--font-mono); color: var(--muted); }
 @media (max-width: 800px) { .paper .fa-makers { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(17, auto); } }
 .fa-makers li::before { content: none !important; display: none !important; }
+
+/* Moving Target Coach page (_pages/moving-target.html). The coach itself is assets/moving-target-coach.html. */
+.mt-doc { padding-block: 40px 24px; }
+.mt-demo-section { padding-block: 8px 8px; }
+.mt-demo { background: #101311; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.mt-demo iframe { display: block; width: 100%; height: clamp(760px, 92vh, 1100px); border: 0; }
+/* At 900px and wider the coach is two columns and about 1,090px tall: show all of it. Narrower, it scrolls inside the frame. */
+@media (min-width: 900px) { .mt-demo iframe { height: 1100px; } }
+.mt-hint { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }

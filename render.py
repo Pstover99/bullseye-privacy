@@ -175,6 +175,10 @@ PAGES = [
      "Match Sharing · Bullseye Ballistics",
      "Share a match and get one: the Bullseye Shared Library, links, QR codes, and Broadcast "
      "match over Bluetooth to phones nearby, which works offline."),
+    ("moving-target/index.html", "_pages/moving-target.html", "../",
+     "Moving Target Coach · Bullseye Ballistics",
+     "See how the lead on a moving target works: an interactive coach with a scope view and a "
+     "view from above, for Ambush and Tracking, and the mistakes that cause misses."),
     ("sean/index.html", "_pages/sean.html", "../",
      "Unlisted pages · Bullseye Ballistics",
      "Unlisted pages."),
@@ -247,7 +251,7 @@ def next_button(path: str) -> str:
 
 
 # Pages not linked from anywhere, kept out of search results: unlisted pages shared by link only.
-NOINDEX = {"calypso-reel-b3a43b/index.html", "match-sharing/index.html", "athlon-rangecraft-chrono-4706a1/index.html", "factory-ammo-library/index.html", "sean/index.html"}
+NOINDEX = {"calypso-reel-b3a43b/index.html", "match-sharing/index.html", "athlon-rangecraft-chrono-4706a1/index.html", "factory-ammo-library/index.html", "moving-target/index.html", "sean/index.html"}
 
 
 def inline(text: str) -> str:
