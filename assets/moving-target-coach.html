@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101311">
+<title>Moving Target Coach</title>
+<meta name="robots" content="noindex">
+<style>
+/* Fonts are the site's own, self-hosted in assets/fonts, so the coach makes no third-party request. */
+@font-face { font-family: "Rajdhani"; font-weight: 600; font-display: swap; src: url("fonts/rajdhani-600.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-weight: 700; font-display: swap; src: url("fonts/rajdhani-700.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-500.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("fonts/ibm-plex-sans.woff2") format("woff2"); }
+:root {
+  --bg: #101311; --panel: #1E241D; --panel-low: #171B16; --line: #2C332A; --line-strong: #4B5546;
+  --fg: #ECF0E8; --muted: #9AA694; --accent: #5B9BD5; --accent-soft: #132638; --flag: #E8B931;
+  --hit: #5CC98A; --miss: #E8776B;
+  --display: "Rajdhani", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.5 var(--body); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app { max-width: 1000px; margin: 0 auto; padding: 14px 14px 24px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.label { font: 500 12px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.btn { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-low); color: var(--fg); padding: 0 12px; font-weight: 500; }
+.btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: #CFE3F6; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips .btn { border-radius: 22px; font-size: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.scope { background: #050607; border-color: var(--line-strong); padding: 6px; }
+canvas { display: block; width: 100%; height: auto; margin: 0 auto; }
+#scope { max-width: 460px; aspect-ratio: 348 / 350; }
+#top { aspect-ratio: 340 / 210; }
+#budget { aspect-ratio: 340 / 74; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.play { min-width: 104px; border: none; background: var(--accent); color: #0B1520; font: 700 20px/1 var(--display); letter-spacing: 0.04em; }
+.icon { width: 48px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.checks { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: #C9D1C4; }
+.checks label { display: flex; align-items: center; gap: 6px; min-height: 32px; }
+.checks input { width: 20px; height: 20px; accent-color: var(--accent); }
+.paused { min-height: 20px; font-size: 14px; color: var(--flag); }
+.result h2 { margin: 0 0 4px; font: 700 22px/1.2 var(--display); }
+.result p { margin: 0 0 6px; color: #C9D1C4; }
+.result .learn { color: var(--flag); font-size: 14px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.grid3 { display: grid; grid-template-columns: 0.8fr 1fr 1fr; gap: 8px; align-items: center; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #C9D1C4; }
+input[type=number] { min-height: 44px; width: 100%; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font: 400 15px var(--mono); padding: 0 8px; }
+input[type=number].gap { border-color: var(--flag); }
+.small { font-size: 13px; color: var(--muted); }
+.rowname { font-weight: 600; }
+.note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="col">
+    <div class="seg" role="group" aria-label="Technique">
+      <button type="button" class="btn" id="tAmb" aria-pressed="true">Ambush</button>
+      <button type="button" class="btn" id="tTrk" aria-pressed="false">Tracking</button>
+    </div>
+    <div class="chips" id="scenarios" role="group" aria-label="Scenario"></div>
+    <div class="card scope"><canvas id="scope" role="img" aria-label="Scope view"></canvas></div>
+    <div class="controls">
+      <button type="button" class="btn play" id="play">Play</button>
+      <button type="button" class="btn icon" id="replay" aria-label="Replay from the start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+      <div class="chips" id="speeds" role="group" aria-label="Playback speed"></div>
+      <button type="button" class="btn icon" id="dir" aria-label="Target moving right. Flip direction"><svg id="dirIcon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="#E8B931" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="pBreak" checked>Pause at the break</label>
+      <label><input type="checkbox" id="pImpact">Pause at impact</label>
+    </div>
+    <div class="paused" id="paused" aria-live="polite"></div>
+  </div>
+
+  <div class="col">
+    <div class="card">
+      <div class="label">From above · the same moment</div>
+      <canvas id="top" role="img" aria-label="Top-down view: the bullet travels downrange while the plate crosses, and they meet at the impact point"></canvas>
+    </div>
+    <div class="card">
+      <div class="label">Time the lead has to cover</div>
+      <canvas id="budget" role="img" aria-label="Time bar"></canvas>
+    </div>
+    <div class="card result" id="result" aria-live="polite"></div>
+    <div class="card" style="display: flex; flex-direction: column; gap: 10px">
+      <div class="label">Inputs</div>
+      <div class="grid4">
+        <label class="field">Yards<input type="number" step="25" id="dist"></label>
+        <label class="field">Speed mph<input type="number" step="0.1" id="mph"></label>
+        <label class="field">Wind mph<input type="number" step="0.5" id="wind"></label>
+        <label class="field">Plate in<input type="number" step="1" id="plate"></label>
+      </div>
+      <div class="seg" role="group" aria-label="Wind direction">
+        <button type="button" class="btn" id="wLeft" aria-pressed="true">Wind from left (9:00)</button>
+        <button type="button" class="btn" id="wRight" aria-pressed="false">Wind from right (3:00)</button>
+      </div>
+      <div class="grid3">
+        <div class="small">Timing</div><div class="small">Your setting (s)</div><div class="small">How you shot (s)</div>
+        <div class="rowname">Ambush</div>
+        <input type="number" step="0.01" min="0" id="sAmb" aria-label="Ambush setting in seconds">
+        <input type="number" step="0.01" min="0" id="aAmb" aria-label="How you actually shot Ambush, in seconds">
+        <div class="rowname">Tracking</div>
+        <input type="number" step="0.01" min="0" id="sTrk" aria-label="Tracking setting in seconds">
+        <input type="number" step="0.01" min="0" id="aTrk" aria-label="How you actually shot Tracking, in seconds">
+      </div>
+      <div class="small">Your timing is the extra time, on top of the bullet's flight, that the target keeps moving before the bullet is on its way. The setting sizes the lead; how you shot is what really happened. When they differ, Done right misses by the gap.</div>
+    </div>
+    <div class="note">Numbers come from a simplified solver (G7 drag, standard air) and an example 6.5 Creedmoor load: 140 gr, G7 BC 0.326, 2,710 fps, 100 yd zero.</div>
+  </div>
+</main>
+<script>
+(function () {
+'use strict';
+// ---------- simplified trajectory (G7 drag, standard air, flat fire) ----------
+var G7=[[0,0.1198],[0.05,0.1197],[0.1,0.1196],[0.15,0.1194],[0.2,0.1193],[0.25,0.1194],[0.3,0.1194],[0.35,0.1194],[0.4,0.1193],[0.45,0.1193],[0.5,0.1194],[0.55,0.1193],[0.6,0.1194],[0.65,0.1197],[0.7,0.1202],[0.725,0.1207],[0.75,0.1215],[0.775,0.1226],[0.8,0.1242],[0.825,0.1266],[0.85,0.1306],[0.875,0.1368],[0.9,0.1464],[0.925,0.166],[0.95,0.2054],[0.975,0.2993],[1,0.3803],[1.025,0.4015],[1.05,0.4043],[1.075,0.4034],[1.1,0.4014],[1.125,0.3987],[1.15,0.3955],[1.2,0.3884],[1.25,0.381],[1.3,0.3732],[1.35,0.3657],[1.4,0.358],[1.5,0.344],[1.55,0.3376],[1.6,0.3315],[1.65,0.326],[1.7,0.3209],[1.75,0.316],[1.8,0.3117],[1.85,0.3078],[1.9,0.3042],[1.95,0.301],[2,0.298],[2.05,0.2951],[2.1,0.2922],[2.15,0.2892],[2.2,0.2864],[2.25,0.2835],[2.3,0.2807],[2.35,0.2779],[2.4,0.2752],[2.45,0.2725],[2.5,0.2697],[2.55,0.267],[2.6,0.2643],[2.65,0.2615],[2.7,0.2588],[2.75,0.2561],[2.8,0.2533],[2.85,0.2506],[2.9,0.2479],[2.95,0.2451],[3,0.2424]];
+function cdG7(m){if(m>=3)return 0.2424;for(var i=1;i<G7.length;i++){if(m<=G7[i][0]){var a=G7[i-1],b=G7[i];return a[1]+(b[1]-a[1])*(m-a[0])/(b[0]-a[0]);}}return 0.2424;}
+var LOAD={mvFps:2710,bcG7:0.326,sightIn:1.75,zeroYd:100};
+var V0=LOAD.mvFps*0.3048;
+function fly(th,maxX,rec){var k=1.225*Math.PI/8/(LOAD.bcG7*703.0696);var x=0,y=0,vx=V0*Math.cos(th),vy=V0*Math.sin(th),t=0,n=0,dt=0.0005;var out=rec?[[0,0]]:null;
+  while(x<maxX&&t<6){var v=Math.hypot(vx,vy);var a=k*cdG7(v/340.3)*v;vx-=a*vx*dt;vy-=(a*vy+9.80665)*dt;x+=vx*dt;y+=vy*dt;t+=dt;n++;if(rec&&n%8===0)out.push([t,x]);}
+  var f=(x-maxX)/(vx*dt);t-=f*dt;if(rec)out.push([t,maxX]);return{y:y-vy*dt*f,t:t,out:out};}
+var ZERO=null,CACHE={};
+function solveAt(R){var key=R.toFixed(1);if(CACHE[key])return CACHE[key];var h=LOAD.sightIn*0.0254;
+  if(ZERO===null){var lo=0,hi=0.01;for(var i=0;i<40;i++){var m=(lo+hi)/2;if(fly(m,LOAD.zeroYd*0.9144,false).y<h)lo=m;else hi=m;}ZERO=(lo+hi)/2;}
+  var r=fly(ZERO,R,true);return(CACHE[key]={tof:r.t,samples:r.out});}
+function num(v,d){var n=parseFloat(v);return isFinite(n)?n:d;}
+
+// ---------- scenarios ----------
+var SCEN={ambush:[['right','Done right'],['late','Late break'],['jerk','Jerked trigger'],['wind','Wind on wrong side']],
+          tracking:[['right','Done right'],['stopped','Stopped swing'],['jerk','Jerked trigger'],['wind','Wind on wrong side']]};
+var INTRO={
+ 'ambush-right':'The crosshair waits ahead of the plate. When the plate reaches the lead mark you react and press. Watch how your timing and the bullet\u2019s flight carry it to the crosshair.',
+ 'ambush-late':'Same hold as Done right, but the shot breaks 0.15 s later than your usual timing.',
+ 'ambush-jerk':'Same hold as Done right, but the trigger is jerked and the rifle moves as the shot breaks.',
+ 'ambush-wind':'Holding wind and lead together, but the wind is held on the wrong side of the lead.',
+ 'tracking-right':'The crosshair swings with the plate, already holding the lead, and keeps moving through the shot.',
+ 'tracking-stopped':'A common mistake: the swing stops the moment you decide to shoot, but the press still takes time.',
+ 'tracking-jerk':'Swinging correctly, but the trigger is jerked as the shot breaks.',
+ 'tracking-wind':'Holding wind and lead together, but the wind is held on the wrong side of the lead.'
+};
+var S={tech:'ambush',scen:'right',dir:1,playing:false,speedMul:1,pauseBreak:true,pauseImpact:false,showResult:false,pausedAt:'',
+       dist:'500',mph:'3',wind:'8',windFrom:'left',plate:'12',sAmb:'0.25',sTrk:'0.05',aAmb:'0.25',aTrk:'0.05'};
+var simT=0,raf=0,last=0,donePB=false,donePI=false,M=null,MK='';
+
+function buildModel(s){
+  var Ryd=Math.max(50,num(s.dist,500)),R=Ryd*0.9144;var sol=solveAt(R);var tof=sol.tof;
+  var cross=num(s.wind,8)*0.44704*(s.windFrom==='left'?1:-1);
+  var driftMil=cross*(tof-R/V0)/R*1000;var windHold=-driftMil;
+  var omega=Math.max(0.05,num(s.mph,3)*0.44704/R*1000);
+  var dA=Math.max(0,num(s.aAmb,0.25)),dT=Math.max(0,num(s.aTrk,0.05)),sA=Math.max(0,num(s.sAmb,0.25)),sT=Math.max(0,num(s.sTrk,0.05));
+  var plate=Math.max(0.1,num(s.plate,12)*0.0254/R*1000);
+  var dir=s.dir,sc=s.scen,tech=s.tech;
+  var L=omega*((tech==='ambush'?sA:sT)+tof);
+  var Hw=Math.max(6,L+3),x0=-dir*Hw;
+  function xt(t){return x0+dir*omega*t;}
+  var holdW=sc==='wind'?-windHold:windHold;
+  var jx=sc==='jerk'?-0.35:0,jy=sc==='jerk'?0.25:0;
+  var T,A=0,td,tb,aimB,delay,ret;
+  if(tech==='ambush'){
+    T=-dir*0.5;A=T+dir*L;td=(T-x0)/(dir*omega);delay=dA+(sc==='late'?0.15:0);tb=td+delay;aimB=A+holdW+jx;
+    ret=function(t){return A+holdW+((t>=tb&&t<tb+0.15)?jx:0);};
+  }else{
+    T=-dir*1.0;td=(T-x0)/(dir*omega);
+    if(sc==='stopped'){delay=dA;tb=td+dA;var frozen=xt(td)+dir*L+holdW;aimB=frozen;ret=function(t){return t<td?xt(t)+dir*L+holdW:frozen;};}
+    else{delay=dT;tb=td+dT;aimB=xt(tb)+dir*L+holdW-dir*omega*dT+jx;ret=function(t){return xt(t)+dir*L+holdW+((t>=tb&&t<tb+0.15)?jx:0);};}
+  }
+  var ti=tb+tof,ix=aimB+driftMil,iy=jy,xti=xt(ti);
+  return{sA:sA,sT:sT,dA:dA,dT:dT,Ryd:Ryd,R:R,tof:tof,samples:sol.samples,cross:cross,driftMil:driftMil,windHold:windHold,omega:omega,plate:plate,dir:dir,sc:sc,tech:tech,L:L,Hw:Hw,xt:xt,T:T,A:A,td:td,tb:tb,ti:ti,tEnd:ti+0.9,aimB:aimB,ix:ix,iy:iy,xti:xti,
+    hit:Math.abs(ix-xti)<=plate/2&&Math.abs(iy)<=plate/2,missMil:(ix-xti)*dir,delay:delay,ret:ret};
+}
+function model(){var k=[S.tech,S.scen,S.dir,S.dist,S.mph,S.wind,S.windFrom,S.plate,S.sAmb,S.sTrk,S.aAmb,S.aTrk].join('|');if(k!==MK){MK=k;M=buildModel(S);}return M;}
+
+// ---------- drawing ----------
+function prep(cv,w,h){var d=window.devicePixelRatio||1;var cw=cv.clientWidth||w;var ch=cw*h/w;var pw=Math.round(cw*d),ph=Math.round(ch*d);
+  if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}var c=cv.getContext('2d');var s=cw/w*d;c.setTransform(s,0,0,s,0,0);return c;}
+var cvS=document.getElementById('scope'),cvT=document.getElementById('top'),cvB=document.getElementById('budget');
+function phase(m,t){
+  if(t<m.td)return m.tech==='ambush'?'Waiting at the lead mark':'Swinging with the plate, holding lead';
+  if(t<m.tb){if(m.tech==='ambush')return m.sc==='late'?'At the mark: pressing\u2026 late':'At the mark: pressing';return m.sc==='stopped'?'Swing stopped: pressing':'Pressing, swing keeps going';}
+  if(t<m.ti)return 'Bullet in flight \u00b7 '+m.tof.toFixed(2)+' s';
+  return m.hit?'HIT':'MISS';
+}
+function drawScope(m,t){
+  var c=prep(cvS,348,350),W=348,H=350,cx=174,cy=163,r=152,sc=r/7;var ret=m.ret(t),ps=m.plate*sc,gy=cy+ps/2+22,x,i,e,sx;
+  c.fillStyle='#050607';c.fillRect(0,0,W,H);
+  c.save();c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.clip();
+  c.fillStyle='#A9BCC4';c.fillRect(0,0,W,gy-8);c.fillStyle='#5E5C40';c.fillRect(0,gy-8,W,10);c.fillStyle='#776E4E';c.fillRect(0,gy+2,W,H);
+  c.strokeStyle='#5A5236';c.lineWidth=1.2;
+  for(x=Math.floor((ret-9)*2)/2;x<=ret+9;x+=0.5){sx=cx+(x-ret)*sc;c.beginPath();c.moveTo(sx,gy+8);c.lineTo(sx+4,gy+16);c.stroke();if(Math.abs(x-Math.round(x))<0.01){c.beginPath();c.moveTo(sx-6,gy+34);c.lineTo(sx-1,gy+40);c.stroke();}}
+  c.strokeStyle='#3A3022';c.lineWidth=3;c.beginPath();c.moveTo(cx+(-m.Hw-ret)*sc,gy-2);c.lineTo(cx+(m.Hw-ret)*sc,gy-2);c.stroke();
+  c.fillStyle='#3B2F22';[-m.Hw,m.Hw].forEach(function(e){var sx=cx+(e-ret)*sc;c.fillRect(sx-4,cy-ps/2-26,8,gy-(cy-ps/2-26));});
+  var xt=m.xt(t),px=cx+(xt-ret)*sc;
+  c.fillStyle='#3B2F22';c.fillRect(px-2,cy+ps/2,4,gy-(cy+ps/2));c.fillRect(px-9,gy-7,18,6);
+  c.fillStyle='#EDE8DC';c.fillRect(px-ps/2,cy-ps/2,ps,ps);c.strokeStyle='#2B2B2B';c.lineWidth=1;c.strokeRect(px-ps/2,cy-ps/2,ps,ps);
+  if(t<m.ti){
+    if(m.tech==='ambush'){var lx=cx+(m.T-ret)*sc;c.fillStyle='#C98A00';c.beginPath();c.moveTo(lx-7,cy-22);c.lineTo(lx+7,cy-22);c.lineTo(lx,cy-10);c.closePath();c.fill();c.font='600 11px "IBM Plex Sans", sans-serif';c.textAlign='center';c.fillText('lead mark',lx,cy-27);}
+    else if(t<m.tb){var yb=cy-ps/2-14;c.strokeStyle='#C98A00';c.lineWidth=2;c.beginPath();c.moveTo(px,yb);c.lineTo(cx,yb);c.moveTo(px,yb-5);c.lineTo(px,yb+5);c.moveTo(cx,yb-5);c.lineTo(cx,yb+5);c.stroke();c.fillStyle='#C98A00';c.font='600 11px "IBM Plex Sans", sans-serif';c.textAlign='center';c.fillText('lead '+m.L.toFixed(2),(px+cx)/2,yb-6);}
+  }
+  if(t>=m.ti){
+    var age=t-m.ti;
+    if(m.hit){var hx=px+(m.ix-m.xti)*sc,hy=cy+m.iy*sc;c.fillStyle='#B4381F';c.beginPath();c.arc(hx,hy,3.5,0,Math.PI*2);c.fill();if(age<0.5){c.strokeStyle='rgba(232,185,49,'+(1-age*2)+')';c.lineWidth=3;c.strokeRect(px-ps/2-4-age*20,cy-ps/2-4-age*20,ps+8+age*40,ps+8+age*40);}}
+    else{var ix=cx+(m.ix-ret)*sc,iy=cy+m.iy*sc;c.strokeStyle='#D62828';c.lineWidth=2;c.beginPath();c.moveTo(ix-5,iy-5);c.lineTo(ix+5,iy+5);c.moveTo(ix+5,iy-5);c.lineTo(ix-5,iy+5);c.stroke();var al=Math.max(0,1-age*1.2);if(al>0){c.fillStyle='rgba(150,130,95,'+al+')';for(i=0;i<5;i++){c.beginPath();c.arc(ix+(i-2)*5,gy+6-age*30-i%2*4,5+age*16,0,Math.PI*2);c.fill();}}}
+  }
+  c.strokeStyle='#0B0C0D';c.fillStyle='#0B0C0D';c.lineWidth=1.3;
+  c.beginPath();c.moveTo(cx-r,cy);c.lineTo(cx+r,cy);c.moveTo(cx,cy-r);c.lineTo(cx,cy+r);c.stroke();
+  c.font='10px "IBM Plex Mono", monospace';c.textAlign='center';
+  for(i=-6.5;i<=6.5;i+=0.5){if(Math.abs(i)<0.01)continue;var big=Math.abs(i-Math.round(i))<0.01,L2=big?6:3;c.beginPath();c.moveTo(cx+i*sc,cy-L2);c.lineTo(cx+i*sc,cy+L2);c.moveTo(cx-L2,cy+i*sc);c.lineTo(cx+L2,cy+i*sc);c.stroke();if(big&&Math.round(Math.abs(i))%2===0)c.fillText(String(Math.round(Math.abs(i))),cx+i*sc,cy+18);}
+  c.beginPath();c.arc(cx,cy,1.8,0,Math.PI*2);c.fill();
+  c.restore();
+  c.strokeStyle='#22272C';c.lineWidth=5;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke();
+  c.fillStyle='#9AA694';c.font='11px "IBM Plex Mono", monospace';c.textAlign='left';
+  c.fillText(t<m.td?'decision in '+(m.td-t).toFixed(2)+' s':'+'+(t-m.td).toFixed(2)+' s since decision',8,16);
+  c.textAlign='right';c.fillText('mils',W-8,16);
+  c.textAlign='center';c.fillStyle=t>=m.ti?(m.hit?'#5CC98A':'#E8776B'):'#ECF0E8';c.font='600 14px "IBM Plex Sans", sans-serif';c.fillText(phase(m,t),cx,H-8);
+}
+function drawTop(m,t){
+  var c=prep(cvT,340,210),W=340,H=210,cx=170,my=192,ty=30,kx=(W-40)/(2*m.Hw+1),i;
+  function yOf(d){return my-d/m.R*(my-ty);}
+  c.fillStyle='#171B16';c.fillRect(0,0,W,H);
+  c.strokeStyle='#2C332A';c.lineWidth=1;for(i=1;i<4;i++){var gy=my-(my-ty)*i/4;c.beginPath();c.moveTo(20,gy);c.lineTo(W-20,gy);c.stroke();}
+  c.strokeStyle='#5A5040';c.lineWidth=3;c.beginPath();c.moveTo(cx-m.Hw*kx,ty);c.lineTo(cx+m.Hw*kx,ty);c.stroke();
+  c.fillStyle='#3B2F22';c.fillRect(cx-m.Hw*kx-4,ty-4,8,8);c.fillRect(cx+m.Hw*kx-4,ty-4,8,8);
+  if(Math.abs(m.driftMil)>0.01){c.strokeStyle='#7FB7D9';c.fillStyle='#7FB7D9';c.lineWidth=1.5;var sg=Math.sign(m.cross);[80,120,160].forEach(function(y){var x1=sg>0?16:58,x2=sg>0?52:22;c.beginPath();c.moveTo(x1,y);c.lineTo(x2,y);c.stroke();c.beginPath();c.moveTo(x2,y);c.lineTo(x2-6*sg,y-4);c.lineTo(x2-6*sg,y+4);c.closePath();c.fill();});c.font='11px "IBM Plex Sans", sans-serif';c.textAlign='left';c.fillText('wind',16,70);}
+  var ret=m.ret(t);c.setLineDash([4,4]);c.strokeStyle='rgba(232,185,49,0.75)';c.lineWidth=1.2;c.beginPath();c.moveTo(cx,my);c.lineTo(cx+ret*kx,ty);c.stroke();c.setLineDash([]);
+  var pw=Math.max(6,m.plate*kx);
+  if(t<m.ti){c.setLineDash([3,3]);c.strokeStyle='rgba(233,228,216,0.55)';c.strokeRect(cx+m.xti*kx-pw/2,ty-6,pw,8);c.setLineDash([]);c.fillStyle='rgba(233,228,216,0.75)';c.font='10px "IBM Plex Sans", sans-serif';c.textAlign='center';c.fillText('meets here',cx+m.xti*kx,ty+20);}
+  c.fillStyle='#EDE8DC';c.fillRect(cx+m.xt(t)*kx-pw/2,ty-6,pw,8);
+  if(t>=m.tb){
+    var tau=Math.min(t-m.tb,m.tof),Sm=m.samples,bx=cx,by=my;c.strokeStyle='rgba(255,209,102,0.85)';c.lineWidth=1.5;c.beginPath();c.moveTo(cx,my);
+    for(i=1;i<Sm.length;i++){var ts=Sm[i][0],d=Sm[i][1];if(ts>tau){var a=Sm[i-1];var f=(tau-a[0])/(ts-a[0]);d=a[1]+(d-a[1])*f;ts=tau;}var lat=m.aimB*d/m.R+m.cross*(ts-d/V0)/m.R*1000;bx=cx+lat*kx;by=yOf(d);c.lineTo(bx,by);if(ts>=tau)break;}
+    c.stroke();if(t<m.ti){c.fillStyle='#FFD166';c.beginPath();c.arc(bx,by,4,0,Math.PI*2);c.fill();}
+  }
+  if(t>=m.ti){var ix=cx+m.ix*kx;c.strokeStyle=m.hit?'#5CC98A':'#D62828';c.lineWidth=2;c.beginPath();c.moveTo(ix-5,ty-5);c.lineTo(ix+5,ty+5);c.moveTo(ix+5,ty-5);c.lineTo(ix-5,ty+5);c.stroke();}
+  c.fillStyle='#E8B931';c.beginPath();c.moveTo(cx,my-8);c.lineTo(cx-6,my+4);c.lineTo(cx+6,my+4);c.closePath();c.fill();
+  c.fillStyle='#9AA694';c.font='11px "IBM Plex Sans", sans-serif';c.textAlign='left';c.fillText('you',cx+10,my+2);
+  c.textAlign='right';c.fillText(Math.round(m.Ryd)+' yd',W-6,ty-10);
+  c.textAlign='left';c.font='10px "IBM Plex Sans", sans-serif';c.fillText('Sideways stretched so you can see the lead',8,H-4);
+}
+function drawBudget(m,t){
+  var c=prep(cvB,340,74),W=340,x0=6,bw=W-12,y=24,h=18,total=m.delay+m.tof;
+  c.fillStyle='#1E241D';c.fillRect(0,0,W,74);
+  var w1=m.delay/total*bw;c.fillStyle='#E8B931';c.fillRect(x0,y,w1,h);c.fillStyle='#5B9BD5';c.fillRect(x0+w1,y,bw-w1,h);
+  var lab1=(m.tech==='tracking'&&m.sc!=='stopped')?'Swing slows':'React & press';
+  c.font='11px "IBM Plex Sans", sans-serif';c.textAlign='left';c.fillStyle='#ECF0E8';c.fillText('From deciding to impact: '+total.toFixed(2)+' s',x0,14);
+  c.fillStyle='#E8B931';c.fillText(lab1+' '+m.delay.toFixed(2)+' s',x0,y+h+14);
+  c.fillStyle='#8DBDE8';c.textAlign='right';c.fillText('Flight '+m.tof.toFixed(2)+' s',x0+bw,y+h+14);
+  var setting=m.tech==='ambush'?m.sA:m.sT;
+  if(Math.abs(setting-m.delay)>0.005&&setting<total){var sx=x0+setting/total*bw;c.strokeStyle='#ECF0E8';c.setLineDash([3,2]);c.lineWidth=1.5;c.beginPath();c.moveTo(sx,y-4);c.lineTo(sx,y+h+4);c.stroke();c.setLineDash([]);c.fillStyle='#ECF0E8';c.textAlign='center';c.fillText('your lead covers to here',Math.min(Math.max(sx,70),W-70),y+h+28);}
+  if(t>=m.td){var cxp=x0+Math.min(t-m.td,total)/total*bw;c.fillStyle='#FFFFFF';c.fillRect(cxp-1.5,y-5,3,h+10);}
+}
+function draw(){var m=model();drawScope(m,simT);drawTop(m,simT);drawBudget(m,simT);}
+
+// ---------- page state ----------
+var $=function(id){return document.getElementById(id);};
+var reduce=false,mq=null;
+try{mq=window.matchMedia('(prefers-reduced-motion: reduce)');reduce=mq.matches;mq.addEventListener('change',function(e){reduce=e.matches;if(reduce&&S.playing){cancelAnimationFrame(raf);simT=model().tEnd;S.playing=false;S.showResult=true;S.pausedAt='';update();}});}catch(err){}
+function set(p){for(var k in p)S[k]=p[k];update();}
+function reset(p){cancelAnimationFrame(raf);simT=0;donePB=false;donePI=false;p=p||{};p.playing=false;p.showResult=false;p.pausedAt='';set(p);}
+function play(){
+  var m=model();
+  if(S.playing){cancelAnimationFrame(raf);set({playing:false});return;}
+  if(simT>=m.tEnd-1e-6){simT=0;donePB=false;donePI=false;}
+  if(reduce){simT=m.tEnd;set({playing:false,showResult:true,pausedAt:''});return;}
+  last=performance.now();set({playing:true,pausedAt:'',showResult:simT>=m.ti});
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+}
+function tick(now){
+  if(!S.playing)return;
+  var m=model();var dt=Math.max(0,Math.min(0.1,(now-last)/1000))*S.speedMul;last=Math.max(last,now);var t=simT+dt;
+  if(S.pauseBreak&&!donePB&&simT<m.tb&&t>=m.tb){donePB=true;simT=m.tb;set({playing:false,pausedAt:'Paused at the break: the bullet is leaving the barrel. Press Resume.'});return;}
+  if(simT<m.ti&&t>=m.ti){if(S.pauseImpact&&!donePI){donePI=true;simT=m.ti;set({playing:false,showResult:true,pausedAt:'Paused at impact. Press Resume.'});return;}simT=t;if(!S.showResult){S.showResult=true;updateText();}}
+  if(t>=m.tEnd){simT=m.tEnd;set({playing:false,showResult:true});return;}
+  simT=t;draw();raf=requestAnimationFrame(tick);
+}
+
+function resultHTML(){
+  var m=model(),key=S.tech+'-'+S.scen,miss=m.missMil;
+  var label=(SCEN[S.tech].filter(function(x){return x[0]===S.scen;})[0]||['',''])[1];
+  var techName=S.tech==='ambush'?'Ambush':'Tracking';
+  if(!S.showResult)return '<h2>'+techName+' \u00b7 '+label+'</h2><p>'+INTRO[key]+'</p>';
+  var inch=function(mil){return (Math.abs(mil)*m.Ryd*0.036).toFixed(1)+' in';};
+  var title=m.hit?'HIT':'MISS \u2014 '+(miss<0?'behind ':'ahead ')+Math.abs(miss).toFixed(2)+' mil ('+inch(miss)+')';
+  if(!m.hit&&S.scen==='jerk')title='MISS \u2014 pulled '+(miss<0?'behind':'ahead')+' and low';
+  var w=Math.abs(m.windHold);
+  var body={
+    'ambush-right':Math.abs(m.sA-m.dA)<0.005?'You parked the crosshair '+m.L.toFixed(2)+' mil ahead and pressed as the plate reached the lead mark. Your '+m.dA.toFixed(2)+' s timing plus '+m.tof.toFixed(2)+' s of flight is exactly the time the plate needed to reach the crosshair.':'You did everything right, but the lead was sized for a '+m.sA.toFixed(2)+' s setting and your press really took '+m.dA.toFixed(2)+' s. The plate moved '+Math.abs(miss).toFixed(2)+' mil in that '+Math.abs(m.dA-m.sA).toFixed(2)+' s gap.',
+    'ambush-late':'Same hold, but the shot broke 0.15 s late. The bullet still landed where you aimed; the plate had already moved past it. A late break always misses behind.',
+    'ambush-jerk':'The hold was right, but jerking the trigger moved the rifle 0.35 mil left and 0.25 mil low as the shot broke. A clean press matters as much as the lead.',
+    'ambush-wind':'The '+w.toFixed(2)+' mil wind hold went the wrong way, so the miss is about twice that. Held together, wind adds to the lead in one direction and takes away from it in the other.',
+    'tracking-right':Math.abs(m.sT-m.dT)<0.005?'The crosshair swung with the plate holding '+m.L.toFixed(2)+' mil of lead and kept moving through the shot, so the bullet left aimed where the plate would be '+m.tof.toFixed(2)+' s later.':'You swung through the shot, but the lead was sized for a '+m.sT.toFixed(2)+' s setting and your swing really lost '+m.dT.toFixed(2)+' s. The plate moved '+Math.abs(miss).toFixed(2)+' mil in that '+Math.abs(m.dT-m.sT).toFixed(2)+' s gap.',
+    'tracking-stopped':'The swing stopped when you decided to shoot. The press still took '+m.dA.toFixed(2)+' s and the plate kept going, so the bullet landed '+Math.abs(miss).toFixed(2)+' mil behind. Keep swinging until after the shot breaks.',
+    'tracking-jerk':'The swing and lead were right, but jerking the trigger moved the rifle 0.35 mil left and 0.25 mil low as the shot broke. A clean press matters as much as the lead.',
+    'tracking-wind':'The '+w.toFixed(2)+' mil wind hold went the wrong way, so the miss is about twice that. Held together, wind adds to the lead in one direction and takes away from it in the other.'
+  }[key];
+  var setNow=S.tech==='ambush'?m.sA:m.sT,learn;
+  if(m.hit)learn='Hits never change your timing.';
+  else{var implied=setNow+(-miss)/m.omega;
+    if(implied<0||implied>0.6)learn='A miss this size would mean a '+techName+' timing of '+implied.toFixed(2)+' s, outside 0 to 0.60 s, so it is more likely wind or a bad call than timing.';
+    else{var sug=Math.max(0,setNow+((-miss)/m.omega)*0.5);learn='Treated as a timing miss, this would move your '+techName+' setting from '+setNow.toFixed(2)+' s halfway to '+sug.toFixed(2)+' s'+((S.scen==='jerk'||S.scen==='wind')?'. That is the wrong fix here: a miss can come from more than timing.':'.');}}
+  return '<h2 style="color:'+(m.hit?'var(--hit)':'var(--miss)')+'">'+title+'</h2><p>'+body+'</p><p class="learn">'+learn+'</p>';
+}
+function updateText(){var el=$('result');el.innerHTML=resultHTML();el.style.borderColor=S.showResult?(model().hit?'var(--hit)':'var(--miss)'):'';}
+
+var speedBtns=[],scenBtns=[];
+function buildChips(){
+  var box=$('scenarios');box.textContent='';scenBtns=[];
+  SCEN[S.tech].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=x[1];b.addEventListener('click',function(){reset({scen:x[0]});});b.dataset.k=x[0];box.appendChild(b);scenBtns.push(b);});
+}
+(function(){var box=$('speeds');[[1,'1\u00d7'],[0.5,'\u00bd\u00d7'],[0.25,'\u00bc\u00d7']].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn';b.style.minHeight='48px';b.textContent=x[1];b.setAttribute('aria-label','Speed '+x[0]+' times');b.dataset.v=x[0];b.addEventListener('click',function(){set({speedMul:x[0]});});box.appendChild(b);speedBtns.push(b);});})();
+
+var FIELDS=['dist','mph','wind','plate','sAmb','aAmb','sTrk','aTrk'];
+FIELDS.forEach(function(k){var el=$(k);el.value=S[k];el.addEventListener('input',function(){var p={};p[k]=el.value;reset(p);});});
+
+function update(){
+  $('tAmb').setAttribute('aria-pressed',String(S.tech==='ambush'));$('tTrk').setAttribute('aria-pressed',String(S.tech==='tracking'));
+  scenBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===S.scen));});
+  speedBtns.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.v===S.speedMul));});
+  $('wLeft').setAttribute('aria-pressed',String(S.windFrom==='left'));$('wRight').setAttribute('aria-pressed',String(S.windFrom==='right'));
+  var m=model();
+  $('play').textContent=S.playing?'Pause':(simT>=m.tEnd-1e-6?'Replay':(simT>0?'Resume':'Play'));
+  $('dirIcon').style.transform=S.dir>0?'':'rotate(180deg)';
+  $('dir').setAttribute('aria-label','Target moving '+(S.dir>0?'right':'left')+'. Flip direction');
+  $('pBreak').checked=S.pauseBreak;$('pImpact').checked=S.pauseImpact;
+  $('paused').textContent=S.pausedAt;
+  ['Amb','Trk'].forEach(function(k){$('a'+k).classList.toggle('gap',Math.abs(num(S['s'+k],0)-num(S['a'+k],0))>0.005);});
+  cvS.setAttribute('aria-label','Scope view, '+(S.tech==='ambush'?'Ambush':'Tracking')+': plate moving '+(S.dir>0?'right':'left')+' at '+num(S.mph,3)+' mph, '+m.Ryd+' yards');
+  cvB.setAttribute('aria-label','Time from deciding to impact: '+m.delay.toFixed(2)+' s timing plus '+m.tof.toFixed(2)+' s flight');
+  updateText();draw();
+}
+
+$('tAmb').addEventListener('click',function(){S.tech='ambush';buildChips();reset({scen:'right'});});
+$('tTrk').addEventListener('click',function(){S.tech='tracking';buildChips();reset({scen:'right'});});
+$('play').addEventListener('click',play);
+$('replay').addEventListener('click',function(){cancelAnimationFrame(raf);simT=0;donePB=false;donePI=false;S.playing=false;S.showResult=false;S.pausedAt='';play();});
+$('dir').addEventListener('click',function(){reset({dir:-S.dir});});
+$('wLeft').addEventListener('click',function(){reset({windFrom:'left'});});
+$('wRight').addEventListener('click',function(){reset({windFrom:'right'});});
+$('pBreak').addEventListener('change',function(e){set({pauseBreak:e.target.checked});});
+$('pImpact').addEventListener('change',function(e){set({pauseImpact:e.target.checked});});
+window.addEventListener('resize',draw);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+buildChips();update();
+})();
+</script>
+</body>
+</html>
