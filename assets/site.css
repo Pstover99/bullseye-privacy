@@ -3298,3 +3298,12 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .md-sec .md-close li { margin-bottom: 10px; }
 .md-sec .md-close li strong { color: var(--fg); font-weight: 500; }
 .md-sec .md-close ul + .md-close-lead { margin-top: 18px; }
+
+/* Factory Ammo Library: the Bullet Library layout, with a plain dark hero until there's a photo for it. */
+.fa .bl-hero::before { display: none; }
+.paper.bl.fa > .wrap > h3.fa-h3 { margin: 32px 0 12px; }
+.paper .fa-makers { display: grid; grid-auto-flow: column; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(11, auto); list-style: none; padding: 0; margin: 0 0 8px; gap: 0 32px; max-width: none !important; }
+.fa-makers li { break-inside: avoid; padding-left: 0 !important; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.fa-makers li span { font: 500 0.85rem/1.5 var(--font-mono); color: var(--muted); }
+@media (max-width: 800px) { .paper .fa-makers { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(17, auto); } }
+.fa-makers li::before { content: none !important; display: none !important; }
