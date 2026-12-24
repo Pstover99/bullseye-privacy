@@ -3,9 +3,9 @@
       <div>
         <div class="label feature-label">Load development</div>
         <h1>Every ladder rung. Every group.<br><span>Every result, kept.</span></h1>
-        <p class="lead">Run charge ladders and seating depth tests in Bullseye Ballistics. Each rung keeps its chronograph readings, brought in straight from your chronograph over Bluetooth or pasted from its app, and the actual groups you shot with it, from a photo of the target or the group's dimensions, filed under the rifle that fired them.</p>
+        <p class="lead">Run charge ladders and seating depth tests in Bullseye Ballistics. Stream each rung's shots live from your <a href="{{ROOT}}chrono/">chronograph</a> as you test, or import a finished string straight off the chrono over Bluetooth. Each rung keeps those readings and the actual groups you shot with it, from a photo of the target or the group's dimensions, filed under the rifle that fired them.</p>
         <p class="lead">Compare the rungs on one chart. Turn the winner into a load with one tap. Months from now, the whole test is still there for the next decision.</p>
-        <div class="hz-chips"><span class="hz-chip on">Charge ladders</span><span class="hz-chip">Seating depth tests</span><span class="hz-chip">Chronograph over Bluetooth</span><span class="hz-chip">Velocity per rung</span><span class="hz-chip">Groups per rung</span><span class="hz-chip">Velocity checks</span></div>
+        <div class="hz-chips"><span class="hz-chip on">Charge ladders</span><span class="hz-chip">Seating depth tests</span><span class="hz-chip">Live chrono streaming</span><span class="hz-chip">Bluetooth string import</span><span class="hz-chip">Velocity per rung</span><span class="hz-chip">Groups per rung</span><span class="hz-chip">Velocity checks</span></div>
       </div>
     </div>
   </section>
@@ -66,11 +66,46 @@
       <h2>From first rung to finished load</h2>
       <div class="mx-steps">
         <article class="panel"><h3>Set up</h3><p>Pick the test type and rifle, enter starting point, ending point and desired step size, and let the app build the rungs.</p></article>
-        <article class="panel"><h3>Shoot</h3><p>Bring in each rung's readings from your chronograph, or paste them, and add the groups you shot with it: a target photo or the dimensions.</p></article>
+        <article class="panel"><h3>Shoot</h3><p>Stream each rung's shots live from your chronograph, import a string from it over Bluetooth, or paste the readings. Then add the groups you shot with it: a target photo or the dimensions.</p></article>
         <article class="panel"><h3>Compare</h3><p>Velocity and group size for every rung, side by side on one chart.</p></article>
         <article class="panel"><h3>Use it</h3><p>Turn the rung you choose into a new load, or update one you have.</p></article>
       </div>
       <p class="mx-note">Load Dev is on the Home screen. You can also start a workup from any rifle: open it in Profiles and tap <strong>New workup</strong> under Workups.</p>
+    </div>
+  </section>
+
+  <section class="mx-sec" id="chrono">
+    <div class="wrap">
+      <div class="label">Your chronograph</div>
+      <h2>Shoot the ladder over your chronograph</h2>
+      <p class="mx-intro">Pair your <a href="{{ROOT}}chrono/">Athlon Rangecraft Velocity Pro</a> once on the app's Sensors screen, and your readings go straight into the workup. No retyping numbers off a small screen, no exporting files.</p>
+      <div class="cols">
+        <article class="panel">
+          <div class="label">Chrono mode</div>
+          <h3>Stream your shots live while you test</h3>
+          <p>Open <a href="{{ROOT}}chrono/#chrono-mode">Chrono mode</a> and shoot the rung. Each shot appears the moment the chrono measures it, with the running average, SD and ES for the string. When the string is done, tap <strong>End string</strong> and save it to a workup rung, or add a new rung right there. Bullseye opens the rung with the readings in place and adds the rounds to your barrel count.</p>
+        </article>
+        <article class="panel">
+          <div class="label">Import from chrono</div>
+          <h3>Import a string over Bluetooth</h3>
+          <p>Already shot it? On any rung, tap <strong>Import from chrono</strong>. Bullseye reads the strings stored on the chrono directly over Bluetooth and lists them newest first. Most ladders are shot as one string, so on a rung every shot starts unticked: tick the ones that belong to this rung. Shots you've already used are marked with their rung, so the next rung picks up where the last one left off.</p>
+        </article>
+      </div>
+      <div class="mx-phones" style="--n:3">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/chrono-mode-waiting.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Chrono mode on the Tikka T1x with Norma Tac-22, waiting for the first shot."></div>
+          <figcaption><div class="label">Chrono mode</div><p>Ready on your current rifle and load. Shots stream in as you fire.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/chrono-import-list.webp" width="540" height="590" loading="lazy" decoding="async" alt="Import from chrono listing the strings stored on the chrono, marked Imported and Part imported."></div>
+          <figcaption><div class="label">Import from chrono</div><p>The strings on the chrono, newest first, marked once you've used them.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/chrono-import-string.webp" width="540" height="1200" loading="lazy" decoding="async" alt="One chrono string with its shots ticked, average and SD, and a Use 10 readings button."></div>
+          <figcaption><div class="label">Pick the shots</div><p>Tick the shots you want and untick strays. Shots already used elsewhere say where. The stats update as you go.</p></figcaption>
+        </figure>
+      </div>
+      <p class="mx-note">More on pairing, Chrono mode and imports on the <a href="{{ROOT}}chrono/">Chrono Live Feed</a> page.</p>
     </div>
   </section>
 
