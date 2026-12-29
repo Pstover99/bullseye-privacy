@@ -5,14 +5,15 @@ Last updated: December 29, 2026
 Bullseye Ballistics ("Bullseye," "the app") is a long-range shooting ballistics
 calculator developed by Core Bridge, LLC. ("we," "us"). This policy explains what the app
 accesses on your device and how that information is handled. In short: Bullseye works on your
-device. There are two exceptions, both optional: with an account and Premium you can back up
-your data so it survives a lost phone, and with an account and a monthly plan you can ask Sagitta, the app's AI
-assistant, about your shooting. Without an account, the app sends none of your data anywhere. We
+device. There are three exceptions, all optional: with an account and Premium you can back up
+your data so it survives a lost phone; with an account and a monthly plan you can ask Sagitta, the app's AI
+assistant, about your shooting; and with an
+account and Premium you can search the Shared Library of matches and add your own. Without an account, the app sends none of your data anywhere. We
 show no ads, we use no analytics or tracking, and we do not sell or share your data.
 
 ## Information the app accesses
 
-Bullseye does not require an account, and every feature but Sagitta and cloud backup works
+Bullseye does not require an account, and every feature but Sagitta, cloud backup and the Shared Library works
 without one, Premium included. If you
 choose to create one for cloud backup it asks for an email address and a password, or uses your
 Google account if you prefer that — see **Cloud backup** below. To provide its features, the app may
@@ -21,14 +22,14 @@ use the following device capabilities, processed on your device except where not
 - **Location (GPS).** Used to compute the Coriolis effect and magnetic declination for a
   more accurate firing solution, and to record the conditions at the time of a logged shot.
   The app records your **latitude** and the **direction you were firing** (azimuth), whether
-  they come from GPS and the compass or you type them. It does not record your longitude.
+  they come from GPS and the compass or you type them. It does not record your longitude with your shots or loads. The Shared Library is different: see below.
   If you switch on cloud backup, the latitude and azimuth saved with each logged shot, and
   with each saved load, are backed up with it to your own account (see **Cloud backup**), so a
   second phone or a restore can use them. If you ask Sagitta, the app's AI assistant, about
   your shots or a firing solution, the latitude and azimuth go with your question (see
   **Sagitta** below), and with cloud backup on they are kept in that conversation in your
   backup. If your phone's own backup is on, Android also keeps a copy of them in
-  your Google account, as it does for the rest of the app's data. They are sent nowhere else.
+  your Google account, as it does for the rest of the app's data. Apart from the Shared Library (below), they are sent nowhere else.
 - **Bluetooth and nearby devices.** Used only to connect to optional environmental
   sensors (such as anemometers and weather meters) so the app can read live wind,
   temperature, pressure, and humidity. On some Android versions the operating system
@@ -110,8 +111,8 @@ records, settings, conversations with Sagitta, and sensor readings are stored
 locally on your device. Target photographs used by the Group Analyzer are stored in the app's
 private storage, which other apps cannot read. Uninstalling the app removes this data.
 
-Unless you create an account and switch on cloud backup, or ask Sagitta about it (below), the
-app uploads none of it. With backup on, a copy of your rifles, loads, shot log, groups, matches,
+Unless you create an account and switch on cloud backup, ask Sagitta about it, or add a match to
+the Shared Library (both below), the app uploads none of it. With backup on, a copy of your rifles, loads, shot log, groups, matches,
 load-development records, barrel and cleaning records, settings and conversations with Sagitta is
 stored under your own account, including the latitude and firing direction saved with each shot
 and load. Target photographs, audio and your longitude are never part of that copy. Your phone
@@ -144,7 +145,7 @@ below.
 ## Shared Library (optional)
 
 With Premium and an account you can add a match to the Shared Library, which anyone signed
-in to the app can search. Nothing is sent until you tap the button on the page that lists
+in to the app with Premium can search. Nothing is sent until you tap the button on the page that lists
 what goes public: your chosen name, the match name, dates and venue, the venue pin (the
 nearby town only, unless you chose the exact spot), stages, targets, directions of fire,
 stage notes and match book text. Photos, page images, file names, your shots, rifles and
