@@ -1,6 +1,6 @@
 # Privacy Policy for Bullseye Ballistics
 
-Last updated: October 26, 2026
+Last updated: December 29, 2026
 
 Bullseye Ballistics ("Bullseye," "the app") is a long-range shooting ballistics
 calculator developed by Core Bridge, LLC. ("we," "us"). This policy explains what the app
@@ -125,7 +125,8 @@ account. Target photographs and conversations with Sagitta are not part of it.
 The app includes optional features that let you share your own data with people you
 choose, using apps already on your device (for example a messaging app or Bluetooth).
 Sharing is initiated entirely by you and goes directly to the recipient you select. We
-do not receive, store, or process shared files.
+do not receive, store, or process shared files. The one exception is the Shared Library,
+below.
 
 - **Shot-string export.** You can export your shot-string data to a file. By default,
   location information is removed from exported files; including it is an explicit,
@@ -139,6 +140,22 @@ do not receive, store, or process shared files.
   GPS coordinates a phone camera may embed — so a shared or saved image does not reveal
   where it was taken. A copy saved to your gallery is yours: it stays there, like any
   other photo, if you delete the group or the app.
+
+## Shared Library (optional)
+
+With Premium and an account you can add a match to the Shared Library, which anyone signed
+in to the app can search. Nothing is sent until you tap the button on the page that lists
+what goes public: your chosen name, the match name, dates and venue, the venue pin (the
+nearby town only, unless you chose the exact spot), stages, targets, directions of fire,
+stage notes and match book text. Photos, page images, file names, your shots, rifles and
+loads are never sent. Our server keeps it in the United States.
+
+Shared matches are public and stay public if you delete your account; the name on them
+becomes "Former member" and they are no longer tied to you. You can hide your matches at
+any time while you have the account. Copies others have downloaded stay on their phones.
+If you rate or report a match, we keep your answer with your account id and a random id
+for the phone; the sharer doesn't see who you are. A search you run near you sends the
+place you searched from to our server, which uses it for that answer and doesn't store it.
 
 ## Sagitta, the AI assistant (optional)
 
