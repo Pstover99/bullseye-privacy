@@ -69,6 +69,8 @@ have drifted.
 | Moving Target Coach | `_pages/moving-target.html`; the coach itself is `assets/moving-target-coach.html` |
 | App Update History (newest release first) | `_pages/app-update-history.html` |
 | Terms of Use | `_pages/terms.html`, from "Bullseye Ballistics - Terms of Use.docx" |
+| Match link pages `/m/` and `/mdev/` (no script or analytics: the address carries a match id) | `_pages/m.html`, `_pages/mdev.html`, `_layout-link.html` |
+| Which apps may open those links | `.well-known/assetlinks.json` (published by `include` in `_config.yml`) |
 | Not-found page | `_pages/404.html` |
 | Privacy policy | `PRIVACY_POLICY.md` |
 | Look | `assets/site.css` |
