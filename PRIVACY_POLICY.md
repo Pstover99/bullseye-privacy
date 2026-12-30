@@ -144,19 +144,23 @@ below.
 
 ## Shared Library (optional)
 
-With Premium and an account you can add a match to the Shared Library, which anyone signed
-in to the app with Premium can search. Nothing is sent until you tap the button on the page that lists
-what goes public: your chosen name, the match name, dates and venue, the venue pin (the
-nearby town only, unless you chose the exact spot), stages, targets, directions of fire,
-stage notes and match book text. Photos, page images, file names, your shots, rifles and
-loads are never sent. Our server keeps it in the United States.
+With Premium and an account you can add a match to the Shared Library, which anyone signed in to
+the app with Premium can search. Nothing is sent until you tap the button on the page that lists what goes
+public: your chosen name, the match name, dates and venue, the venue pin (the nearby town only,
+unless you chose the exact spot), stages, targets, directions of fire, stage notes and match book
+text. Photos, page images, file names, your shots, rifles and loads are never sent. Our server
+keeps it in the United States.
 
-Shared matches are public and stay public if you delete your account; the name on them
-becomes "Former member" and they are no longer tied to you. You can hide your matches at
-any time while you have the account. Copies others have downloaded stay on their phones.
-If you rate or report a match, we keep your answer with your account id and a random id
-for the phone; the sharer doesn't see who you are. A search you run near you sends the
-place you searched from to our server, which uses it for that answer and doesn't store it.
+Shared matches are public and **stay public if you delete your account**; the name on them becomes
+"Former member" and they are no longer tied to you. You can hide your matches at any time while you
+have the account. Copies others have downloaded stay on their phones. If you rate or report a
+match, we keep your answer with your account id and a random id for the phone; the sharer doesn't
+see who you are. A search you run near you sends the place you searched from to our server, which
+uses it for that answer and doesn't store it.
+
+With Premium you can show a QR code or copy a link for a match in the Shared Library. The code and
+link hold only the library's id for that match. Anyone you give one to can open the match. Opening a
+link without the app installed goes to our website, which receives the id as any web address.
 
 ## Sagitta, the AI assistant (optional)
 

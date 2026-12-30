@@ -179,6 +179,12 @@ PAGES = [
      "Moving Target Coach · Bullseye Ballistics",
      "See how the lead on a moving target works: an interactive coach with a scope view and a "
      "view from above, for Ambush and Tracking, and the mistakes that cause misses."),
+    ("m/index.html", "_pages/m.html", "../",
+     "Shared match · Bullseye Ballistics",
+     "A match was shared with you. It opens in the Bullseye Ballistics app."),
+    ("mdev/index.html", "_pages/mdev.html", "../",
+     "Test match link · Bullseye Ballistics",
+     "This link opens in Bullseye Dev, the test version of Bullseye Ballistics."),
     ("sean/index.html", "_pages/sean.html", "../",
      "Unlisted pages · Bullseye Ballistics",
      "Unlisted pages."),
@@ -249,6 +255,11 @@ def next_button(path: str) -> str:
 
 # Pages not linked from anywhere, kept out of search results: unlisted pages shared by link only.
 NOINDEX = {"calypso-reel-b3a43b/index.html", "match-sharing/index.html", "athlon-rangecraft-chrono-4706a1/index.html", "factory-ammo-library/index.html", "sean/index.html"}
+
+# Where the app's match links and QR codes land. The address carries the shared match's id, so
+# these use a layout with no script at all: the Google tag in _layout.html would record it.
+LINK_PAGES = {"m/index.html", "mdev/index.html"}
+LINK_LAYOUT = HERE / "_layout-link.html"
 
 
 def inline(text: str) -> str:
@@ -405,6 +416,9 @@ def body_for(source: str) -> str:
 def build(output: str, source: str, root: str, title: str, description: str) -> str:
     path = "" if output == "index.html" else output.removesuffix("index.html")
     page = LAYOUT.read_text()
+    footer = page[page.index("<footer>"):page.index("</footer>") + len("</footer>")]
+    if output in LINK_PAGES:
+        page = LINK_LAYOUT.read_text().replace("{{FOOTER}}", footer)
     fields = {
         "{{BODY}}": body_for(source).rstrip("\n") + next_button(path),
         "{{TITLE}}": html.escape(title),

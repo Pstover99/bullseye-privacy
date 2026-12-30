@@ -1,0 +1,3 @@
+# GitHub Pages' Jekyll build skips folders that start with a dot. Android reads
+# /.well-known/assetlinks.json to let the app open match links, so publish it.
+include: [".well-known"]

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bullseyeballistics.app.lab",
+      "sha256_cert_fingerprints": ["A4:78:51:5A:9F:39:A5:84:A5:35:B5:84:F4:47:E7:5D:F2:67:62:2C:31:00:32:DC:EC:22:DA:E9:F9:80:21:20"]
+    }
+  }
+]
