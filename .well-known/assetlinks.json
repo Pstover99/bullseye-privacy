@@ -3,8 +3,22 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
+      "package_name": "com.bullseyeballistics.app",
+      "sha256_cert_fingerprints": [
+        "99:5C:C2:BC:36:9A:19:FF:E5:67:B8:75:78:1A:A7:8D:40:27:00:27:EF:D8:D9:84:DF:20:11:16:64:DC:EA:E2",
+        "3E:13:A6:85:8D:9E:94:AD:66:BF:7B:AB:9D:A4:B2:31:F3:34:3A:F1:7D:10:E5:26:D3:47:38:FD:56:CA:79:FF",
+        "5A:E0:3B:D3:83:75:CA:EB:CC:A7:F6:72:52:07:74:AA:41:66:C8:97:98:2A:FF:BC:4D:A3:42:9F:BC:05:2F:D5"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
       "package_name": "com.bullseyeballistics.app.lab",
-      "sha256_cert_fingerprints": ["A4:78:51:5A:9F:39:A5:84:A5:35:B5:84:F4:47:E7:5D:F2:67:62:2C:31:00:32:DC:EC:22:DA:E9:F9:80:21:20"]
+      "sha256_cert_fingerprints": [
+        "A4:78:51:5A:9F:39:A5:84:A5:35:B5:84:F4:47:E7:5D:F2:67:62:2C:31:00:32:DC:EC:22:DA:E9:F9:80:21:20"
+      ]
     }
   }
 ]
