@@ -378,7 +378,7 @@ def british_spellings(page: str) -> list[str]:
     return sorted({f"{w} -> {BRITISH[w.lower()]}" for w in words if w.lower() in BRITISH})
 
 
-COPYRIGHT = "&copy; 2026 Core Bridge, LLC. All rights reserved."
+COPYRIGHT = "&copy; 2027 Core Bridge, LLC. All rights reserved."
 
 
 def visible_text(page: str) -> str:

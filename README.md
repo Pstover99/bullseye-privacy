@@ -108,7 +108,7 @@ keeps the header and footer from drifting apart the same way.
   out. Keep it plain and short, no internals, and **US spelling** (center, dialed, color).
   `render.py` fails on the British forms, using the same list as the app's `CopySpellingTest`.
 - **The company is always "Core Bridge, LLC."**, and every page ends with
-  "© 2026 Core Bridge, LLC. All rights reserved." in the shared footer. `render.py` fails a page
+  "© 2027 Core Bridge, LLC. All rights reserved." in the shared footer. `render.py` fails a page
   that is missing the line or names the company any other way, so a new page cannot slip.
 
 - **A page can be published before anything links to it.** `NOINDEX` in `render.py` keeps such
