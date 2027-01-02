@@ -1,0 +1,26 @@
+/* Features page, "What it does": topic buttons and a list that fills the left column first.
+   Used with assets/glance.js. Set --rows on .gl-topics-list to half the two-column lines, rounded up. */
+.gl-topics { padding: 18px 28px; border-bottom: 1px solid var(--line); }
+.gl-topics .label { margin: 0 0 12px; color: var(--muted); }
+.gl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gl-chips button { font: inherit; font-size: 0.95rem; font-weight: 500; line-height: 1.3; color: var(--fg); background: var(--panel-low); border: 1px solid var(--line-strong); border-radius: 0; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+.gl-chips button:hover { border-color: var(--accent); color: var(--accent); }
+.gl-chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.gl-chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gl-topic-line { margin: 12px 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.gl-topic-line b { color: var(--fg); font-weight: 600; }
+
+.gl-topics-list { grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; row-gap: 2px; padding: 12px 16px 24px; }
+.gl-topics-list a { height: 100%; box-sizing: border-box; padding: 6px 12px; border: 2px solid transparent; transition: opacity 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out; }
+.gl-topics-list .gl-wide { grid-column: 1 / -1; grid-row: calc(var(--rows) + 1); }
+.gl-topics-list .gl-wide + .gl-wide { grid-row: calc(var(--rows) + 2); }
+.gl-topics-list.gl-picked li:not(.gl-on) a { opacity: 0.35; }
+.gl-topics-list.gl-picked li:not(.gl-on) a:is(:hover, :focus-visible) { opacity: 1; }
+.gl-topics-list.gl-picked .gl-on a { border-color: var(--accent); background: var(--accent-soft); }
+.gl-topics-list.gl-picked .gl-on .gl-go { color: var(--accent); }
+@media (max-width: 760px) {
+  .gl-topics { padding-inline: 20px; }
+  .gl-topics-list { grid-template-rows: none; grid-auto-flow: row; padding-inline: 8px; }
+  .gl-topics-list .gl-wide, .gl-topics-list .gl-wide + .gl-wide { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .gl-topics-list a { transition: none; } }
