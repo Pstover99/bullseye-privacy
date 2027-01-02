@@ -15,12 +15,17 @@ lines are indented two spaces. A bullet may hold several paragraphs, separated b
 line and indented the same way.
 
 Underscored files and folders are not published: GitHub Pages' Jekyll build skips them.
+
+Pages waiting for the next app release live in _next/ and are set up in next_release.py. Until
+that release they are published hidden (noindex, linked only from /sean/ and each other).
 """
 import hashlib
 import html
 import re
 import sys
 from pathlib import Path
+
+import next_release as nxt
 
 HERE = Path(__file__).parent
 LAYOUT = HERE / "_layout.html"
@@ -139,10 +144,6 @@ PAGES = [
      "Bullet Library · Bullseye Ballistics",
      "More than 700 match and hunting bullets inside the Bullseye Ballistics app. Search by "
      "caliber, maker or weight, tap your bullet, and its BC, weight and length land in your load."),
-    ("factory-ammo-library/index.html", "_pages/factory-ammo-library.html", "../",
-     "Factory Ammo Library · Bullseye Ballistics",
-     "Pick the exact factory load you shoot and Bullseye Ballistics fills in the bullet, BC and "
-     "muzzle velocity: 2,640 loads from 33 makers across 130 cartridges."),
     ("contact/index.html", "_pages/contact.html", "../",
      "Contact us · Bullseye Ballistics",
      "Contact Bullseye Ballistics for questions or support. Send a message, email or call. "
@@ -171,10 +172,6 @@ PAGES = [
     ("athlon-rangecraft-chrono-4706a1/index.html", "_pages/athlon-rangecraft-chrono-4706a1.html", "../",
      "Athlon Rangecraft Chrono · Bullseye Ballistics",
      "Athlon Rangecraft Chrono video."),
-    ("match-sharing/index.html", "_pages/match-sharing.html", "../",
-     "Match Sharing · Bullseye Ballistics",
-     "Share a match and get one: the Bullseye Shared Library, links, QR codes, and Broadcast "
-     "match over Bluetooth to phones nearby, which works offline."),
     ("moving-target/index.html", "_pages/moving-target.html", "../",
      "Moving Target Coach · Bullseye Ballistics",
      "See how the lead on a moving target works: an interactive coach with a scope view and a "
@@ -240,12 +237,12 @@ READING_ORDER = [
 ]
 
 
-def next_button(path: str) -> str:
-    order = [p for p, *_ in READING_ORDER]
+def next_button(path: str, reading_order=READING_ORDER) -> str:
+    order = [p for p, *_ in reading_order]
     if path not in order[:-1]:
         return ""
     i = order.index(path) + 1
-    folder, title, blurb = READING_ORDER[i]
+    folder, title, blurb = reading_order[i]
     return (
         '\n<nav class="next-page" aria-label="Next page">\n  <div class="wrap">\n'
         f'    <a class="next-link" href="{{{{ROOT}}}}{folder}"><span class="label">Next</span>'
@@ -254,11 +251,11 @@ def next_button(path: str) -> str:
 
 
 # Pages not linked from anywhere, kept out of search results: unlisted pages shared by link only.
-NOINDEX = {"calypso-reel-b3a43b/index.html", "match-sharing/index.html", "athlon-rangecraft-chrono-4706a1/index.html", "factory-ammo-library/index.html", "sean/index.html"}
+NOINDEX = {"calypso-reel-b3a43b/index.html", "athlon-rangecraft-chrono-4706a1/index.html", "sean/index.html"}
 
 # Where the app's match links and QR codes land. The address carries the shared match's id, so
 # these use a layout with no script at all: the Google tag in _layout.html would record it.
-LINK_PAGES = {"m/index.html", "mdev/index.html"}
+LINK_PAGES = {"m/index.html", "mdev/index.html", "next/m/index.html"}
 LINK_LAYOUT = HERE / "_layout-link.html"
 
 
@@ -414,28 +411,44 @@ def body_for(source: str) -> str:
 
 
 def build(output: str, source: str, root: str, title: str, description: str) -> str:
-    path = "" if output == "index.html" else output.removesuffix("index.html")
-    page = LAYOUT.read_text()
+    """One page. Everything in _next/ gets the new menu; so does the whole site once RELEASED."""
+    live = output.removeprefix("next/")   # the address the page has, or will have at release
+    path = "" if live == "index.html" else live.removesuffix("index.html")
+    waiting = source.startswith("_next/") and not nxt.RELEASED   # a hidden page
+    new = waiting or nxt.RELEASED
+    page = (HERE / "_next/layout.html" if new else LAYOUT).read_text()
     footer = page[page.index("<footer>"):page.index("</footer>") + len("</footer>")]
     if output in LINK_PAGES:
         page = LINK_LAYOUT.read_text().replace("{{FOOTER}}", footer)
+    body = body_for(source).rstrip("\n")
+    body += next_button(path, nxt.READING_ORDER) if new else next_button(path)
+    if waiting and output not in LINK_PAGES:
+        body = nxt.banner(output) + body
+    hidden = waiting or output in NOINDEX
     fields = {
-        "{{BODY}}": body_for(source).rstrip("\n") + next_button(path),
+        "{{BODY}}": body,
         "{{TITLE}}": html.escape(title),
         "{{DESCRIPTION}}": html.escape(description),
-        "{{ROBOTS}}": '\n<meta name="robots" content="noindex, nofollow">' if output in NOINDEX else "",
+        "{{ROBOTS}}": '\n<meta name="robots" content="noindex, nofollow">' if hidden else "",
         "{{CSS_V}}": version("assets/site.css"),
         "{{JS_V}}": version("assets/site.js"),
-        "{{URL}}": SITE + ("" if output == "404.html" else path),
+        "{{NEXT_CSS_V}}": version("assets/next.css") if new else "",
+        "{{URL}}": SITE + ("" if output == "404.html" else output.removesuffix("index.html")),
+        "{{WAITING_LIST}}": nxt.waiting_list(HERE) if source == "_pages/sean.html" else "",
     }
     # The nav: mark the page you're on, and the group its link sits in.
-    here = output.split("/")[0] + "/"
-    for key, prefix in NAV.items():
+    nav, groups = (nxt.NAV, nxt.NAV_GROUPS) if new else (NAV, NAV_GROUPS)
+    here = live.split("/")[0] + "/"
+    for key, prefix in nav.items():
         fields["{{CURRENT_" + key + "}}"] = ' aria-current="page"' if here == prefix else ""
-    for key, members in NAV_GROUPS.items():
-        fields["{{GROUP_" + key + "}}"] = " gn-current" if here in [NAV[m] for m in members] else ""
+    for key, members in groups.items():
+        fields["{{GROUP_" + key + "}}"] = " gn-current" if here in [nav[m] for m in members] else ""
     for key, value in fields.items():
         page = page.replace(key, value)
+    if new:
+        page = nxt.fill(page)
+    if waiting:
+        page = nxt.link_to_copies(page)
     # Last, so a {{ROOT}} inside a body is filled in too.
     return page.replace("{{ROOT}}", root)
 
@@ -445,7 +458,7 @@ if __name__ == "__main__":
     stale = []
     spelling = []
     company = []
-    for output, *spec in PAGES:
+    for output, *spec in nxt.pages(PAGES):
         page = build(output, *spec)
         spelling += [f"{output}: {hit}" for hit in british_spellings(page)]
         company += [f"{output}: {slip}" for slip in company_slips(page)]
@@ -457,6 +470,11 @@ if __name__ == "__main__":
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(page)
             print(f"wrote {output}")
+    for note in nxt.notes(HERE):
+        print("Note: " + note, file=sys.stderr)
+    if nxt.RELEASED and nxt.unfinished(HERE):
+        print("Not ready to release:\n  " + "\n  ".join(nxt.unfinished(HERE)), file=sys.stderr)
+        sys.exit(1)
     if company:
         print("Company name and copyright:\n  " + "\n  ".join(company), file=sys.stderr)
         sys.exit(1)

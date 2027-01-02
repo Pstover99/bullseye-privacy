@@ -26,12 +26,13 @@
 <link rel="preload" href="../assets/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=18b1afdfd4">
+<link rel="stylesheet" href="../assets/next.css?v=2a9200d02d">
 <script src="../assets/site.js?v=8141a3c197" defer></script>
 </head>
 <body>
 <header class="top gn-header">
   <div class="wrap gn">
-    <a class="brand" href="../" aria-label="Bullseye Ballistics home">
+    <a class="brand" href="../next/" aria-label="Bullseye Ballistics home">
       <img class="logo" src="../assets/img/logo.svg" width="34" height="34" alt="">
       <b>Bullseye</b>
     </a>
@@ -39,32 +40,41 @@
       <div class="gn-group">
         <button type="button" aria-expanded="false" aria-controls="gn-features">Features</button>
         <div class="gn-panel" id="gn-features">
-          <a href="../features/"><b>All features</b><span>Everything the app does</span></a>
-          <a href="../sagitta/"><b>Sagitta Ballistics AI</b><span>The ballistics AI at the core</span></a>
-          <a href="../wind-corridor/"><b>Wind Corridor</b><span>See the wind downrange</span></a>
+          <a href="../next/features/"><b>All features</b><span>Everything the app does</span></a>
+          <a href="../next/sagitta/"><b>Sagitta Ballistics AI</b><span>The ballistics AI at the core</span></a>
+          <a href="../next/wind-corridor/"><b>Wind Corridor</b><span>See the wind downrange</span></a>
           <a href="../external-display/"><b>External display</b><span>Your solution on the rifle</span></a>
-          <a href="../sensors/"><b>Supported Devices</b><span>Live velocity, wind and weather</span></a>
-          <a href="../chrono/"><b>Chrono Live Feed</b><span>Every shot's velocity, live</span></a>
+          <a href="../next/sensors/"><b>Supported Devices</b><span>Live velocity, wind and weather</span></a>
+          <a href="../next/chrono/"><b>Chrono Live Feed</b><span>Every shot's velocity, live</span></a>
           <a href="../adaptive-mv/"><b>Adaptive MV</b><span>Solve with your current velocity</span></a>
-          <a href="../bullet-library/"><b>Bullet Library</b><span>700+ bullets, ready to pick</span></a>
-          <a href="../auto-logging/"><b>Auto Logging</b><span>Every shot logged the moment it's fired</span></a>
+          <a href="../spoken-calls/"><b>Spoken Calls</b><span>Your holds, read into your headset</span></a>
+          <a href="../libraries/"><b>Libraries</b><span>Bullets, factory ammo and shared matches</span></a>
+          <a class="gn-sub" href="../next/bullet-library/"><b>Bullet Library</b></a>
+          <a class="gn-sub" href="../factory-ammo-library/"><b>Factory Ammo Library</b></a>
+          <a href="../reloading-records/"><b>Reloading Records</b><span>Recipe, brass, batches and gear</span></a>
+          <a href="../next/auto-logging/"><b>Auto Logging</b><span>Every shot logged the moment it's fired</span></a>
         </div>
       </div>
-      <div class="gn-group">
+      <div class="gn-group gn-current">
         <button type="button" aria-expanded="false" aria-controls="gn-field">In the field</button>
         <div class="gn-panel" id="gn-field">
           <a href="../hunting/"><b>Hunting</b><span>Hunting Zero and Hunt Mode</span></a>
           <a class="gn-sub" href="../hunting/#hunt-mode"><b>Hunt Mode</b></a>
           <a class="gn-sub" href="../hunting/#hunting-zero"><b>Hunting Zero Calculator</b></a>
-          <a href="../matches/"><b>Matches</b><span>From match book to first shot</span></a>
-          <a class="gn-sub" href="../matches/#how"><b>Import Match Book</b></a>
-          <a class="gn-sub" href="../matches/#review"><b>Match Book Review</b></a>
-          <a class="gn-sub" href="../matches/#coach"><b>Stage Coach</b></a>
-          <a class="gn-sub" href="../moving-target/"><b>Moving Target Coach</b></a>
-          <a href="../live-wind/"><b>Wind</b><span>Live wind, the corridor and smoothing</span></a>
-          <a class="gn-sub" href="../live-wind/"><b>Live Wind</b></a>
-          <a class="gn-sub" href="../wind-corridor/"><b>Wind Corridor</b></a>
+          <a href="../next/matches/"><b>Matches</b><span>From match book to first shot</span></a>
+          <a class="gn-sub" href="../next/matches/#how"><b>Import Match Book</b></a>
+          <a class="gn-sub" href="../next/matches/#review"><b>Match Book Review</b></a>
+          <a class="gn-sub" href="../next/matches/#coach"><b>Stage Coach</b></a>
+          <a class="gn-sub" href="../match-sharing/" aria-current="page"><b>Match Sharing</b></a>
+          <a class="gn-sub" href="../dope-cards/"><b>Dope Cards</b></a>
+          <a href="../next/moving-target/"><b>Moving Targets</b><span>The lead, worked out for your rifle</span></a>
+          <a class="gn-sub" href="../next/moving-target/#mover-mode"><b>Mover Mode</b></a>
+          <a class="gn-sub" href="../next/moving-target/#mover-coach"><b>Mover Coach</b></a>
+          <a href="../next/live-wind/"><b>Wind</b><span>Live wind, the corridor and smoothing</span></a>
+          <a class="gn-sub" href="../next/live-wind/"><b>Live Wind</b></a>
+          <a class="gn-sub" href="../next/wind-corridor/"><b>Wind Corridor</b></a>
           <a class="gn-sub" href="../truing/#wind-smoothing"><b>Wind Smoothing</b></a>
+          <a class="gn-sub" href="../kentucky-windage/"><b>Kentucky Windage Challenge</b></a>
         </div>
       </div>
       <div class="gn-group">
@@ -78,16 +88,16 @@
           <a class="gn-sub" href="../adaptive-mv/"><b>Adaptive MV</b></a>
           <a class="gn-sub" href="../truing/#wind-smoothing"><b>Adaptive Wind Smoothing</b></a>
           <a href="../hit-probability/"><b>Hit Probability</b><span>How your odds of a hit are worked out</span></a>
-          <a href="../load-development/"><b>Load Development</b><span>Better Records. Better Loads.</span></a>
-          <a href="../Ballistic-Data-Capture/"><b>100+ data points per shot</b><span>What every logged shot records</span></a>
+          <a href="../next/load-development/"><b>Load Development</b><span>Better Records. Better Loads.</span></a>
+          <a href="../next/Ballistic-Data-Capture/"><b>100+ data points per shot</b><span>What every logged shot records</span></a>
         </div>
       </div>
       <div class="gn-group gn-group--end">
         <button type="button" aria-expanded="false" aria-controls="gn-compare">Compare</button>
         <div class="gn-panel" id="gn-compare">
-          <a href="../choosing-a-solver/"><b>Choosing a Solver</b><span>Six questions to ask of any solver</span></a>
+          <a href="../next/choosing-a-solver/"><b>Choosing a Solver</b><span>Six questions to ask of any solver</span></a>
           <a href="../open-ecosystem/"><b>Open vs. Closed</b><span>Who a closed ecosystem really serves</span></a>
-          <a href="../comparison/"><b>Side by side</b><span>Every feature, next to other apps</span></a>
+          <a href="../next/comparison/"><b>Side by side</b><span>Every feature, next to other apps</span></a>
         </div>
       </div>
       <a class="gn-cta" href="../get-the-app/">Get the app</a>
@@ -98,12 +108,13 @@
 </header>
 
 <main>
+<p class="nx-banner">Hidden until the app release. New page. <a href="../sean/">All hidden pages</a></p>
 
   <section class="hero mx-hero ms-hero">
     <div class="wrap">
       <div>
         <div class="label feature-label">Match Sharing</div>
-        <h1>Share the whole match.<br><span>Get it in seconds.</span></h1>
+        <h1>Share the whole match.<br>Get it in seconds.</h1>
         <p class="lead">Every stage, every target with its distance and size, the course of fire, the Match Director's notes, the full match book and the directions of fire captured on the course walk. Tap <strong>Share</strong>, and your squad has all of it, with everything they need for each stage's dope card.</p>
         <p class="lead">Getting a match is just as easy. Tap a link, scan a QR code, download it from the Bullseye Shared Library, or pick it up over Bluetooth from the shooter next to you, with no phone service, signal or internet. It lands on your phone ready to shoot, and every hold is solved for your own rifle and load.</p>
         <div class="hz-chips"><span class="hz-chip on">Bluetooth, works offline</span><span class="hz-chip">Shared Library</span><span class="hz-chip">Link</span><span class="hz-chip">QR code</span></div>
@@ -125,7 +136,7 @@
   <section class="mx-sec" id="bluetooth">
     <div class="wrap">
       <div class="label">Share at the range</div>
-      <h2>Broadcast match over Bluetooth. <span class="ms-accent">Works offline.</span></h2>
+      <h2>Broadcast match over Bluetooth. Works offline.</h2>
       <p class="mx-intro">No signal at the range? It doesn't matter. <strong>Broadcast match</strong> sends the whole match straight from your phone to every phone around you. No internet, no pairing, no account and no codes.</p>
       <figure class="ms-anim">
         <svg viewBox="0 0 560 370" role="img" aria-label="One phone sending a match over Bluetooth to six nearby phones receiving it at the same time">
@@ -267,7 +278,7 @@
       <h2>Your copy stays yours</h2>
       <div class="cols ms-three">
         <article class="panel"><h3>Update available</h3><p>When the sharer updates the match, your copy shows <strong>Update available</strong>. Take it, and the new stages and targets come in while your own directions of fire and notes stay put. A match received over Bluetooth gets updates too, once you're back online, if the sender's copy is in the Shared Library.</p></article>
-        <article class="panel"><h3>Walk it and add to it</h3><p>A downloaded match is a normal match on your phone. Walk the course, capture directions of fire, review stage dope cards and shoot it. Nothing you change is sent anywhere unless you share it yourself.</p></article>
+        <article class="panel"><h3>Walk it and add to it</h3><p>A downloaded match is a normal match on your phone. Walk the course, capture directions of fire, <a href="../dope-cards/">print your dope cards</a> and shoot it. Nothing you change is sent anywhere unless you share it yourself.</p></article>
         <article class="panel"><h3>No longer shared</h3><p>If the sharer hides their match, your copy shows <strong>No longer shared</strong> and stays on your phone.</p></article>
       </div>
     </div>
@@ -299,35 +310,35 @@
     <div class="wrap">
       <div class="label">Match Directors</div>
       <h2>Do it your way</h2>
-      <p class="mx-intro">You already write a match book. Keep writing it your way, in plain language. Bullseye Ballistics AI turns it into a structured match: every stage, position and target, with distances, sizes and directions, the course of fire, your notes and your special instructions. Share it, and every competitor walks onto the range with the whole match already in their solver.</p>
+      <p class="mx-intro">You already write a match book. Keep writing it your way, in plain language. Sagitta turns it into a structured match: every stage, position and target, with distances, sizes and directions, the course of fire, your notes and your special instructions. Share it, and every competitor walks onto the range with the whole match already in their solver.</p>
       <div class="mx-steps">
-        <article class="panel"><h3>Write it</h3><p>The same PDF you write today. No template, no spreadsheet, no special format.</p></article>
+        <article class="panel"><h3>Write it</h3><p>The same PDF or Word file you write today. No template, no spreadsheet, no special format.</p></article>
         <article class="panel"><h3>It's built for you</h3><p>Stages, positions, targets, distances, sizes and the course of fire, in shooting order, with your notes kept word for word.</p></article>
-        <article class="panel"><h3>It checks your work</h3><p>Missing distances, round counts that don't match the course of fire, points that don't add up. Flagged before anyone sees them.</p></article>
+        <article class="panel"><h3>It checks your work</h3><p>Missing distances, round counts that don't match the course of fire, points that don't add up. All of it on one Open questions list before anyone sees the match.</p></article>
         <article class="panel"><h3>Share it</h3><p>Shared Library, QR code, link, or Bluetooth at the safety brief, with no signal or internet service required.</p></article>
       </div>
 
       <div class="md-beat mx-split rev">
         <div class="mx-copy">
           <h3>Catch the mistakes before your shooters do</h3>
-          <p>A stage with 12 rounds in the header and 8 in the course of fire. A target called "near" with no distance. Normally a competitor finds these at the bay, on the clock, and an RO has to make a call. Bullseye Ballistics AI reads the whole book first and tells you what doesn't add up.</p>
+          <p>A stage with 12 rounds in the header and 8 in the course of fire. A target called "near" with no distance. Normally a competitor finds these at the bay, on the clock, and an RO has to make a call. Sagitta reads the whole book first and tells you what doesn't add up.</p>
           <ul class="md-flags">
             <li><strong>Stage 1:</strong> the near target has no distance.</li>
             <li><strong>Stage 4:</strong> the header says 12 rounds, but the course of fire has 8 shots.</li>
             <li><strong>Every stage:</strong> no target sizes.</li>
           </ul>
-          <p>Fix it in the chat, or build now and fill it in later. A stage shows <strong>Ready to shoot</strong> only when its steps add up to its max points.</p>
+          <p>Fix it in the chat, or build now and work through the match's <strong>Open questions</strong> later. Somebody else wrote the book? <strong>Copy list</strong> turns the open ones into a message you can send them. A stage shows <strong>Ready to shoot</strong> only when its steps add up to its max points.</p>
         </div>
         <figure class="mx-one">
-          <div class="frame"><img src="../assets/img/mx-review-sagitta.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Bullseye Ballistics AI after reading a 6 stage match book: it lists a missing near target distance on Stage 1, unnamed distances and a round count mismatch on Stage 4, and missing target sizes, then asks for the answers or a go-ahead."></div>
+          <div class="frame"><img src="../assets/img/mx-review-sagitta.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Sagitta after reading a 6 stage match book: it lists a missing near target distance on Stage 1, unnamed distances and a round count mismatch on Stage 4, and missing target sizes, then asks for the answers or a go-ahead."></div>
           <figcaption><div class="label">Checked before it's built</div><p>Four things to fix in a 6 stage, 26 target match book.</p></figcaption>
         </figure>
       </div>
 
       <div class="md-beat">
         <div class="mx-copy">
-          <h3>One person builds it. <span class="ms-accent">The whole field has it.</span></h3>
-          <p>Once the match book exists in plain language, it only takes one person to bring it into Bullseye Ballistics AI and share it: the Match Director, an Assistant MD, an RO, a volunteer or a competitor. Everyone else just gets it. A shared match is the whole match: stages, targets, distances, sizes, the course of fire, stage notes, the full match book text and any directions of fire captured on the course walk. Photos are never shared.</p>
+          <h3>One person builds it. The whole field has it.</h3>
+          <p>Once the match book exists in plain language, it only takes one person to bring it into Sagitta and share it: the Match Director, an Assistant MD, an RO, a volunteer or a competitor. Everyone else just gets it. A shared match is the whole match: stages, targets, distances, sizes, the course of fire, stage notes, the full match book text and any directions of fire captured on the course walk. Photos are never shared.</p>
         </div>
         <div class="md-ways">
           <article class="panel md-wide"><div class="label">Before match day or during</div><h3>Shared Library, link or QR code</h3><p>Bullseye creates the link and QR code for you automatically. A couple of taps puts the match in the Shared Library. Paste the link into your registration email, or print the QR code on the match book cover. Shooters arrive with the match already on their phone. If they don't, they can scan your QR code or tap a link someone shares with them. No signal? Anyone with the match can broadcast it to them right there, no internet required.</p></article>
@@ -345,7 +356,9 @@
             <thead><tr><th scope="col"></th><th scope="col">PDF match book</th><th scope="col">Shared Bullseye match</th></tr></thead>
             <tbody>
               <tr><td>Distances and sizes</td><td>Each shooter types them into their solver, one target at a time</td><td>Already in every shooter's solver, solved for their own rifle and load</td></tr>
-              <tr><td>Errors in the book</td><td>Found at the bay, on the clock</td><td>Flagged before you share it</td></tr>
+              <tr><td>Errors in the book</td><td>Found at the bay, on the clock</td><td>Listed as open questions before you share it</td></tr>
+              <tr><td>Dope cards</td><td>Written out by hand the night before</td><td>Printed from the match, with each shooter's own holds</td></tr>
+              <tr><td>Points</td><td>Looked up in the book</td><td>Shown on every step, target and stage</td></tr>
               <tr><td>A change on match day</td><td>New PDF, new email, and hope everyone reads it</td><td>One update, and every copy shows <b>Update available</b></td></tr>
               <tr><td>No signal at the range</td><td>Only the shooters who downloaded it in time</td><td>Broadcast over Bluetooth to everyone nearby</td></tr>
             </tbody>
@@ -357,7 +370,7 @@
         <p class="md-close-lead">Here's what it does for you:</p>
         <ul>
           <li><strong>Builds the match from your match book.</strong> Every stage, position, target, distance, size and note, structured and in shooting order. Nothing to retype.</li>
-          <li><strong>Checks your work.</strong> Missing distances, round counts that don't match the course of fire and points that don't add up are flagged before the book goes out, not found by a shooter at the bay.</li>
+          <li><strong>Checks your work.</strong> Missing distances, round counts that don't match the course of fire and points that don't add up are listed before the book goes out, not found by a shooter at the bay.</li>
           <li><strong>Creates your link and QR code.</strong> Ready to drop into a registration email, post online or print on the match book cover.</li>
           <li><strong>Publishes it to the Shared Library.</strong> Shooters find it and download it themselves.</li>
           <li><strong>Works with no signal.</strong> Bluetooth broadcast puts the match on every phone at the safety brief, no internet required.</li>
@@ -367,13 +380,18 @@
       </div>
     </div>
   </section>
+<nav class="next-page" aria-label="Next page">
+  <div class="wrap">
+    <a class="next-link" href="../dope-cards/"><span class="label">Next</span><b>Dope Cards</b><span>Wrist cards with your own holds</span></a>
+  </div>
+</nav>
 </main>
 
 <footer>
   <div class="wrap">
     <div>
       <div class="label">Bullseye Ballistics is made by Core Bridge, LLC.</div>
-      <p>Questions or support: <a href="../contact/">Contact us</a>. Have an idea? <a href="../feature-request/">Request a feature</a>.</p>
+      <p>Questions or support: <a href="../next/contact/">Contact us</a>. Have an idea? <a href="../next/feature-request/">Request a feature</a>.</p>
       <div class="social-wrap">
         <div class="label">Follow us</div>
         <ul class="social">
@@ -383,10 +401,10 @@
       </div>
     </div>
     <nav class="links" aria-label="Legal">
-      <a href="../contact/">Contact us</a>
-      <a href="../feature-request/">Request a feature</a>
-      <a href="../terms/">Terms of Use</a>
-      <a href="../privacy/">Privacy policy</a>
+      <a href="../next/contact/">Contact us</a>
+      <a href="../next/feature-request/">Request a feature</a>
+      <a href="../next/terms/">Terms of Use</a>
+      <a href="../next/privacy/">Privacy policy</a>
       <a href="../delete-account/">Delete your account</a>
     </nav>
   </div>

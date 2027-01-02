@@ -1,0 +1,60 @@
+<article class="paper bl nx-mov">
+  <header class="bl-hero"><div class="wrap">
+    <p class="label paper-eyebrow">Bullseye Ballistics</p>
+    <h1>Moving Targets</h1>
+    <p class="bl-lede">Aim where the target will be, not where it is. Mover mode works out the lead for your rifle and adds it to your wind hold. Mover coach shows you how leading works before you try it on steel.</p>
+  </div></header>
+  <div class="wrap">
+    <div class="bl-split" id="mover-mode">
+      <div class="bl-copy">
+        <h2>Mover mode</h2>
+        <p>Mover is the fourth view on the full-screen solution. Solve for the distance, tap over to Mover and enter the target's speed. You get one windage number to hold, with the lead and the wind shown under it.</p>
+        <p>The lead comes from your bullet's own time of flight at that distance, plus the time it takes you to break the shot. Your elevation and wind hold stay exactly as they were.</p>
+        <ul>
+          <li><strong>Flip the direction</strong> with one tap when the target turns around. The hold for the other way is already on the screen.</li>
+          <li><strong>Hold everything,</strong> or <strong>dial the wind and hold the lead.</strong> If the wind changes after you dial, the hold includes the change and says so.</li>
+        </ul>
+      </div>
+      <figure class="bl-shot"><div class="frame">{{SHOT|MOV-1|The Mover view: lead and wind in one hold}}</div><figcaption class="label">Lead and wind, one hold</figcaption></figure>
+    </div>
+
+    <div class="bl-split">
+      <div class="bl-copy">
+        <h2>Don't know the speed? Time it</h2>
+        <p>Watch the target through the scope. Tap <strong>Start</strong> as it reaches one mark on your reticle and <strong>Stop</strong> as it reaches another, 10 mils on. The app works out the speed. Time it two or three times and use the average.</p>
+      </div>
+      <figure class="bl-shot"><div class="frame">{{SHOT|MOV-3|The speed timer with two timings}}</div><figcaption class="label">Two timings and the average</figcaption></figure>
+    </div>
+
+    <h2>Ambush or Tracking</h2>
+    <dl class="bl-summary">
+      <div><dt>Ambush</dt><dd>Park the crosshair ahead of the target and break the shot as it reaches your lead mark</dd></div>
+      <div><dt>Tracking</dt><dd>Swing with the target, holding the lead, and keep the swing going through the shot</dd></div>
+    </dl>
+    <p>Each one keeps its own timing, because the delay between deciding and the shot breaking isn't the same.</p>
+
+    <div class="bl-split">
+      <div class="bl-copy">
+        <h2>It learns your timing</h2>
+        <p>Log your shots and call where the misses went. When they run ahead of or behind the target, Mover mode suggests a timing that fits the way you shoot. Tap it to use it. Nothing changes until you do.</p>
+        <p>Shots on a mover count in your hits and misses, but they stay out of truing and your miss pattern, because the miss came from the lead and not the rifle.</p>
+      </div>
+      <figure class="bl-shot"><div class="frame">{{SHOT|MOV-5|A suggested timing after a called miss}}</div><figcaption class="label">A suggestion, one tap to use</figcaption></figure>
+    </div>
+
+    <h2 id="mover-coach">Mover coach</h2>
+    <p>See how the lead on a moving target really works. Press Play and watch the shot through the scope and from above. Then try a late break, a stopped swing, a jerked trigger or the wind on the wrong side, and see where each one puts the bullet. Try it here, or open it from Home in the app, where it can use your own rifle, load and wind.</p>
+    <div class="mt-demo nx-demo">
+      <iframe src="{{ROOT}}assets/moving-target-coach.html" title="Mover coach: a scope view and a view from above of a shot on a moving plate"></iframe>
+    </div>
+    <p class="mt-hint"><a href="{{ROOT}}assets/moving-target-coach.html">Open the coach full screen</a></p>
+
+    <h2>What you're seeing</h2>
+    <ul>
+      <li><strong>The scope view.</strong> A plain mil reticle, with the plate drawn at its true size for the distance. In Ambush, the marked hash is your lead mark: you press when the plate reaches it.</li>
+      <li><strong>From above.</strong> The bullet heading downrange while the plate walks across. Sideways distances are stretched so you can see the lead, and the dashed box is where they meet.</li>
+      <li><strong>The time bar.</strong> Everything the lead has to cover, from the moment you decide to shoot to impact: your timing, then the bullet's flight.</li>
+    </ul>
+    <p>The coach on this page works its numbers out with a simplified solver and an example 6.5 Creedmoor load, to show the idea.</p>
+  </div>
+</article>
