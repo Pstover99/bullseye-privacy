@@ -76,7 +76,7 @@ RETAKE = {
 # Copies of live pages: live output -> (date copied, hash of the live source when copied).
 # The copy is _next/<name of the live source>.
 COPIES = {
-    "index.html": ("January 1, 2027", "6fc9530f440a"),
+    "index.html": ("January 2, 2027", "b7edc193914b"),
     "features/index.html": ("January 2, 2027", "475206f68931"),
     "sagitta/index.html": ("January 1, 2027", "018877e552be"),
     "wind-corridor/index.html": ("January 1, 2027", "b81b76fdb30e"),
