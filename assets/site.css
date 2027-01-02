@@ -2106,20 +2106,32 @@ section.hero--photo p.lead { color: #DDE3D8; }
   .cs-close-panel { padding: 32px 22px; }
 }
 
-/* Open ecosystems: Choosing a Solver's hero and closing panel, with no photo; two definition
-   cards with diagrams, then essay sections in one reading column. */
-.oe-hero {
-  background-image:
-    linear-gradient(90deg, rgba(16,19,17,.96) 0%, rgba(16,19,17,.80) 60%, rgba(16,19,17,.70) 100%),
-    repeating-linear-gradient(0deg, rgba(91,155,213,.07) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(90deg, rgba(91,155,213,.07) 0 1px, transparent 1px 48px);
+/* Open ecosystems: a photo hero faded into a dark panel (photo above the text on small screens);
+   two definition cards with diagrams, then essay sections in one reading column. */
+.oe-hero { position: relative; isolation: isolate; background: #101311; }
+.oe-hero::before {
+  content: ""; position: absolute; inset: 0 0 0 42%; z-index: -1;
+  background-repeat: no-repeat; background-size: 100% 100%, cover; background-position: 0 0, 0 45%;
+  background-image: linear-gradient(90deg, rgba(16,19,17,1) 0%, rgba(16,19,17,.95) 3%, rgba(16,19,17,.82) 7%, rgba(16,19,17,.6) 11%, rgba(16,19,17,.36) 15%, rgba(16,19,17,.15) 19%, rgba(16,19,17,0) 24%), url("img/oe-hero-bg-1500.jpg");
+  background-image: linear-gradient(90deg, rgba(16,19,17,1) 0%, rgba(16,19,17,.95) 3%, rgba(16,19,17,.82) 7%, rgba(16,19,17,.6) 11%, rgba(16,19,17,.36) 15%, rgba(16,19,17,.15) 19%, rgba(16,19,17,0) 24%),
+    image-set(url("img/oe-hero-bg-1500.webp") type("image/webp"), url("img/oe-hero-bg-1500.jpg") type("image/jpeg"));
 }
+.oe-hero .wrap { min-height: 0; padding-block: 104px 76px; gap: 14px; }
+.oe-hero h1, .oe-hero .cs-lead { max-width: 500px; }
+.oe-hero h1 { text-shadow: 0 2px 18px rgba(0,0,0,.45); }
 .oe-lead-turn { color: #ECF0E8; font-weight: 600; white-space: nowrap; }
-.oe-hero .wrap { min-height: 0; padding-block: 56px 44px; gap: 14px; }
-@media (max-width: 760px) { .oe-hero .wrap { padding-block: 40px 32px; } }
-@media (max-width: 760px) {
-  .oe-hero { background-image: linear-gradient(180deg, rgba(16,19,17,.9), rgba(16,19,17,.96)), repeating-linear-gradient(0deg, rgba(91,155,213,.07) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(91,155,213,.07) 0 1px, transparent 1px 48px); }
+@media (max-width: 1100px) {
+  .oe-hero { --ph: 275px; padding-block: 0; }
+  .oe-hero::before {
+    inset: 0; background-size: 100% 100%, 100% auto; background-position: 0 0, 50% 0;
+    background-image: linear-gradient(180deg, rgba(16,19,17,0) 0, rgba(16,19,17,.08) calc(var(--ph) * .55), rgba(16,19,17,.7) calc(var(--ph) * .82), rgba(16,19,17,1) calc(var(--ph) * .95)), url("img/oe-hero-bg-900.jpg");
+    background-image: linear-gradient(180deg, rgba(16,19,17,0) 0, rgba(16,19,17,.08) calc(var(--ph) * .55), rgba(16,19,17,.7) calc(var(--ph) * .82), rgba(16,19,17,1) calc(var(--ph) * .95)),
+      image-set(url("img/oe-hero-bg-900.webp") type("image/webp"), url("img/oe-hero-bg-900.jpg") type("image/jpeg"));
+  }
+  .oe-hero .wrap { padding-block: var(--ph) 44px; }
+  .oe-hero .cs-lead { max-width: 620px; }
 }
+@media (min-width: 600px) and (max-width: 1100px) { .oe-hero { --ph: 46vw; } }
 .oe-define { padding-block: 48px 24px; }
 .oe-define-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px; }
 .oe-kind > p { margin: 0; color: var(--muted); }
