@@ -73,6 +73,15 @@ RETAKE = {
     "RR-6": "the load sheet says 1.994 in into the lands",
 }
 
+# Kentucky Windage pictures from a real group game, and the file each one comes from. Save it as
+# assets/img/nx-<number>.webp and add its description to SHOTS.
+GAME_SHOTS = {
+    "KW-P3": "player-3-make-the-call-ready-to-send",
+    "KW-P4": "player-4-call-locked-in-received",
+    "KW-H1": "host-1-round-calling-pause-button",
+    "KW-H3": "host-3-playback-review",
+}
+
 # Copies of live pages: live output -> (date copied, hash of the live source when copied).
 # The copy is _next/<name of the live source>.
 COPIES = {
@@ -168,7 +177,7 @@ NEW = [
      "active load, or open a card full screen."),
     ("kentucky-windage/index.html", "_next/kentucky-windage.html",
      "Kentucky Windage Challenge · Bullseye Ballistics",
-     "A wind-calling game scored against your own wind meters. Practice alone, or host a "
+     "A wind-calling game scored against real wind meters downrange. Practice alone, or host a "
      "challenge for a group over Bluetooth with no cell service."),
 ]
 
@@ -287,8 +296,9 @@ def _shot(m: re.Match) -> str:
         return (f'<img src="{{{{ROOT}}}}{name}" width="{width}" height="{height}" loading="lazy" decoding="async" '
                 f'alt="{html.escape(SHOTS[m.group(1)])}">')
     what = html.escape(m.group(2))
+    source = GAME_SHOTS.get(m.group(1)) or f"User Guide screen {m.group(1)}"
     return (f'<div class="nx-shot" role="img" aria-label="Picture to come: {what}"><span class="label">Picture to come</span>'
-            f"<b>{what}</b><span>User Guide screen {m.group(1)}</span></div>")
+            f"<b>{what}</b><span>{source}</span></div>")
 
 
 def link_to_copies(page: str) -> str:
