@@ -1,0 +1,1233 @@
+  <section class="tour-head">
+    <div class="wrap">
+      <div class="label">Feature tour</div>
+      <h1 class="hero-h1">Features</h1>
+      <p class="intro">Bullseye Ballistics goes beyond a traditional ballistic calculator. Here is everything it does, section by section, with the screens as they look on the phone. Swipe through each section's screens, or tap one to see it full size.</p>
+      <p class="tour-dp"><strong><a href="{{ROOT}}Ballistic-Data-Capture/">100+ data points</a> captured per shot.</strong></p>
+    </div>
+  </section>
+
+  <section class="glance" aria-labelledby="glance-h">
+    <div class="wrap">
+      <div class="gl-panel">
+      <div class="gl-head">
+        <div class="label feature-label">At a glance</div>
+        <h2 id="glance-h">What it does</h2>
+      </div>
+      <link rel="stylesheet" href="{{ROOT}}assets/glance.css">
+      <div class="gl-topics" hidden>
+        <p class="label" id="gl-topics-h">Show me what it does for</p>
+        <div class="gl-chips" role="group" aria-labelledby="gl-topics-h">
+          <button type="button" data-topic="" aria-pressed="true" data-line="Pick a topic to see related features.">Everything</button>
+          <button type="button" data-topic="solve" aria-pressed="false" data-line="What goes into the number you dial, and how it stays true.">Firing solution</button>
+          <button type="button" data-topic="wind" aria-pressed="false" data-line="Reading it, measuring it, holding for it and practicing it.">Wind</button>
+          <button type="button" data-topic="gear" aria-pressed="false" data-line="Wind meters, chronographs, headsets and displays that connect to the app.">Bluetooth gear</button>
+          <button type="button" data-topic="hands" aria-pressed="false" data-line="Stay behind the rifle. The app talks, listens and logs for you.">Hands-free</button>
+          <button type="button" data-topic="match" aria-pressed="false" data-line="From the match book to the last stage, for you and your squad.">Match day</button>
+          <button type="button" data-topic="hunt" aria-pressed="false" data-line="Simple holds, factory ammo and no signal needed.">Hunting</button>
+          <button type="button" data-topic="reload" aria-pressed="false" data-line="Build a load, test it and keep every detail with it.">Reloading and load development</button>
+          <button type="button" data-topic="data" aria-pressed="false" data-line="Every shot kept, and what your shots are telling you.">Logging and analysis</button>
+          <button type="button" data-topic="learn" aria-pressed="false" data-line="Get better at the parts no solver can do for you.">Training and learning</button>
+        </div>
+        <p class="gl-topic-line" aria-live="polite"></p>
+      </div>
+      <ol class="gl-list gl-topics-list" style="--rows: 15">
+        <li data-topics="data learn"><a href="#sagitta"><span class="gl-t"><b>Sagitta Ballistics AI:</b> the questions you'd ask a ballistician, coach or analyst, answered from your own data</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="wind gear hands match"><a href="#spoken-calls"><span class="gl-t"><b>Spoken Calls:</b> your elevation and wind hold read into your headset, even with the screen off</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="wind gear"><a href="#sensors"><span class="gl-t"><b>Live wind and weather</b> from several Bluetooth sensors at once</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve wind gear"><a href="{{ROOT}}truing/#wind-smoothing"><span class="gl-t"><b>Adaptive Wind Smoothing:</b> steadies the live wind so one gust doesn't swing your hold, more at longer range</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="gear hands reload data"><a href="{{ROOT}}chrono/"><span class="gl-t"><b>Chrono Live Feed:</b> every shot's velocity streams in live over Bluetooth + import</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="gear hands data"><a href="{{ROOT}}auto-logging/"><span class="gl-t"><b>Auto Logging:</b> every shot logged the moment it's fired, 100+ data points per shot</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve hunt"><a href="#factory-ammo"><span class="gl-t"><b>Factory Ammo Library:</b> pick the load on the box and everything gets filled in</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="reload data"><a href="#reloading"><span class="gl-t"><b>Reloading Records:</b> recipe, brass, batches, lots and gear, kept with each load</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="reload data learn"><a href="#groups"><span class="gl-t"><b>Group analysis</b> from a photo of the target: snap a pic of your group, get all the stats</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="match"><a href="#match-sharing"><span class="gl-t"><b>Match Sharing:</b> the whole match on your squad's phones, with or without a signal</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve wind match"><a href="#moving-targets"><span class="gl-t"><b>Mover mode:</b> calculates the lead for a moving target, added to your wind hold</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="wind match"><a href="#solution"><span class="gl-t"><b>Wind bracket</b> that tells you when the live wind fits</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="reload data"><a href="#loaddev"><span class="gl-t"><b>Load development</b> charge ladders, seating ladders, single-shot ladders too, that keep every result</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="wind match learn"><a href="#gun-number"><span class="gl-t"><b>Gun number</b> for fast wind holds in your head</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="match hunt data learn"><a href="#solution"><span class="gl-t"><b>Hit probability</b> on your target, with what is costing you hits</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="hands match"><a href="#voice"><span class="gl-t"><b>Voice shot calls:</b> say "miss, three tenths left" and stay in the rifle</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="wind learn"><a href="#wind-corridor"><span class="gl-t"><b>Wind Corridor:</b> see the wind from the bench to the target, and the one net wind your bullet feels</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="wind gear match"><a href="{{ROOT}}live-wind/"><span class="gl-t"><b>Wind Mode:</b> a live wind clock with your hold for the high, low, average and current wind</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve gear"><a href="{{ROOT}}adaptive-mv/"><span class="gl-t"><b>Adaptive MV:</b> solves with your current velocity</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve hunt reload"><a href="#bullet-library"><span class="gl-t"><b>Bullet Library:</b> {{BULLETS}} match and hunting bullets, ready to pick</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve match"><a href="{{ROOT}}libraries/"><span class="gl-t"><b>Libraries:</b> browse every bullet, factory load and shared match from Home</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve data"><a href="#log"><span class="gl-t"><b>Shot log</b> that stores over 100 data points per shot and trues the solver in one tap</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="match"><a href="#matches"><span class="gl-t"><b>Matches</b> automatically done for you, set up from the match book, nothing to type</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="match"><a href="#match-sharing"><span class="gl-t"><b>Dope Cards:</b> customizable wrist cards printed with your own holds</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="wind learn"><a href="{{ROOT}}kentucky-windage/"><span class="gl-t"><b>Kentucky Windage Challenge:</b> everyone looks down range, makes a wind call, then see who was closest</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve"><a href="#solver"><span class="gl-t"><b>Full point-mass solver</b> with spin drift, aero jump and Coriolis</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve gear hands"><a href="#hud"><span class="gl-t"><b>External HUD</b> puts the solution on your rifle</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="solve reload"><a href="#stability"><span class="gl-t"><b>Stability calculator</b> with the twist you need</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topics="reload data"><a href="#barrel"><span class="gl-t"><b>Barrel life</b> and cleaning reminders</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li class="gl-wide" data-topics="solve hunt"><a href="#hunting"><span class="gl-t"><b>Hunting Zero and Hunt Mode:</b> calculates your max point blank range so you can hold dead on the vitals out to that distance. Lets you know if the bullet will expand or not, or if there's just not enough energy remaining, and how much closer you need to get</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+        <li class="gl-wide" data-topics="solve hunt"><a href="#platform"><span class="gl-t"><b>Works offline.</b> No ads, no tracking, no data sold</span><span class="gl-go" aria-hidden="true">&rarr;</span></a></li>
+      </ol>
+      <script src="{{ROOT}}assets/glance.js" defer></script>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tour-bar" aria-label="Sections">
+    <div class="wrap">
+      <ul class="tour-links"><li><a href="#sagitta">Sagitta</a></li><li><a href="#solution">Solution</a></li><li><a href="#sensors">Sensors</a></li><li><a href="#live-wind">Live Wind</a></li><li><a href="#wind-corridor">Wind Corridor</a></li><li><a href="#chrono">Chrono</a></li><li><a href="#solver">Solver</a></li><li><a href="#earth">Coriolis</a></li><li><a href="#rifles">Rifles and loads</a></li><li><a href="#bullet-library">Bullet Library</a></li><li><a href="#factory-ammo">Factory ammo</a></li><li><a href="#reloading">Reloading records</a></li><li><a href="#log">Shot log</a></li><li><a href="#groups">Groups</a></li><li><a href="#matches">Matches</a></li><li><a href="#match-sharing">Sharing and dope cards</a></li><li><a href="#moving-targets">Moving targets</a></li><li><a href="#voice">Voice</a></li><li><a href="#spoken-calls">Spoken calls</a></li><li><a href="#hud">External HUD</a></li><li><a href="#stability">Stability</a></li><li><a href="#backup">Backup</a></li><li><a href="#tools">Tools</a></li><li><a href="#gun-number">Gun number</a></li><li><a href="#settings">Settings</a></li><li><a href="#barrel">Barrel care</a></li><li><a href="#loaddev">Load development</a></li><li><a href="#hunting">Hunting Zero</a></li><li><a href="#hunt-mode">Hunt Mode</a></li><li><a href="#platform">Platform</a></li></ul>
+      <details class="tour-menu">
+        <summary><span class="label">Sections</span></summary>
+        <ul onclick="this.parentNode.removeAttribute('open')"><li><a href="#sagitta">Sagitta</a></li><li><a href="#solution">Solution</a></li><li><a href="#sensors">Sensors</a></li><li><a href="#live-wind">Live Wind</a></li><li><a href="#wind-corridor">Wind Corridor</a></li><li><a href="#chrono">Chrono</a></li><li><a href="#solver">Solver</a></li><li><a href="#earth">Coriolis</a></li><li><a href="#rifles">Rifles and loads</a></li><li><a href="#bullet-library">Bullet Library</a></li><li><a href="#factory-ammo">Factory ammo</a></li><li><a href="#reloading">Reloading records</a></li><li><a href="#log">Shot log</a></li><li><a href="#groups">Groups</a></li><li><a href="#matches">Matches</a></li><li><a href="#match-sharing">Sharing and dope cards</a></li><li><a href="#moving-targets">Moving targets</a></li><li><a href="#voice">Voice</a></li><li><a href="#spoken-calls">Spoken calls</a></li><li><a href="#hud">External HUD</a></li><li><a href="#stability">Stability</a></li><li><a href="#backup">Backup</a></li><li><a href="#tools">Tools</a></li><li><a href="#gun-number">Gun number</a></li><li><a href="#settings">Settings</a></li><li><a href="#barrel">Barrel care</a></li><li><a href="#loaddev">Load development</a></li><li><a href="#hunting">Hunting Zero</a></li><li><a href="#hunt-mode">Hunt Mode</a></li><li><a href="#platform">Platform</a></li></ul>
+      </details>
+    </div>
+  </nav>
+
+  <section class="tour" id="sagitta">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Sagitta Ballistics AI</div>
+        <h2>Artificial Intelligence</h2>
+        <p>The AI built into Bullseye Ballistics is called Sagitta AI ©. Sagitta is a purpose-built Ballistics AI © that turns the ballistics solver app into an integrated long-range shooting ecosystem that combines environmental sensors, ballistic computation, shot logging and AI-powered predictive and post-shot analysis.</p>
+        <p><strong>Sagitta</strong> connects what the solver predicted, what the environment did, what the shooter called, and what actually happened, then turns that into understandable explanations and useful training insight.</p>
+        <ul>
+          <li><strong>Explain why a shot likely missed:</strong> Compare the predicted solution, recorded impact, wind changes and atmospheric conditions to identify the most likely cause.</li>
+          <li><strong>Detect recurring miss patterns:</strong> Identify consistent left, right, high or low misses under specific wind, bore or atmospheric conditions.</li>
+          <li><strong>Compare predicted and actual performance:</strong> Compare modeled hit probability with actual hit rate and determine whether differences came primarily from horizontal or vertical dispersion.</li>
+        </ul>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sagitta-home.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The app's home screen: the target solution card at 1,024 yards and +7.92 mil, a Sagitta card that says Ask a question about your rifles, loads and shots, and tiles for profiles, sensors, groups, shot log, converter, maintenance, display and gun number."></div>
+          <figcaption><div class="label">Ask a question</div><p>Sagitta is one tap from the home screen.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sagitta-chats.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The Sagitta screen: Ask about your rifles, loads, shots and groups, Sagitta answers from your own records, and a list of recent conversations such as reading valley winds at long range and bore fouling and velocity consistency."></div>
+          <figcaption><div class="label">Conversations</div><p>Sagitta answers from your own records.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sagitta-compare-loads.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Sagitta comparing Berger 120 loads and groups against a Berger 109 load: the 109 shoots slightly tighter on paper while the 120s buck the wind better at distance, followed by each load's details and the pooled group statistics."></div>
+          <figcaption><div class="label">Compare loads</div><p>Your loads and groups side by side, from your records.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sagitta-wind-budget.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Sagitta comparing wind drift at 1,024 yards in a 7 mph full-value wind: total drift and mil hold for four loads, with the Berger 120 Oct load drifting 4.8 inches less than the Berger 109 load."></div>
+          <figcaption><div class="label">Wind error budget</div><p>Calculate and compare different loads' wind error budget.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sagitta-wind-budget-2.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The same answer continued: the effect of a 1 mph wind-reading error on an 18-inch IPSC target at 1,024 yards, 77% first-round hit probability for the 109 load and 82% for the 120 load, and each load's gun number and wind constant."></div>
+          <figcaption><div class="label">Wind error budget, continued</div><p>Hit probability with a 1 mph wind-reading error, and each load's gun number.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/group-ask-sagitta.webp" width="720" height="1436" loading="lazy" decoding="async" alt="A measured group of 0.63 inches at 96 yards with its dispersion plot, vertical and horizontal dispersion, group center, a Simulate button and an Ask Sagitta button."></div>
+          <figcaption><div class="label">From a group</div><p>Ask Sagitta about the group you're looking at.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sagitta-tone.webp" width="720" height="1436" loading="lazy" decoding="async" alt="How Sagitta talks: Plain, short plain answers first and detail when you ask; Caveman, very simple words that explain every term; Sassy, jokes about your data then the real answer; Ballistician, full figures, methods and technical terms."></div>
+          <figcaption><div class="label">How Sagitta talks</div><p>Plain, Caveman, Sassy or Ballistician.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sagitta-sassy-brass.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Sagitta in Sassy mode answering which brass is better, Alpha or Lapua: a joke about the spelling of Lapua, then a comparison of dimensional uniformity, primer pockets and longevity."></div>
+          <figcaption><div class="label">Sassy</div><p>The same answer, with a few jabs.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sagitta-sassy-groups.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Sagitta comparing a 10-shot group with the rest of the rifle's log: the group's extreme spread and mean radius, pooled statistics across 12 groups and 89 shots, and how it stacks up against a group from earlier that morning."></div>
+          <figcaption><div class="label">Against your log</div><p>One group compared with every group for the rifle.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sagitta-what-if.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Sagitta answering what if the 120 load had a 0.5 inch group: dispersion, drift, drop, velocity and time of flight compared with the 109 load at 1,024 yards, and a verdict for calm and shifting winds."></div>
+          <figcaption><div class="label">What if</div><p>Change one number and see how the loads compare.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="copy tour-wide">
+        <details class="more">
+          <summary><span class="label"><span class="closed">Show 15 more</span><span class="opened">Show fewer</span></span></summary>
+          <ul>
+          <li><strong>Recommend solver truing:</strong> Analyze observed vertical offsets across multiple distances and determine whether the data supports adjusting muzzle velocity, drag scale or zero offset.</li>
+          <li><strong>Evaluate wind-call accuracy:</strong> Compare the entered wind call, live sensor readings, computed wind hold and actual impact location to estimate whether the wind was undercalled or overcalled.</li>
+          <li><strong>Identify the dominant error source:</strong> Rank likely contributors such as wind uncertainty, range uncertainty, muzzle-velocity variation, rifle dispersion, ballistic-coefficient uncertainty or shot execution.</li>
+          <li><strong>Analyze load performance across conditions:</strong> Determine whether vertical dispersion changes with temperature, muzzle velocity follows the stored powder-temperature model or performance degrades near the transonic region.</li>
+          <li><strong>Detect cold-bore and clean-bore behavior:</strong> Analyze first-shot offsets across logged sessions and identify conditions in which those effects are strongest.</li>
+          <li><strong>Compare loads objectively:</strong> Compare loads using dispersion, velocity consistency, hit rate, retained energy, transonic distance and actual long-range results.</li>
+          <li><strong>Estimate sensor value:</strong> Show whether live wind and atmospheric sensors improved hit probability or reduced observed error compared with manually entered conditions.</li>
+          <li><strong>Provide pre-string guidance:</strong> Estimate hit probability before firing and identify the uncertainty most likely to limit performance.</li>
+          <li><strong>Provide post-string summaries:</strong> Summarize hits, misses, predicted dispersion and environmental changes for a completed shot string.</li>
+          <li><strong>Recommend a wind bracket:</strong> Use current wind observations and the load's wind sensitivity to suggest practical lower and upper holds rather than only one exact solution.</li>
+          <li><strong>Detect questionable data:</strong> Flag sensor dropouts, stale readings, improbable atmospheric changes, chronograph outliers, incorrect distances or shot calls that conflict with the recorded solution.</li>
+          <li><strong>Find performance trends over time:</strong> Show whether hit rate is improving, wind-call error is decreasing or load performance is changing as barrel round count increases.</li>
+          <li><strong>Support natural-language queries:</strong> Let the user ask questions such as "Why did I keep missing left today?", "Which load performs best beyond 800 yards?" or "At what distance does this load's hit probability fall below 70% in these conditions?"</li>
+          <li><strong>Create personalized range recommendations:</strong> Suggest the distances or conditions that would provide the most useful next data for improving the current model.</li>
+          <li><strong>Express confidence and uncertainty:</strong> Distinguish conclusions supported by substantial data from tentative observations based on limited records.</li>
+          <li>…and much more.</li>
+          </ul>
+        </details>
+        <p class="pull">Because Sagitta is deeply integrated into Bullseye Ballistics, you can ask extremely complex questions about your shooting data and receive clear, actionable answers almost instantly.</p>
+        <p>Let Sagitta know how you like to discuss this stuff. The answers it provides will remain the same regardless of your selection; it's the tone (its attitude) you can have fun with. You can get super nerdy and opt for Ballistician mode, where you can basically forget about short, concise answers and expect many figures, methods and technical terms to be thrown around. Or, if you just want the straight dope, go with Caveman mode, in which case the answers remain the same without the fancy words, and every term is explained as if it's the first time you have seen fire. Or, if you can handle some light jabs about your shooting and enjoy a sprinkle of humor, go with Sassy. Again, the underlying answers will always be the same; we're talking about the delivery of the answer only. Plain is the default mode in which Sagitta talks; it's a decent mix of providing short answers first and details if you ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="solution">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Solution screen</div>
+        <h2>Large, bright, clean</h2>
+        <p>Elevation and windage in MOA or mil, with the linear value in inches or centimeters displayed underneath. One tap switches MOA and mil on every screen that dials.</p>
+        <ul>
+          <li><strong><a href="{{ROOT}}hit-probability/">Hit probability</a></strong> against a chosen target, with a ranked error budget: wind read, muzzle velocity, range estimate, ballistic coefficient and group dispersion.</li>
+          <li><strong>Display the things you care about.</strong> Velocity and energy on target, time of flight, stability factor, wind, aerodynamic jump and current conditions. Turn each on or off and set the order. Don't clutter up the display with things you don't care about.</li>
+          <li><strong>Hit and miss logging</strong> right from the solution, with an optional 3×3 grid for tapping where the miss went. Didn't see it? Say so, and the shot is logged as a miss you didn't spot. Or use voice: stay in the rifle and say "hit" or "miss, .3 mil left". The app logs it with the exact firing solution and the conditions at the time of the shot.</li>
+          <li><strong>The rifle and load, named on the solution.</strong> Tap the name to switch to another rifle or load, and it solves again at the same distance without leaving the screen.</li>
+          <li><strong>A warning when the wind can't be trusted.</strong> The windage card turns amber and says "No wind set yet" or "Wind not live", so you never hold for a wind that stopped updating.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="label"><span class="closed">Show 10 more</span><span class="opened">Show fewer</span></span></summary>
+          <ul>
+          <li><strong>Wind band.</strong> Set the wind bracket you're holding for and the card says when the live wind matches.</li>
+          <li><strong>Readiness indicator</strong> that says when your desired conditions are being met.</li>
+          <li><strong>Shot strings</strong> started, named and continued from the solution screen.</li>
+          <li><strong>Target presets</strong> for hit probability: angular (MOA and mil), steel plates, IPSC zones, popper, deer and elk vitals, or a custom size.</li>
+          <li><strong>Live or manual sources</strong> for every environmental input, each marked as such.</li>
+          <li><strong>Full-screen solution card</strong> with large text for reading at the rifle. A distance scrub dial for changing targets on the clock, or azimuth capture for one distance. Step between the Target, Hunt, Wind and <a href="#moving-targets">Mover</a> views with one tap.</li>
+          <li><strong>Maximum brightness</strong> while the solution is open, for bright sun, and a keep-screen-on option.</li>
+          <li><strong>A Cold bore tag</strong> on the elevation card when the first shot is solved with your cold-bore velocity. It clears when you log the shot, or when you tap it.</li>
+          <li><strong>Hide the Hit and Miss buttons</strong> when your chronograph or your voice does the logging.</li>
+          <li><strong>Nothing missing without telling you.</strong> If a load lacks a number the solver needs, Solve lists what's missing and where to fill it in.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/solution-card.webp" width="720" height="1516" loading="lazy" decoding="async" alt="The full-screen solution card: elevation 7.86 mil up, windage 1.72 mil right, stats for velocity, time of flight, wind, temperature, pressure, humidity and density altitude, a 61% hit probability with wind read as the largest error source, and Hit and Miss buttons."></div>
+          <figcaption><div class="label">Full-screen card</div><p>Dial, stats, hit chance and the call buttons.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/wind-manual.webp" width="720" height="1600" loading="lazy" decoding="async" alt="The manual wind dialog over the solution card: a clock-face dial with the target at 12 and blue arrows showing wind from 11:00 blowing toward 5:00, bearing 266° from the west, speed 7.5 mph, and the target direction of fire 294° NW at 12:00 uprange."></div>
+          <figcaption><div class="label">Wind</div><p>No wind sensor required, manually enter wind direction and speed.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/wind-band.webp" width="720" height="1516" loading="lazy" decoding="async" alt="The solution card with the wind band bar below the dial, showing where the live wind sits inside the bracket you set."></div>
+          <figcaption><div class="label">Wind band</div><p>The bar shows where the live wind sits in your bracket.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/miss-grid.webp" width="720" height="1516" loading="lazy" decoding="async" alt="The miss grid: a 3×3 grid of High Left to Low Right around the target, a No-call button and Skip."></div>
+          <figcaption><div class="label">Miss grid</div><p>One quick tap for where it landed.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/miss-size.webp" width="720" height="1516" loading="lazy" decoding="async" alt="The how-far-off dialog after a miss low right: fields for low by and right by in mil, with Save and Keep direction only."></div>
+          <figcaption><div class="label">How far off</div><p>Read it off your reticle. It feeds truing from the log.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/solution-screen.webp" width="720" height="1516" loading="lazy" decoding="async" alt="The solution screen behind the card: rifle and load pickers, wind, conditions, Coriolis with latitude and azimuth, shot angle of 2.8 degrees uphill, and the match run picker."></div>
+          <figcaption><div class="label">Behind the card</div><p>Rifle, load, wind, conditions, Coriolis, shot angle and match run.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/display-stats.webp" width="720" height="1516" loading="lazy" decoding="async" alt="Target solution display settings: switches for velocity, energy, time of flight, stability factor, aerodynamic jump, wind and conditions, each with a one-line description."></div>
+          <figcaption><div class="label">Your stats</div><p>Show what you care about. Hide the rest.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="sensors">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Wind, conditions and sensors</div>
+        <h2>Multiple sensors</h2>
+        <p>The goal is to capture as many inputs as possible automatically and keep manual input to a minimum. The more modern sensors you have, the less time you spend futzing with your solver or pointing your meter in a particular direction for a single wind reading when your solver could be receiving a continuous wind feed in real time without you coming out of the rifle.</p>
+        <ul>
+          <li><strong>Simultaneous sensor connectivity.</strong> Connect and stay connected to several sensors at once, merged per reading, with stale readings released automatically.</li>
+          <li><strong>A constant, real-time feed</strong> from your Bluetooth sensors: Calypso Ultrasonic, Calypso WeatherDot and WeatherFlow Tempest, plus RuuviTag and most sensors that use the standard Environmental Sensing service.</li>
+          <li><strong>Calypso direction calibration,</strong> so the meter can face any direction and doesn't need to be moved.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="label"><span class="closed">Show 5 more</span><span class="opened">Show fewer</span></span></summary>
+          <ul>
+          <li><strong>Wind vector smoothing,</strong> fixed or per distance band, with a staleness threshold.</li>
+          <li><strong>Auto fill</strong> of the solution from Bluetooth, and auto-reconnect to saved sensors.</li>
+          <li><strong>Pick the source</strong> for wind, temperature, pressure and humidity. If that sensor drops out, the reading goes back to manual rather than silently switching.</li>
+          <li><strong>GPS latitude and compass azimuth</strong> captured on the phone, with a GPS power profile you choose. The live heading shows its accuracy, and you can lock the facing once you're set up.</li>
+          <li><strong>Sensor screen</strong> with battery and connection state for every device.</li>
+          </ul>
+        </details>
+        <p class="hint"><a href="{{ROOT}}wind-corridor/">Running meters downrange? See the whole corridor&nbsp;&rarr;</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sensors-live.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The sensors screen with an Ultrasonic and a WeatherDot both live: wind 0.0 mph, from arrow 27 degrees, temperature 84.8 °F, pressure 28.98 inHg, humidity 33%, battery 100%, and a picker for which sensor supplies each reading."></div>
+          <figcaption><div class="label">Two sensors live</div><p>Wind from one, weather from the other.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/sensors.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The sensors screen before connecting: a Scan button, the external display BULLSEYE-HUD-6595 out of range, and the saved Ultrasonic and WeatherDot with Connect buttons."></div>
+          <figcaption><div class="label">Saved sensors</div><p>Scan once. After that they reconnect on their own.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="live-wind">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label"><span class="lw-dot" aria-hidden="true"></span>Live</div>
+        <h2>Live Wind</h2>
+        <p>Understand what's happening. Live Wind streams readings from your Calypso wind meter straight into the solver and shows what the wind is doing, and what it means for your hold, as it happens.</p>
+        <ul>
+          <li><strong>Your dial, front and center.</strong> Elevation and wind hold in big numbers, rounded to the click, with plain Up and Left arrows.</li>
+          <li><strong>A wind clock</strong> with your target at 12 o'clock, an arrow for where the wind is coming from right now, the arc it has swung through over the last two minutes, and a label like "Switchy headwind".</li>
+          <li><strong>A speed bar</strong> with the wind right now and the High, Average and Low over the last two minutes, each with the hold it calls for. It rescales on its own as the wind picks up or drops.</li>
+          <li><strong>Holds for every condition:</strong> the wind right now, the High, the Low and the Average, so you see your range of holds before you break the shot.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}live-wind/">See Live Wind in action&nbsp;&rarr;</a></p>
+      </div>
+      <div class="carousel single side-note" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/live-wind.webp" width="720" height="1612" loading="lazy" decoding="async" alt="Live Wind at 1,024 yards: elevation 8.1 mil up and wind hold 0.6 mil left, a wind clock showing a switchy headwind from about 11 o'clock with its two-minute swing, and a speed bar with High 4.9, Current 4.5, Average 4.1 and Low 3.4 mph, each with its hold."></div>
+          <figcaption><div class="label">Live Wind</div><p>The wind over the last two minutes, and the hold for each reading.</p><p class="why"><strong>Notice the strongest wind (4.9 mph) isn’t the biggest hold.</strong> It came nearly straight on as a headwind, so little of it pushes the bullet sideways. The lighter 4.5 mph wind from 11 o’clock is more of a crosswind and needs more hold. The solver accounts for direction, not just speed.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="wind-corridor">
+    <div class="wrap">
+      <div class="copy">
+        <h2>Wind Corridor</h2>
+        <p>See the wind downrange. Set Calypso LoRa wind meters out along your line of fire, and Wind Corridor draws the wind between you and the target over a satellite photo of your range, then turns every meter into the one crosswind your bullet actually feels.</p>
+        <ul>
+          <li><strong>Wind streaks from bench to target,</strong> modeled from the terrain between your meters, so you can see where the wind turns and match it to the grass, trees and mirage.</li>
+          <li><strong>One net wind for your load.</strong> Advanced Ballistics weights each yard by how much wind there moves your bullet, and the card shows it next to the simple average and the firing-line meter alone.</li>
+          <li><strong>"Why different?"</strong> explains the gap between those three answers with an influence-by-distance curve and the crosswind along the shot.</li>
+          <li><strong>LiDAR ground clearance</strong> shows how high your shot flies above the ground and recommends up to three meter spots where a mast sits in the same air as your bullet. The map shows your highest and lowest clearance, over the ground and over the treetops.</li>
+          <li><strong>Your shot, drawn on the map.</strong> Nine shot path switches add what you want to see: max ordinate, where the bullet goes transonic, its height and speed at each meter, each meter's share of your hold and more.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}wind-corridor/">See Wind Corridor in action&nbsp;&rarr;</a><br><a href="{{ROOT}}wind-corridor/#coaching">Learn to read the wind with Wind Coaching&nbsp;&rarr;</a></p>
+      </div>
+      <div class="carousel single side-note" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/wind-corridor-home.webp" width="576" height="1280" loading="lazy" decoding="async" alt="Wind Corridor over a satellite photo of a 1,024-yard range: 8.3 mph from 9 o'clock at the firing line, 6.9 mph from 7 o'clock at 400 yards and 4.9 mph from 3 o'clock at 800 yards, a green ground-clearance band along the line of fire marked Max clearance 51 ft at 476 yd, and the NET WIND bar reading 6.5 CM: 2.8 mph from the left."></div>
+          <figcaption><div class="label">Wind Corridor</div><p>Three meters, from the bench to 800 yd, on a 1,024 yd range.</p><p class="why"><strong>The bench meter says 8.3 mph from the left, but the net wind is 2.8 mph.</strong> The wind turns to a quartering tailwind at 400 yd and comes from the right at 800 yd. Wind near the muzzle counts most, so the left wind still wins, by much less than the bench meter alone suggests.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour tour-trio" id="chrono">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Chronograph</div>
+        <h2>Your chrono, wired into your dope</h2>
+        <p>Pair a chronograph and every shot's velocity streams into Bullseye live. Three features are built on that feed.</p>
+      </div>
+      <div class="trio">
+        <article class="panel" id="chrono-live-feed">
+          <div class="label">Live velocity</div>
+          <h3>Chrono Live Feed</h3>
+          <p>Pair your chrono and every shot streams in live over Bluetooth, landing where it's useful: in a velocity check, a load workup, a single-shot ladder, your shot log, or the solution you're about to dial. No retyping numbers off a tiny screen. No spreadsheets.</p>
+          <ul>
+            <li><strong>Works with</strong> the Athlon Rangecraft Velocity Pro.</li>
+            <li><strong>Import a string</strong> straight from the chrono, with no export, file or cable.</li>
+          </ul>
+          <p class="trio-more"><a href="{{ROOT}}chrono/">Read more about Chrono Live Feed&nbsp;&rarr;</a></p>
+        </article>
+        <article class="panel" id="adaptive-mv">
+          <div class="label">Adapt</div>
+          <h3>Adaptive MV</h3>
+          <p>Bullseye compares each reading to your load's MV. After ten readings it starts solving with the velocity your rifle is currently shooting, and keeps adjusting as necessary.</p>
+          <ul>
+            <li><strong>The newest reading counts most.</strong> A shot far from the rest is left out.</li>
+            <li><strong>Cold bore and clean bore shots</strong> keep their own MV.</li>
+            <li><strong>The MV chip</strong> always shows whether the adaptive value is in use. Turn it off any time.</li>
+          </ul>
+          <p class="trio-more"><a href="{{ROOT}}adaptive-mv/">Read more about Adaptive MV&nbsp;&rarr;</a></p>
+        </article>
+        <article class="panel" id="auto-logging">
+          <div class="label">Record</div>
+          <h3>Auto Logging</h3>
+          <p>Every shot logged the moment it's fired. Each reading logs the shot with its measured velocity, the wind and weather at that instant, what the solver dialed, and the rifle, load and barrel round count.</p>
+          <ul>
+            <li><strong><a href="{{ROOT}}Ballistic-Data-Capture/">100+ data points</a></strong> per shot.</li>
+            <li><strong>Call it when you're ready,</strong> by tap or voice, right up until the next reading.</li>
+            <li><strong>Conditions are stamped at the reading.</strong> Your call never re-stamps them.</li>
+          </ul>
+          <p class="trio-more"><a href="{{ROOT}}auto-logging/">Read more about Auto Logging&nbsp;&rarr;</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="solver">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Ballistic solver</div>
+        <h2>A full point-mass engine</h2>
+        <p>A point-mass trajectory solver using RK4 integration. RK4 traces the trajectory in small increments and checks the rate of change four times during every increment, which is substantially more accurate than one estimate per step. That lets the solver keep updating velocity and position while gravity, aerodynamic drag, wind and Coriolis change throughout the flight.</p>
+        <ul>
+          <li><strong>G1 and G7 drag models.</strong></li>
+          <li><strong>Drop, windage, velocity, energy, stability and time of flight</strong> at any range, with a full trajectory table. The solver tells you where your bullet goes transonic and subsonic, with its stability and energy on target at that distance.</li>
+          <li><strong>Aerodynamic jump, spin drift and stability factor</strong> are calculated and applied, and <a href="{{ROOT}}hit-probability/">hit probability</a> is worked out for you.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="label"><span class="closed">Show 8 more</span><span class="opened">Show fewer</span></span></summary>
+          <ul>
+          <li><strong>Coriolis correction</strong> from latitude and azimuth, with an automatic-on-launch option.</li>
+          <li><strong>Shot angle</strong> from the phone, the <a href="{{ROOT}}external-display/">Bullseye Ballistics External Display</a>, or calculated with the Wind Corridor's LiDAR features, or entered by hand.</li>
+          <li><strong>Atmospherics</strong> (temperature, station pressure and humidity) go into the solution, and the density altitude is calculated and displayed.</li>
+          <li><strong>Multiple wind readings</strong> blended into the solution, by clock position or absolute bearing.</li>
+          <li><strong>Two-point truing</strong> to match your observed dope, plus a fit over the misses in your log.</li>
+          <li><strong>Muzzle velocity by powder temperature,</strong> from a table you keep per load.</li>
+          <li><strong>Cold-bore and clean-bore offsets</strong> for the first shot. You choose whether the solver treats the first shot as cold bore or clean bore.</li>
+          <li><strong>Zero conditions</strong> stored per load, so the zero corrects for a change in conditions.</li>
+          </ul>
+        </details>
+      </div>
+      <div>
+        <div class="carousel wide" data-carousel>
+          <div class="track">
+          <figure>
+            <div class="frame"><img src="{{ROOT}}assets/img/exterior-ballistics.webp" width="1431" height="894" loading="lazy" decoding="async" alt="A chalkboard titled Exterior Ballistics, Briefly: the point-mass equation of motion, the ballistic coefficient with G1 and G7 drag curves, Miller stability, and pitch, yaw and spin."></div>
+            <figcaption><div class="label">Exterior ballistics</div><p>The physics behind the solver.</p></figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="cols">
+          <article class="panel">
+            <div class="label">What goes in</div>
+            <ul>
+              <li>Muzzle velocity</li>
+              <li>Bullet BC or drag model</li>
+              <li>Zero offsets and zero conditions</li>
+              <li>Sight height and twist rate</li>
+              <li>Temperature, pressure and humidity</li>
+              <li>Wind speed and direction</li>
+              <li>Powder temperature sensitivity</li>
+              <li>Distance, direction and angle</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <div class="label">What comes out</div>
+            <ul>
+              <li>Elevation correction</li>
+              <li>Wind hold, bracketed</li>
+              <li>Hit probability</li>
+              <li>Stability factor</li>
+              <li>Time of flight</li>
+              <li>Velocity and energy, including on target</li>
+              <li>Aerodynamic jump</li>
+              <li>Transonic and subsonic predictions</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="earth">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Coriolis, spin drift and jump</div>
+        <h2>The Earth turns under the bullet</h2>
+        <p>The Coriolis effect exists because the Earth rotates underneath the bullet while it's in flight. How much it moves the impact depends on your latitude, your direction of fire, the time of flight and the velocity.</p>
+        <ul>
+          <li><strong>Shooting north or south</strong> mostly creates a vertical effect.</li>
+          <li><strong>Shooting east or west</strong> mostly creates a horizontal effect.</li>
+          <li><strong>Longer flight times</strong> increase the correction.</li>
+        </ul>
+        <p class="pull">For a typical cartridge at around 1,000 yards, Coriolis is usually measurable. It can be several tenths of a mil, and it matters more the further past 1,000 you push.</p>
+        <p>Bullseye can automatically determine your GPS latitude, your direction to target, the Coriolis correction, spin drift and aerodynamic jump, and roll them all into the final firing solution. You can also type the latitude and azimuth by hand.</p>
+      </div>
+      <div class="carousel single" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/solution-screen.webp" width="720" height="1516" loading="lazy" decoding="async" alt="The solution screen with the advanced options open: Coriolis at latitude 38.9 degrees and azimuth 162 degrees, and a shot angle of 2.8 degrees uphill."></div>
+          <figcaption><div class="label">Coriolis</div><p>Latitude and azimuth from the phone, shown on the solution.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="rifles">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Rifles and loads</div>
+        <h2>Set it up once</h2>
+        <p>Any number of rifles, each with nested loads. Select the current rifle and load once and it's used across the whole app.</p>
+        <ul>
+          <li><strong>Rifle:</strong> name, bullet diameter, twist rate and direction, sight height.</li>
+          <li><strong>Load:</strong> bullet weight, diameter and length, drag model and ballistic coefficient, muzzle velocity, zero range, zero conditions, maximum range and range step.</li>
+          <li><strong>Advanced per-load options:</strong> zero and cold bore, zero conditions, muzzle velocity versus temperature, and truing.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="label"><span class="closed">Show 4 more</span><span class="opened">Show fewer</span></span></summary>
+          <ul>
+          <li><strong>Velocity checks</strong> from your chronograph, kept with the load. Use the measured spread in hit probability, and let Bullseye adjust velocity as the barrel wears.</li>
+          <li><strong>New load from this one</strong> starts a new load from one you have and leaves its velocity and truing blank, because those belong to the old load. Rename or delete rifles and loads any time.</li>
+          <li><strong>What changed?</strong> Edit a charge or seating length and Bullseye asks whether it's a new recipe or a typo, so old velocity and truing never carry over to a load they don't belong to.</li>
+          <li><strong>Preview the full trajectory</strong> for the load.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/load-bullet.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Rifle setup, bullet section: G7 drag table, ballistic coefficient .292, 109 gr, diameter 0.243 in, length 1.277 in, twist 7 in per turn, right-hand."></div>
+          <figcaption><div class="label">Bullet</div><p>Drag model, BC, weight, size and twist.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/zero-cold-bore.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Rifle setup, zero and cold bore: a cold-bore muzzle velocity of 2,825 fps, and optional zero impact height and zero windage offset."></div>
+          <figcaption><div class="label">Zero and cold bore</div><p>A first-shot velocity, and where your zero group really sits.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/zero-conditions.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Rifle setup, zero conditions: temperature 75 °F, pressure 28.95 inHg, humidity 61.3%, altitude 1,060 ft, with a button to use today's conditions."></div>
+          <figcaption><div class="label">Zero conditions</div><p>The weather you zeroed in, so a different day corrects.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/mv-temperature.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Rifle setup, muzzle velocity against temperature: a table with 80 °F at 2,907 fps, 100 °F at 2,913 fps and 49 °F at 2,863 fps, starting from Hodgdon Varget."></div>
+          <figcaption><div class="label">Velocity by temperature</div><p>Start from the powder, replace with your own chrono readings.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/truing.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Rifle setup, truing: two ranges and the dial you used at each, and a Compute corrections button."></div>
+          <figcaption><div class="label">Two-point truing</div><p>What you really dialed at a mid and a long range.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/velocity-checks.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Rifle setup, velocity checks: an Add velocity check button, and switches to use the measured spread and to adjust velocity for barrel wear."></div>
+          <figcaption><div class="label">Velocity checks</div><p>Your chrono readings, with their date and temperature.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour tour-trio" id="bullet-library">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Bullets</div>
+        <h2>Bullet Library</h2>
+        <p>{{BULLETS}} match and hunting bullets inside the app. Search by caliber, maker or weight, tap your bullet, and its BC, weight and length land in your load.</p>
+        <ul>
+          <li><strong>Your edits stay yours.</strong> Edits apply to that load only, and the library entry stays as the maker published it.</li>
+          <li><strong>My Bullets.</strong> Save a bullet the library doesn't carry and pick it next time like any other.</li>
+          <li><strong>Works offline.</strong> The whole library lives on your phone, and updates download in the background.</li>
+          <li><strong>Browse it from Home.</strong> The <a href="{{ROOT}}libraries/">Libraries</a> tile opens every bullet and every factory load, and puts the one you pick in a new load.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}bullet-library/">Read more about Bullet Library&nbsp;&rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="factory-ammo">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Factory ammo</div>
+        <h2>Factory Ammo Library</h2>
+        <p>Shooting factory ammo? Pick your cartridge, the maker and the load. Bullseye fills in the bullet, BC, weight and the maker's published velocity from {{FA_LOADS}} loads by {{FA_MAKERS}} makers.</p>
+        <ul>
+          <li><strong>Your cartridge comes first.</strong> The list opens on the cartridges that fit your rifle's bullet diameter.</li>
+          <li><strong>Then make it yours.</strong> Chronograph it, and your own velocity takes over from the one on the box.</li>
+          <li><strong>Keep track of lots.</strong> Add each lot number you open, and Bullseye suggests a velocity check, since lots of the same ammo can differ.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}factory-ammo-library/">Read more about Factory Ammo Library&nbsp;&rarr;</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame">{{SHOT|P-9|One maker's loads for a cartridge}}</div>
+          <figcaption><div class="label">Pick a load</div><p>Bullet, weight, velocity and part number for each.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame">{{SHOT|P-11|Factory ammo on the load, after saving}}</div>
+          <figcaption><div class="label">On the load</div><p>The exact ammo, and the maker's velocity until you measure your own.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="reloading">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Handloads</div>
+        <h2>Reloading Records</h2>
+        <p>How each load was made, kept with the load: the recipe, the brass and how it was prepped, every batch, the lot numbers and the gear you used. Fill in as much or as little as you track.</p>
+        <ul>
+          <li><strong>Batches.</strong> Each shot and each group is tied to the batch it came from, so later you can see how a batch shot.</li>
+          <li><strong>Brass and bullets.</strong> Times fired is counted for you from the batches you shot. Sort a bullet lot into groups by weight or base to ogive.</li>
+          <li><strong>Print it.</strong> Load sheets, box labels and spreadsheets.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}reloading-records/">Read more about Reloading Records&nbsp;&rarr;</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame">{{SHOT|RR-1|Reloading details, with a recipe and two batches}}</div>
+          <figcaption><div class="label">Reloading details</div><p>The recipe, batches and lots, one row below Velocity checks.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame">{{SHOT|RR-8|A brass batch, with times fired and its history}}</div>
+          <figcaption><div class="label">Brass</div><p>Times fired, and every prep you've done.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="log">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Shot log and analysis</div>
+        <h2>Beyond paper DOPE</h2>
+        <p>The app records each shot: hit or miss, where it landed on the target, the distance, the environmental conditions at the time of the shot, and the time. That builds a real-world performance database instead of relying on paper DOPE alone.</p>
+        <ul>
+          <li><strong>Shot strings</strong> with a per-shot call (hit, or miss with its location), distance, name, notes and where each number came from.</li>
+          <li><strong>Show details</strong> opens everything recorded with a shot: the solution, the conditions and where each came from, the equipment and the measured velocity.</li>
+          <li><strong>Aggregate analysis</strong> across the strings you select: hit rate by distance, miss location pattern, and cold bore versus warm bore.</li>
+          <li><strong>Dope by density altitude,</strong> and predicted versus observed for every shot.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="label"><span class="closed">Show 5 more</span><span class="opened">Show fewer</span></span></summary>
+          <ul>
+          <li><strong>Batches.</strong> Shots and groups are tied to the <a href="{{ROOT}}reloading-records/">batch of ammo</a> they were fired with.</li>
+          <li><strong>No-call.</strong> A shot your chronograph logged and nobody called stays in the log, and stays out of your hit rate.</li>
+          <li><strong>Sensor payoff:</strong> how much your live sensors improved the solution.</li>
+          <li><strong>Truing from your log:</strong> a muzzle velocity offset and drag scale fitted to your logged shots, applied with one tap.</li>
+          <li><strong>CSV export</strong> of any shot string, including the windage breakdown, chrono velocity, powder temperature, rifle cant, your zero, the Wind Corridor flight path, no-calls, and the lead on a moving target.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/shot-string.webp" width="372" height="1000" loading="lazy" decoding="async" alt="A shot string: 6 hits of 11 at 55%, hit rate by distance from 300 to 800 yards, and the newest shots with their call, predicted drop and wind, and the profile."></div>
+          <figcaption><div class="label">A string</div><p>Hit rate by distance and every shot with its solution.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/log-analysis.webp" width="270" height="1000" loading="lazy" decoding="async" alt="Analysis results: 8 of 14 hits, truing from your log, a miss location pattern grid, hit rate by distance in 150-yard buckets, and dope by density altitude with predicted and observed MOA."></div>
+          <figcaption><div class="label">Analysis</div><p>Miss pattern, hit rate by distance, dope by density altitude.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="groups">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Groups and group analysis</div>
+        <h2>Analyze your groups</h2>
+        <p>Record groups three ways: measured from a target photo, entered shot by shot, or entered as the statistics you already have.</p>
+        <ul>
+          <li><strong>Group photo measuring:</strong> camera or gallery, reference distance calibration, perspective correction, then place and nudge each impact under a fixed crosshair.</li>
+          <li><strong>Group dispersion plot:</strong> the app analyzes the horizontal and vertical position of every shot and plots the group's size, shape, direction and center. One and two sigma ellipses, scale rings, the aim point, and holes drawn at caliber scale.</li>
+          <li><strong>The numbers:</strong> per-axis standard deviation with bias correction and a 95 percent confidence interval, extreme spread, mean radius, and the group center's offset from your aim point. In inches, centimeters, MOA or mil.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="label"><span class="closed">Show 5 more</span><span class="opened">Show fewer</span></span></summary>
+          <ul>
+          <li><strong>Pooled per rifle and load.</strong> The pooled dispersion feeds the <a href="{{ROOT}}hit-probability/">hit probability</a>.</li>
+          <li><strong>Dispersion simulator:</strong> a saved group on any target preset at any distance, with the target drawn to shape and a shot cloud colored by hit or miss.</li>
+          <li><strong>Movable point of aim</strong> on the simulator, read out as an offset in your angular unit and in inches. See figures for the rifle only, or with today's conditions.</li>
+          <li><strong>Export</strong> an annotated target image with the group's statistics.</li>
+          <li><strong>Group list</strong> with thumbnails, multi-select and batch delete.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/group-result.webp" width="720" height="1436" loading="lazy" decoding="async" alt="A measured group: 0.31 in at 96 yards, mean radius 0.10 in, vertical 0.13 in and horizontal 0.05 in with confidence intervals, group center 0.11 up and 0.01 right of aim, and a Simulate button."></div>
+          <figcaption><div class="label">Result</div><p>Size, mean radius, spread per axis, offset from aim.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/simulate-rifle.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The simulator with the group on a 0.5 MOA target at 1,300 yards, rifle only: 93% hit chance, shots drawn as a cloud over the target, with a distance slider."></div>
+          <figcaption><div class="label">Simulate, rifle only</div><p>What the rifle alone does on this target at this distance.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/simulate-conditions.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The same simulation with today's conditions: 5% hit chance, with wind read of 0.27 mil and range estimate of 0.12 mil named as the biggest terms."></div>
+          <figcaption><div class="label">With today's conditions</div><p>The same target once wind read and range error are in.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/group-photo.png" width="514" height="1000" loading="lazy" decoding="async" alt="Five impacts marked on a photographed target, with two reference marks one inch apart."></div>
+          <figcaption><div class="label">From a photo</div><p>Mark the scale, your aim point and the holes.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/group-export.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The export preview: the target photo with the group's distance, shot count, size and mean radius drawn on a card over it, and Share, Save and Save as copy buttons."></div>
+          <figcaption><div class="label">Export</div><p>The photo with the numbers on it. Share it or save it to your gallery.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="matches">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Matches</div>
+        <h2>Walk it once, then shoot it</h2>
+        <ul>
+          <li><strong>Builds the match from the match book:</strong> upload the match book as a PDF or a Word file, or a photo of a stage card, and Sagitta sets up every stage, position, target, distance and size for you, with the Match Director's notes. Uses the optional Sagitta plan.</li>
+          <li><strong>Matches with stages and targets</strong> in engagement order, with a size and label per target.</li>
+          <li><strong>Match run:</strong> step through the stages and targets from the solution screen with no distances to type.</li>
+          <li><strong>Match briefing and details</strong> per stage: time limit, round count and position. Changes save as you go.</li>
+          <li><strong>Every shot you log</strong> during the run is tagged with its stage and target.</li>
+          <li><strong>Open questions.</strong> Anything the match book left out goes on one list, ready to send to the Match Director and fill in when you hear back.</li>
+          <li><strong>Points</strong> on every step, target and stage, with the match total.</li>
+          <li><strong>Dates and venue</strong> for each match, and <strong>stage callouts</strong> you write yourself and hear at each step.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}matches/">More on Matches</a></p>
+      </div>
+      <div class="carousel single" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/mx-matches-list.webp" width="720" height="1262" loading="lazy" decoding="async" alt="The Matches screen: New match and Set up from a match book buttons above six saved matches; Quantico PRS April is running at stage 1, T5."></div>
+          <figcaption><div class="label">Your matches</div><p>Set up from a match book, or start a new match by hand.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="match-sharing">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Match Sharing and Dope Cards</div>
+        <h2>One shooter builds it, everyone has it</h2>
+        <ul>
+          <li><strong>Shared Library:</strong> add your match, or find one other shooters have shared by name, date or how close it is to you.</li>
+          <li><strong>Link or QR code:</strong> send it in a text or print it on the match book. It opens the match in the app.</li>
+          <li><strong>Broadcast match:</strong> send the whole match to every phone around you over Bluetooth, with no signal.</li>
+          <li><strong>Dope cards:</strong> print wrist cards with the target, distance, elevation and wind for every step, worked out for your own load. Or open one full screen on the phone.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}match-sharing/">More on Match Sharing</a><br><a href="{{ROOT}}dope-cards/">More on Dope Cards</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame">{{SHOT|SH-1|The Shared Library}}</div>
+          <figcaption><div class="label">Shared Library</div><p>Matches other shooters have shared.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame">{{SHOT|M-9|The Dope cards page, card preview at the top}}</div>
+          <figcaption><div class="label">Dope cards</div><p>What you see is what prints.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="moving-targets">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Moving targets</div>
+        <h2>The lead, worked out for your rifle</h2>
+        <p>Mover mode is the fourth view on the full-screen solution. Enter the target's speed and it works out the lead from your bullet's own time of flight, then adds it to your wind hold.</p>
+        <ul>
+          <li><strong>Don't know the speed? Time it.</strong> Start and stop a timer as the target crosses your reticle and the app works out the speed.</li>
+          <li><strong>Ambush or Tracking,</strong> and hold everything or dial the wind and hold the lead.</li>
+          <li><strong>It learns your timing.</strong> Call where your misses went and Mover mode suggests a better timing for you. Nothing changes until you tap it.</li>
+          <li><strong>Mover coach</strong> shows how leading works, and what a late break or a stopped swing does to the shot.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}moving-target/">More on Moving Targets</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame">{{SHOT|MOV-1|The Mover view: lead and wind in one hold}}</div>
+          <figcaption><div class="label">Mover</div><p>One hold, with the lead and the wind shown under it.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame">{{SHOT|MOV-6|Moving target coach, scope view}}</div>
+          <figcaption><div class="label">Mover coach</div><p>Play the shot, then try a mistake.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="voice">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Voice shot calls</div>
+        <h2>Stay in the rifle</h2>
+        <p>Optional, and off by default. Speak hit, impact or miss, the direction and how far off the shot was, and it's logged. For example, after your shot you <strong>say "miss, three tenths mil left", and the app captures and logs it</strong> with the atmospherics and wind at that moment.</p>
+        <ul>
+          <li><strong>On-device speech recognition.</strong> Audio never leaves the phone and is never written to a file.</li>
+          <li><strong>Impulse blanking and a near-field gate</strong> keep the shot itself, and your neighbors on the line, from being heard as calls.</li>
+          <li><strong>A follow-up window</strong> for adding a direction after the call. "Undo" or "scratch that" takes the last shot back.</li>
+          <li><strong>Your choice</strong> of what the app listens for, and plain words about where the audio goes. It listens only while a solution is open.</li>
+        </ul>
+      </div>
+      <div class="carousel single" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame">{{SHOT|LOG-4|Listen for shot calls, on the Audio/Mic settings page}}</div>
+          <figcaption><div class="label">Audio/Mic settings</div><p>One switch for shot calls, and plain words about where the audio goes.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="spoken-calls">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Spoken Calls</div>
+        <h2>Hear your holds</h2>
+        <p>Your elevation and wind hold, read into your Bluetooth headset. Keep the phone in your pocket with the screen off and stay behind the rifle.</p>
+        <ul>
+          <li><strong>Just ask.</strong> Say "what's my holds" and hear "7 point 9 up. Point 4 left."</li>
+          <li><strong>It speaks up when the wind changes.</strong> When live wind moves your hold by a click or more, you hear the new one. Say "quiet" when you want to think.</li>
+          <li><strong>Step through a match by voice.</strong> Say "next" and hear the next position, target and holds.</li>
+          <li><strong>Your voice stays on the phone.</strong> Speech is recognized on the phone and never recorded, saved or uploaded. A notification shows the whole time it listens, with a Stop button.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}spoken-calls/">More on Spoken Calls</a></p>
+      </div>
+      <div class="carousel single" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame">{{SHOT|SPK-2|The solution with a headset connected}}</div>
+          <figcaption><div class="label">Headset connected</div><p>The icon shows where the sound is going.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="hud">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">External HUD display</div>
+        <h2>The dial on the rifle</h2>
+        <p>Pair the <a href="{{ROOT}}external-display/">Bullseye Ballistics External Display</a> and the live solution streams to it. Mount it where you can see it from behind the scope, and the phone can stay in your pocket.</p>
+        <ul>
+          <li><strong>Customize the HUD:</strong> choose what the display shows and in what order, with a preview. Range, elevation, windage, velocity, time of flight, wind, hit probability and the display's own battery.</li>
+          <li><strong>Brightness and dial size</strong> set from the phone.</li>
+          <li><strong>Paired on the sensors screen</strong> like any other device, with its link state and battery.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}external-display/">More on the External Display, and try the simulator</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/scope-mount-closeup.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Close-up of the External Display in the mount outdoors, reading 1024 yd, 8.21 mil up and 0.64 mil right, with the level bar along the bottom showing 1.4 degrees."></div>
+          <figcaption><div class="label">On the scope</div><p>Range, elevation and windage from behind the rifle.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/external-display.webp" width="720" height="1436" loading="lazy" decoding="async" alt="External display settings: a preview of the HUD layout, switches for range, display battery, velocity, time of flight, wind and hit probability, and a dial size choice."></div>
+          <figcaption><div class="label">Customize</div><p>Pick the lines, see the preview, send it.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="stability">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Stability Calculator</div>
+        <h2>Will your bullet fly the way your solver thinks it will?</h2>
+        <p>Your ballistic solver is only as good as the numbers you give it. One number that often gets skipped is the Stability Factor (Sg). It decides whether your bullet actually gets the BC printed on the box. Bullseye Ballistics uses Sg in every trajectory it calculates. With the Stability Calculator, you can see that number, test it and plan around it.</p>
+        <h3>What is Stability Factor?</h3>
+        <p>A bullet leaving the muzzle wants to tumble. The spin from your barrel's rifling acts like a gyroscope and keeps it pointed nose-forward. The Gyroscopic Stability Factor (Sg) measures how well that spin does the job for a given bullet, twist rate and velocity.</p>
+        <p>Sg depends on:</p>
+        <ul>
+          <li><strong>Bullet weight, diameter and length.</strong> Longer, heavier bullets need more spin.</li>
+          <li><strong>Barrel twist rate.</strong> A faster twist (smaller number) adds stability.</li>
+          <li><strong>Muzzle velocity.</strong> More speed means more spin.</li>
+        </ul>
+        <p>How to read the number:</p>
+        <table class="sg-table">
+          <thead><tr><th scope="col">Sg</th><th scope="col">Rating</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+            <tr><td>Below 1.0</td><td><span class="sg-dot sg-unstable"></span>Unstable</td><td>The bullet can yaw or tumble. Expect keyholes and no predictable flight.</td></tr>
+            <tr><td>1.0 – 1.5</td><td><span class="sg-dot sg-marginal"></span>Marginal</td><td>It flies, but the effective BC drops and groups can open up. Long-range drops won't match your solver.</td></tr>
+            <tr><td>1.5 and up</td><td><span class="sg-dot sg-stable"></span>Fully stable</td><td>The bullet gets its full BC. This is where you want to be.</td></tr>
+          </tbody>
+        </table>
+        <p>The marginal zone is easy to miss. A bullet at 1.3 looks fine at 100 yards. At 1,000 yards, the lower BC means more drop and more wind drift than your dope predicts, and the cause is hard to find. The Stability Calculator flags it before you waste time and components.</p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/stability.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The Stability screen for a 6GT with the Alpha Brass Berger 120 load: a stability factor of 1.68, Fully stable, with the note that the bullet gets its full BC, a gauge from 0.5 to 3.0 split into Unstable, Marginal and Fully stable, &quot;Fully stable at 1:7.4 or faster&quot;, and the bullet's weight, diameter, length, 7 in twist and 2,781 fps velocity."></div>
+          <figcaption><div class="label">Sg at a glance</div><p>The number, the rating and the twist you need.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/stability-what-if.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The same load with the twist changed to 7.5 in: a stability factor of 1.46, Marginal, with the note that it flies but BC drops and groups can open up and a faster twist helps, and &quot;What-if: not saved to the load&quot; under the bullet fields."></div>
+          <figcaption><div class="label">What-if</div><p>Change the twist to 1:7.5 and the load drops to marginal. Not saved to the load.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/stability-load.webp" width="720" height="1436" loading="lazy" decoding="async" alt="A load's advanced options, then Gun number at 6.5 mph and an open Stability card: Sg 1.68, Fully stable, a mini gauge, and an Open stability button, above Preview full trajectory."></div>
+          <figcaption><div class="label">On every load</div><p>The Stability card sits next to Gun Number.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="copy tour-wide">
+        <h3>What the Stability Calculator does</h3>
+        <ul>
+          <li><strong>See your Sg at a glance.</strong> You get a large, color-coded readout and a gauge that runs from 0.5 to 3.0, split into Unstable, Marginal and Fully stable zones, with a marker showing where your bullet lands. Under the gauge, a plain-language note explains what the number means for your shooting.</li>
+          <li><strong>Start from a saved load or from scratch.</strong>
+            <ul>
+              <li><strong>Saved load:</strong> Pick a rifle and one of its loads. The weight, diameter, length, twist and velocity fill in automatically.</li>
+              <li><strong>Enter a bullet:</strong> Type in any bullet's specs to check it before you buy it.</li>
+            </ul>
+          </li>
+          <li><strong>Run "what-if" scenarios.</strong> Every field can be edited. You can change the twist rate, try a different velocity or swap in a longer bullet, and the result updates right away. What-if changes are clearly marked "not saved to the load," so you can experiment without overwriting your real data.</li>
+          <li><strong>Get a twist recommendation.</strong> The calculator tells you the slowest twist that keeps the bullet fully stable, for example "Fully stable at 1:7.4 or faster." That's useful when you're ordering a barrel or choosing between two.</li>
+          <li><strong>Stability is built into every load.</strong> Each load has a Stability card next to Gun Number. It shows the load's current Sg and rating, a mini gauge and an Open stability button. That button opens the full calculator with that load's data already filled in.</li>
+          <li><strong>One tap from the home screen.</strong> The Stability Calculator has its own tile on the home screen.</li>
+        </ul>
+        <div class="cols">
+          <div class="panel">
+            <h3>Example: choosing a twist rate</h3>
+            <p>Take a 6GT shooting Berger 120-grain bullets (1.383" long) at 2,781 fps:</p>
+            <ul>
+              <li><strong>1:7 twist → Sg 1.68, Fully stable.</strong> The bullet gets its full BC.</li>
+              <li><strong>1:7.5 twist → Sg 1.46, Marginal.</strong> It flies, but BC drops and long-range performance suffers.</li>
+            </ul>
+            <p>A half-inch difference in twist moves this load from fully stable to marginal. If you're about to buy a barrel for this bullet, the calculator just told you which one to order.</p>
+          </div>
+          <div class="panel">
+            <h3>Who it's for</h3>
+            <ul>
+              <li>Precision and PRS shooters running long, high-BC bullets near the edge of their twist rate.</li>
+              <li>Handloaders testing new bullets before buying a box.</li>
+              <li>Anyone buying a barrel who wants to pick the right twist the first time.</li>
+              <li>Shooters chasing dope that doesn't match, who want to rule out marginal stability as the cause.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="backup">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Account and cloud backup</div>
+        <h2>Optional, and yours to delete</h2>
+        <ul>
+          <li><strong>Optional sign-in</strong> with email and password, Google or Apple. Required for AI and cloud backups.</li>
+          <li><strong>Cloud backup</strong> of rifles and loads, the shot log, group measurements, matches, load development, reloading records, barrel and cleaning records, and settings.</li>
+          <li><strong>What stays on the phone:</strong> target photos, sensor and HUD pairings, and today's conditions.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="label"><span class="closed">Show 6 more</span><span class="opened">Show fewer</span></span></summary>
+          <ul>
+          <li><strong>Backup at app start and after edits,</strong> with backed-up and unsent status shown.</li>
+          <li><strong>Account deletion</strong> from inside the app. The backup is erased first, after you sign in again to confirm, and the matches you added to the Shared Library are deleted with it.</li>
+          <li><strong>Android and iPhone.</strong> Sign in on both, and what you bought on one phone is recognized on the other.</li>
+          <li><strong>Name on shared matches:</strong> the name other shooters see on a match you share.</li>
+          <li><strong>File export and import</strong> as an account-free backup.</li>
+          <li><strong>No advertising, no analytics, no data sold.</strong> <a href="{{ROOT}}privacy/">The privacy policy</a> says exactly what is stored.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="copy">
+        <div class="panel tall">
+          <h3>No service? Offline? No problem.</h3>
+          <p>The solver, the sensors, the log, groups, matches and the HUD all run with no connection. Optional sign-in, cloud backup and AI are, well, optional, and if you wish to use them you still can after you have a connection. The app stores your data on your device, so a future connection can still access the logs created when offline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="tools">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Tools</div>
+        <h2>The small things you reach for</h2>
+        <ul>
+          <li><strong>Unit converter:</strong> MOA to mil and back. Comes in handy when you're spotting for someone who uses MOA and you use mil, or vice versa.</li>
+          <li><strong>Range, size and reticle reading,</strong> solved for any one from the other two. Comes in handy when you mil a target to work out its size or distance.</li>
+          <li><strong>Tutorial:</strong> a walk through the app, replayable from settings.</li>
+          <li><strong>Customize HUD</strong> for the <a href="{{ROOT}}external-display/">external display</a>.</li>
+          <li><strong>Gun number calculator.</strong></li>
+          <li><strong>Bullet stability calculator.</strong></li>
+          <li><strong>Max point blank range calculator (<a href="{{ROOT}}hunting/">Hunting Zero</a>).</strong></li>
+          <li><strong>Cleaning log.</strong></li>
+          <li><strong><a href="{{ROOT}}libraries/">Libraries</a>:</strong> look up any bullet, factory load or shared match.</li>
+          <li><strong><a href="{{ROOT}}moving-target/#mover-coach">Mover coach</a>:</strong> practice leading a moving target, no rifle required.</li>
+          <li><strong><a href="{{ROOT}}kentucky-windage/">Kentucky Windage Challenge</a>:</strong> a wind-calling game scored by your own meters. Play alone or host your squad over Bluetooth.</li>
+        </ul>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/converter.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The unit converter: 0.3 mil equals 1.03 MOA, and a range and size section solving a 6.9 in target size from 960 yards and a 0.2 mil reticle reading."></div>
+          <figcaption><div class="label">Converter</div><p>Angular units, and range, size and reticle reading.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/external-display.webp" width="720" height="1436" loading="lazy" decoding="async" alt="External display settings: a preview of the HUD layout, switches for range, display battery, velocity, time of flight, wind and hit probability, and a dial size choice."></div>
+          <figcaption><div class="label">External Display</div><p>Pick what the display on your scope shows. <a href="{{ROOT}}external-display/">More on the External Display</a></p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/gun-number.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The gun number screen for a 6GT with the Lupua Brass Berger 109 load: a gun number of 6.0 mph, full-value wind for 0.1 mil every 100 yards at 2,900 fps, and a check-by-range table comparing the rule with the full solve from 100 to 1,000 yards."></div>
+          <figcaption><div class="label">Gun number</div><p>A wind hold you can work out in your head, per load. <a href="#gun-number">More on gun number</a></p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/stability.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The Stability screen for a 6GT with the Alpha Brass Berger 120 load: a stability factor of 1.68, Fully stable, with the note that the bullet gets its full BC, a gauge from 0.5 to 3.0 split into Unstable, Marginal and Fully stable, &quot;Fully stable at 1:7.4 or faster&quot;, and the bullet's weight, diameter, length, 7 in twist and 2,781 fps velocity."></div>
+          <figcaption><div class="label">Bullet stability</div><p>Sg, the rating and the twist you need. <a href="#stability">More on stability</a></p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/hz-calculator.webp" width="720" height="1467" loading="lazy" decoding="async" alt="Hunting Zero inputs: rifle and load, bullet weight, G7 BC, muzzle velocity, sight height and minimum expansion velocity, a warning that the velocity hasn't been chronographed, then game size, vital zone, longest shot and Use my group size."></div>
+          <figcaption><div class="label">Hunting Zero</div><p>Max point blank range from your load and your game. <a href="{{ROOT}}hunting/">More on Hunting Zero</a></p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/barrel-cleaning.webp" width="720" height="1436" loading="lazy" decoding="async" alt="A barrel's page: 45% left, Add rounds, routine and deep cleaning intervals, Add reminder, Log a clean, and the Remind me on this phone switch."></div>
+          <figcaption><div class="label">Cleaning log</div><p>Log each clean, with intervals and reminders per barrel. <a href="#barrel">More on barrel care</a></p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="gun-number">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Gun number</div>
+        <h2>A fast mental wind system</h2>
+        <p>Bullseye Ballistics automatically calculates the best gun number for each load. Once known, your gun number becomes a very fast mental wind system.</p>
+        <p>A <strong>gun number</strong> is the full-value wind speed (mph) that causes your bullet to drift approximately:</p>
+        <ul>
+          <li>0.1 mil at 100 yards</li>
+          <li>0.2 mil at 200 yards</li>
+          <li>0.3 mil at 300 yards</li>
+          <li>0.4 mil at 400 yards</li>
+          <li>0.5 mil at 500 yards</li>
+        </ul>
+        <p>…and so on.</p>
+        <h3>Example</h3>
+        <p>If your gun number is <strong>5 mph</strong>:</p>
+        <ul>
+          <li>500 yd target in a 5 mph full-value wind = 0.5 mil</li>
+          <li>500 yd target in a 10 mph wind = 1.0 mil</li>
+          <li>500 yd target in a 2.5 mph wind = 0.25 mil</li>
+        </ul>
+        <p>You simply multiply the range constant by the wind multiple.</p>
+        <p><strong>Rimfire and subsonic too.</strong> Gun number works for rimfire and subsonic loads out to 600 yards or meters. In mil, a gun number under 2 mph is rounded to 0.1 mph.</p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/gun-number.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The gun number screen for a 6GT with the Lupua Brass Berger 109 load: a gun number of 6.0 mph, full-value wind for 0.1 mil every 100 yards at 2,900 fps, and a check-by-range table comparing the rule with the full solve from 100 to 1,000 yards."></div>
+          <figcaption><div class="label">Gun number</div><p>Worked out per load, and checked against the full solve at every range.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/gun-number-info.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The gun number explanation: the full-value wind, in mph, that moves this load 0.1 mil every 100 yards; in twice that wind, hold twice as much; it leaves out spin drift, and the table shows where the rule is off."></div>
+          <figcaption><div class="label">What it means</div><p>The rule in a few lines, one tap away.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="settings">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Settings and appearance</div>
+        <h2>Make it yours</h2>
+        <ul>
+          <li><strong>Units</strong> for range, linear and angular values.</li>
+          <li><strong>Light and dark theme,</strong> with a choice of accent color.</li>
+          <li><strong>Home layout</strong> ordering, and an orientation lock.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="label"><span class="closed">Show 5 more</span><span class="opened">Show fewer</span></span></summary>
+          <ul>
+          <li><strong>Text size</strong> for the solution card: compact, standard or large.</li>
+          <li><strong>Hit probability settings:</strong> target preset and size, wind read error, muzzle velocity spread.</li>
+          <li><strong>Bluetooth, wind smoothing and GPS settings,</strong> and auto-Coriolis on launch.</li>
+          <li><strong>Shot logging settings,</strong> including the miss location prompt and a switch that hides the Hit and Miss buttons.</li>
+          <li><strong>Audio/Mic settings:</strong> Spoken Calls, shot calls, the voice and how fast it talks.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="carousel single" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/display-settings.webp" width="720" height="1436" loading="lazy" decoding="async" alt="Target solution display settings: text size, the action of the maximized card set to the distance scrub dial, the linear value under MOA and mil, max brightness, and the miss location prompt."></div>
+          <figcaption><div class="label">Solution display</div><p>Text size, what the big card does, brightness.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="barrel">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Barrel life, cleaning logs and reminders</div>
+        <h2>Know where the barrel is</h2>
+        <p>Track the full life of the barrel by actual round count against expected round count.</p>
+        <ul>
+          <li>Tracks barrel life and displays percentage of life remaining and actual round count against expected total round count.</li>
+          <li>Tracks cleanings, type of cleaning (routine or deep cleaning), what was cleaned (bore, action, bolt, muzzle device, etc.), products used plus any additional notes you may add.</li>
+          <li>Add reminders to clean based on desired round counts or specific dates.</li>
+          <li><strong>Round count</strong> per barrel, counted from the shots you log. Add rounds you fired without logging.</li>
+          <li><strong>Cleaning frequency</strong> by round count or by calendar, whichever comes first, for routine and deep cleans.</li>
+          <li><strong>Log each clean</strong> with everything that was cleaned: chamber, bolt, bore, muzzle device. Shots after a bore clean are tagged clean-bore and kept out of truing.</li>
+          <li><strong>Reminders</strong> that tell you when it's time for the next cleaning or the barrel nears its life, plus one-off reminders such as a clean before a match. Off until you turn them on.</li>
+        </ul>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/maintenance.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The maintenance screen: a 6GT at 45% barrel life left, 1,363 of 2,500 rounds, routine clean in 36 rounds and deep clean in 111, and a second rifle not tracked yet."></div>
+          <figcaption><div class="label">Barrels</div><p>Life left and the next clean, per rifle.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/barrel-cleaning.webp" width="720" height="1436" loading="lazy" decoding="async" alt="A barrel's page: 45% left, Add rounds, routine and deep cleaning intervals, Add reminder, Log a clean, and the Remind me on this phone switch."></div>
+          <figcaption><div class="label">One barrel</div><p>Intervals, reminders and the cleaning log.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="loaddev">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Load development</div>
+        <h2>Data Organization</h2>
+        <p>Run and track charge ladders, single-shot ladders and seating tests, and keep every result set.</p>
+        <ul>
+          <li><strong>Let the app do the math.</strong> Type the first value, the last and your step interval, and it builds out the ladder rungs.</li>
+          <li><strong>Per rung:</strong> velocity readings with average, SD and ES, and the groups you shot with it. A chart compares the rungs.</li>
+          <li><strong>The components, the date and where it was shot</strong> are kept with the test.</li>
+          <li><strong>Single-shot ladder:</strong> one round at each charge, with its velocity and where it landed.</li>
+          <li><strong>Use this step</strong> turns the rung you pick into a load.</li>
+        </ul>
+        <p><a href="{{ROOT}}load-development/">See load development, step by step&nbsp;&rarr;</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/charge-ladder.webp" width="720" height="1436" loading="lazy" decoding="async" alt="A charge ladder of N140 under a 120 gr bullet: four rungs from 31.8 to 32.4 grains, each with its readings and groups."></div>
+          <figcaption><div class="label">Charge ladder</div><p>Four rungs, 0.2 gr apart.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/seating-test.webp" width="720" height="1436" loading="lazy" decoding="async" alt="A seating test: three rungs at 2.043, 2.048 and 2.053 in, with Varget, a 109 gr bullet and the primer and brass listed as components."></div>
+          <figcaption><div class="label">Seating test</div><p>Depth in thousandths, with the components kept.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/velocity.png" width="514" height="1000" loading="lazy" decoding="async" alt="A velocity check of six readings: average 2,715 fps, SD 4.3, ES 12."></div>
+          <figcaption><div class="label">Velocity</div><p>Average, SD and ES from your chronograph.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="hunting">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Hunting Zero</div>
+        <h2>Sight in once, hold dead center</h2>
+        <p>Pick your load and the animal you're after. Hunting Zero works out exactly how high to sight in at 100 yards so the bullet stays inside the vitals from the muzzle out to your <strong>maximum point-blank range</strong>.</p>
+        <ul>
+          <li><strong>One number to set at the range,</strong> such as +2.6 in high at 100 yd, with the far zero, the point-blank range and the highest the bullet rises. Already zeroed at 100? It gives the dial in mil and MOA instead.</li>
+          <li><strong>Built around the animal:</strong> Small game (squirrel, rabbit, prairie dog), Medium game (deer, pronghorn, sheep) or Large game (elk, moose) sizes the vital zone, or type your own. My longest shot keeps it from planning past the distance you'd take.</li>
+          <li><strong>Your real group:</strong> Use my group size shrinks the vital zone by the spread you've logged.</li>
+          <li><strong>Range vs. field:</strong> separate elevation and temperature for where you sight in and where you hunt.</li>
+          <li><strong>A color-coded hold guide</strong> and trajectory chart: hold center, hold low or high by how much, or dial past point blank.</li>
+          <li><strong>Custom sight-ins:</strong> test the three-inch rule, +5.0, dead on at 100 or any height, and see where each one works.</li>
+          <li><strong>Inside 100 yd and Check at the range</strong> tables, then save it as its own hunting profile. Your original load and its zero stay as they are.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}hunting/">More on Hunting Zero</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/hz-calculator.webp" width="720" height="1467" loading="lazy" decoding="async" alt="Hunting Zero inputs: rifle and load, bullet weight, G7 BC, muzzle velocity, sight height and minimum expansion velocity, a warning that the velocity hasn't been chronographed, then game size, vital zone, longest shot and Use my group size."></div>
+          <figcaption><div class="label">Your load, your game</div><p>Bullet data from the load, vital zone from the game.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/hz-hold-guide.webp" width="720" height="1187" loading="lazy" decoding="async" alt="A +5.0 in sight-in for large game with its warning that it rises above the vitals from 97 to 312 yd, the color-coded hold guide from 0 to 500 yd, and the trajectory chart with the point-blank and zero marks."></div>
+          <figcaption><div class="label">Hold guide</div><p>Every yard, color coded.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/hz-custom-sight-in.webp" width="720" height="1353" loading="lazy" decoding="async" alt="Custom sight-in with presets: Recommended, +3.0 three-inch rule, +5.0 and Dead on at 100."></div>
+          <figcaption><div class="label">Custom</div><p>Put your rule of thumb to the test.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/hz-range-tables.webp" width="720" height="873" loading="lazy" decoding="async" alt="The Inside 100 yd table, all center holds from 10 to 100 yd, the Check at the range table from 100 to 400 yd, and the Save as hunting zero button."></div>
+          <figcaption><div class="label">Check at the range</div><p>The impacts to expect before opening day.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="hunt-mode">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Hunt Mode</div>
+        <h2>Hold center, or the exact hold</h2>
+        <p>Hunt Mode cuts the solver down to what matters with an animal in front of you: your elevation hold, your windage, and a straight answer on whether the shot is ethical.</p>
+        <ul>
+          <li><strong>Point, range, shoot:</strong> aim the phone at the animal to capture the direction of fire, shot angle and latitude, type the range, and read the hold. Angle and Coriolis are already in the numbers.</li>
+          <li><strong>Hold Center:</strong> pick Small (2 in vitals), Deer (8 in) or Elk (10 in) on the game size chip. Inside max point blank, the elevation readout simply says HOLD CENTER. Past it, you get the exact hold in MOA or mil.</li>
+          <li><strong>Max point blank for today,</strong> worked out from your load, your zero, today's air and, if you like, your logged group size.</li>
+          <li><strong>Ethical shot check</strong> on every solve: energy on target above your minimum, and impact velocity above the bullet's minimum expansion velocity. Fail either and it reads TOO FAR, with the yards to close.</li>
+          <li><strong>Less on screen:</strong> big holds, the wind, and a yes or no on the shot, readable at arm's length. Loads tagged Hunting open the solver in Hunt Mode automatically.</li>
+        </ul>
+        <p class="hint"><a href="{{ROOT}}hunting/#hunt-mode">More on Hunt Mode</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/hm-hold-center.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Hunt Mode at 200 yards for a Medium game size: HOLD CENTER for elevation, max point blank 285 yards, windage +0.06 MOA right, ethical shot with 2,829 ft·lb on target."></div>
+          <figcaption><div class="label">Hold Center</div><p>Inside max point blank, just hold center.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/hm-game-size.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Game size picker: Deer, Medium game, 8 in vitals; Elk, Large game, 10 in vitals; Off, show holds only."></div>
+          <figcaption><div class="label">Game size</div><p>Deer, Elk or Off, one tap on the chip.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/hm-500-yd.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Hunt Mode at 500 yards: elevation +6.61 MOA up, ethical shot, 1,971 ft·lb on target, reliable bullet expansion to 742 yards."></div>
+          <figcaption><div class="label">Ethical shot</div><p>Past point blank: the exact hold, and both checks pass.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/hm-800-yd.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Hunt Mode at 800 yards: elevation +17.12 MOA, too far, 1,330 ft·lb on target, past reliable bullet expansion, close 58 yards."></div>
+          <figcaption><div class="label">Too far</div><p>Too slow to expand reliably. Close 58 yd.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour-next">
+    <div class="wrap">
+      <div class="cta-row">
+        <a class="btn btn-outline" href="{{ROOT}}comparison/">Compare to other solver apps</a>
+        <span class="soon">Feature by feature, side by side.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rev" id="platform">
+    <div class="wrap">
+      <div class="copy">
+        <div class="label feature-label">Platform and data</div>
+        <h2>On Android and iPhone</h2>
+        <ul>
+          <li><strong>Works offline.</strong> Only the optional AI, sign-in and cloud backup need a connection, which are not required by the solver – you can use this app on a phone with no service, no internet connection.</li>
+          <li><strong>All records saved on the phone,</strong> with optional cloud backup and an account-free file export.</li>
+          <li><strong>No advertising, no analytics, no data sold.</strong></li>
+        </ul>
+      </div>
+      <div class="carousel single" data-carousel>
+        <div class="track">
+        <figure>
+          <div class="frame"><img src="{{ROOT}}assets/img/home.webp" width="720" height="1436" loading="lazy" decoding="async" alt="The home screen: tiles for target solution, Sagitta, profiles, sensors, groups, shot log, converter, maintenance, display and gun number, each showing its current state."></div>
+          <figcaption><div class="label">Home</div><p>Each tile shows where you left off. Arrange them your way.</p></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>

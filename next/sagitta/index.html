@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PTWGQHPM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagitta Ballistics AI · Bullseye Ballistics</title>
+<meta name="description" content="Sagitta Ballistics AI connects what the solver predicted, what the environment did, what you called and what actually happened, then explains why you missed and how to fix it.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://bullseyeballisticscalculator.com/next/sagitta/">
+<meta name="theme-color" content="#101311">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bullseye Ballistics">
+<meta property="og:title" content="Sagitta Ballistics AI · Bullseye Ballistics">
+<meta property="og:description" content="Sagitta Ballistics AI connects what the solver predicted, what the environment did, what you called and what actually happened, then explains why you missed and how to fix it.">
+<meta property="og:url" content="https://bullseyeballisticscalculator.com/next/sagitta/">
+<meta property="og:image" content="https://bullseyeballisticscalculator.com/assets/img/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=18b1afdfd4">
+<link rel="stylesheet" href="../../assets/next.css?v=2a9200d02d">
+<script src="../../assets/site.js?v=8141a3c197" defer></script>
+</head>
+<body>
+<header class="top gn-header">
+  <div class="wrap gn">
+    <a class="brand" href="../../next/" aria-label="Bullseye Ballistics home">
+      <img class="logo" src="../../assets/img/logo.svg" width="34" height="34" alt="">
+      <b>Bullseye</b>
+    </a>
+    <nav class="gn-menu" id="gn-menu" aria-label="Site">
+      <div class="gn-group gn-current">
+        <button type="button" aria-expanded="false" aria-controls="gn-features">Features</button>
+        <div class="gn-panel" id="gn-features">
+          <a href="../../next/features/"><b>All features</b><span>Everything the app does</span></a>
+          <a href="../../next/sagitta/" aria-current="page"><b>Sagitta Ballistics AI</b><span>The ballistics AI at the core</span></a>
+          <a href="../../next/wind-corridor/"><b>Wind Corridor</b><span>See the wind downrange</span></a>
+          <a href="../../external-display/"><b>External display</b><span>Your solution on the rifle</span></a>
+          <a href="../../next/sensors/"><b>Supported Devices</b><span>Live velocity, wind and weather</span></a>
+          <a href="../../next/chrono/"><b>Chrono Live Feed</b><span>Every shot's velocity, live</span></a>
+          <a href="../../adaptive-mv/"><b>Adaptive MV</b><span>Solve with your current velocity</span></a>
+          <a href="../../spoken-calls/"><b>Spoken Calls</b><span>Your holds, read into your headset</span></a>
+          <a href="../../libraries/"><b>Libraries</b><span>Bullets, factory ammo and shared matches</span></a>
+          <a class="gn-sub" href="../../next/bullet-library/"><b>Bullet Library</b></a>
+          <a class="gn-sub" href="../../factory-ammo-library/"><b>Factory Ammo Library</b></a>
+          <a href="../../reloading-records/"><b>Reloading Records</b><span>Recipe, brass, batches and gear</span></a>
+          <a href="../../next/auto-logging/"><b>Auto Logging</b><span>Every shot logged the moment it's fired</span></a>
+        </div>
+      </div>
+      <div class="gn-group">
+        <button type="button" aria-expanded="false" aria-controls="gn-field">In the field</button>
+        <div class="gn-panel" id="gn-field">
+          <a href="../../hunting/"><b>Hunting</b><span>Hunting Zero and Hunt Mode</span></a>
+          <a class="gn-sub" href="../../hunting/#hunt-mode"><b>Hunt Mode</b></a>
+          <a class="gn-sub" href="../../hunting/#hunting-zero"><b>Hunting Zero Calculator</b></a>
+          <a href="../../next/matches/"><b>Matches</b><span>From match book to first shot</span></a>
+          <a class="gn-sub" href="../../next/matches/#how"><b>Import Match Book</b></a>
+          <a class="gn-sub" href="../../next/matches/#review"><b>Match Book Review</b></a>
+          <a class="gn-sub" href="../../next/matches/#coach"><b>Stage Coach</b></a>
+          <a class="gn-sub" href="../../match-sharing/"><b>Match Sharing</b></a>
+          <a class="gn-sub" href="../../dope-cards/"><b>Dope Cards</b></a>
+          <a href="../../next/moving-target/"><b>Moving Targets</b><span>The lead, worked out for your rifle</span></a>
+          <a class="gn-sub" href="../../next/moving-target/#mover-mode"><b>Mover Mode</b></a>
+          <a class="gn-sub" href="../../next/moving-target/#mover-coach"><b>Mover Coach</b></a>
+          <a href="../../next/live-wind/"><b>Wind</b><span>Live wind, the corridor and smoothing</span></a>
+          <a class="gn-sub" href="../../next/live-wind/"><b>Live Wind</b></a>
+          <a class="gn-sub" href="../../next/wind-corridor/"><b>Wind Corridor</b></a>
+          <a class="gn-sub" href="../../truing/#wind-smoothing"><b>Wind Smoothing</b></a>
+          <a class="gn-sub" href="../../kentucky-windage/"><b>Kentucky Windage Challenge</b></a>
+        </div>
+      </div>
+      <div class="gn-group">
+        <button type="button" aria-expanded="false" aria-controls="gn-hood">Under the Hood</button>
+        <div class="gn-panel" id="gn-hood">
+          <a href="../../under-the-hood/"><b>Solver Technical Detail</b><span>How wind and elevation become a hold</span></a>
+          <a class="gn-sub" href="../../under-the-hood/#wind"><b>Wind Hold Calculation</b></a>
+          <a class="gn-sub" href="../../under-the-hood/#elevation"><b>Elevation Hold Calculation</b></a>
+          <a href="../../truing/"><b>Truing the Solver</b><span>Match the solver to your rifle</span></a>
+          <a class="gn-sub" href="../../truing/"><b>Velocity and Drag</b></a>
+          <a class="gn-sub" href="../../adaptive-mv/"><b>Adaptive MV</b></a>
+          <a class="gn-sub" href="../../truing/#wind-smoothing"><b>Adaptive Wind Smoothing</b></a>
+          <a href="../../hit-probability/"><b>Hit Probability</b><span>How your odds of a hit are worked out</span></a>
+          <a href="../../next/load-development/"><b>Load Development</b><span>Better Records. Better Loads.</span></a>
+          <a href="../../next/Ballistic-Data-Capture/"><b>100+ data points per shot</b><span>What every logged shot records</span></a>
+        </div>
+      </div>
+      <div class="gn-group gn-group--end">
+        <button type="button" aria-expanded="false" aria-controls="gn-compare">Compare</button>
+        <div class="gn-panel" id="gn-compare">
+          <a href="../../next/choosing-a-solver/"><b>Choosing a Solver</b><span>Six questions to ask of any solver</span></a>
+          <a href="../../open-ecosystem/"><b>Open vs. Closed</b><span>Who a closed ecosystem really serves</span></a>
+          <a href="../../next/comparison/"><b>Side by side</b><span>Every feature, next to other apps</span></a>
+        </div>
+      </div>
+      <a class="gn-cta" href="../../get-the-app/">Get the app</a>
+    </nav>
+    <a class="gn-cta" href="../../get-the-app/">Get the app</a>
+    <button class="gn-toggle" type="button" aria-expanded="false" aria-controls="gn-menu">Menu</button>
+  </div>
+</header>
+
+<main>
+<p class="nx-banner">Hidden until the app release. Replaces /sagitta/. Copied January 1, 2027. <a href="../../sean/">All hidden pages</a></p>
+  <section class="hero sa-hero">
+    <div class="wrap">
+      <div>
+        <div class="pp-badge"><span class="sn-tag">Patent pending</span></div>
+        <div class="label">Sagitta Ballistics AI ©</div>
+        <h1>At the core of Bullseye Ballistics architecture</h1>
+        <p class="lead">Sagitta Ballistics AI is the core of Bullseye Ballistics. It connects what the solver predicted, what the environment did, what you called and what actually happened, then tells you why you missed and how to fix it.</p>
+        <div class="sa-flow" aria-label="What Sagitta connects">
+          <span class="sa-chip">What the solver predicted</span>
+          <span class="sa-chip">What the environment did</span>
+          <span class="sa-chip">What you called</span>
+          <span class="sa-chip">What actually happened</span>
+          <span class="sa-chip sa-chip--out">Useful training insight</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-section" aria-labelledby="sa-does">
+    <div class="wrap">
+      <h2 class="sa-h" id="sa-does">What Sagitta does</h2>
+      <div class="sa-grid">
+        <article class="sa-card">
+          <div class="label">Post-shot analysis</div>
+          <h3>Know why you missed</h3>
+          <ul>
+            <li><b>Explains a miss</b> by comparing the solution, the impact, the wind and the air.</li>
+            <li><b>Finds patterns,</b> like misses that go left in one wind or high on a cold bore.</li>
+            <li><b>Ranks what's costing you most:</b> wind, range, velocity, dispersion, BC or execution.</li>
+          </ul>
+        </article>
+        <article class="sa-card">
+          <div class="label">Wind</div>
+          <h3>Read wind better</h3>
+          <ul>
+            <li><b>Grades your wind calls</b> against the sensors, the hold and where the shot landed.</li>
+            <li><b>Suggests a wind bracket,</b> a low and high hold, not just one number.</li>
+            <li><b>Shows what your sensors are worth</b> in hits, compared with entering wind by hand.</li>
+          </ul>
+        </article>
+        <article class="sa-card">
+          <div class="label">Truing and loads</div>
+          <h3>True the solver, prove the load</h3>
+          <ul>
+            <li><b>Recommends truing</b> when your misses show your velocity, drag or zero is off.</li>
+            <li><b>Compares loads</b> on dispersion, velocity, hit rate, energy and transonic distance.</li>
+            <li><b>Checks a load across conditions,</b> like heat, cold and the transonic zone.</li>
+          </ul>
+        </article>
+        <article class="sa-card">
+          <div class="label">Every string</div>
+          <h3>Before and after</h3>
+          <ul>
+            <li><b>Before you fire:</b> your hit chance and what's most likely to limit it.</li>
+            <li><b>After:</b> hits, misses and what the conditions did during the string.</li>
+            <li><b>Predicted against real:</b> your hit rate, and whether the gap was wind or elevation.</li>
+            <li><b>The velocity of the whole string,</b> from your chronograph, next to where the shots went.</li>
+          </ul>
+        </article>
+        <article class="sa-card">
+          <div class="label">Data and trends</div>
+          <h3>Catch bad data, spot real trends</h3>
+          <ul>
+            <li><b>Flags suspect data:</b> sensor dropouts, stale readings, chronograph outliers, wrong distances.</li>
+            <li><b>Tracks your progress:</b> hit rate, wind-call error, and a load changing with round count.</li>
+            <li><b>Finds cold-bore and clean-bore shifts</b> across sessions.</li>
+          </ul>
+        </article>
+        <article class="sa-card">
+          <div class="label">Training</div>
+          <h3>Plan the next range day</h3>
+          <ul>
+            <li><b>Suggests distances and conditions</b> that would teach your model the most.</li>
+            <li><b>Says how sure it is,</b> separating solid conclusions from early hints.</li>
+            <li><b>Gets sharper as your log grows.</b></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="sa-section" aria-labelledby="sa-match">
+    <div class="wrap">
+      <div class="label">Matches</div>
+      <h2 class="sa-h" id="sa-match">Upload the match book. Shoot the match.</h2>
+      <p style="max-width:46em;margin:-6px 0 22px">Give Sagitta the match book as a PDF or a Word file, or a photo of a stage card. It builds the whole match for you: every stage, position, target, distance and target size, in shooting order, with the Match Director's notes for each stage.</p>
+      <div class="sa-steps">
+        <div class="sa-step"><h3>Upload</h3><p>The PDF or Word file the MD sent you, or a photo of one stage card.</p></div>
+        <div class="sa-step"><h3>Sagitta builds it</h3><p>Stages, positions, targets, distances, sizes and the course of fire, in shooting order.</p></div>
+        <div class="sa-step"><h3>Check it</h3><p>Each stage shows whether its steps add up to max points. What the book left out is waiting in the match's Open questions.</p></div>
+        <div class="sa-step"><h3>Shoot it</h3><p>Start a stage and tap Next after each shot. The solver already has the next distance.</p></div>
+      </div>
+      <p style="max-width:46em;margin:22px 0 0">Sagitta points out when a stage's math doesn't add up, so you know what to ask the MD. Each one goes on the match's <strong>Open questions</strong> list, which you can copy and send. It also tells you when it couldn't read part of a file, such as a drawing, so you can check that against the book. Stage changed on match day? Take a photo of the new sheet at the bay and Sagitta rebuilds that stage. <a href="../../next/matches/">See how matches work →</a></p>
+    </div>
+  </section>
+
+  <section class="sa-section" aria-labelledby="sa-ask">
+    <div class="wrap">
+      <h2 class="sa-h" id="sa-ask">Just ask</h2>
+      <div class="sa-asks">
+        <p class="sa-ask">“Which of my loads perform best at 1,024 yards?”</p>
+        <p class="sa-ask">“At what distance does this load's hit chance fall below 70% in these conditions?”</p>
+        <p class="sa-ask">“How do I read valley winds at long range?”</p>
+      </div>
+      <p style="margin-top:20px;max-width:46em">Sagitta answers from your own rifles, loads, shot log and groups. Show it a target photo, a chronograph screen or a match book, and it reads that too. When it suggests a change, like a new truing, you decide whether to apply it.</p>
+    </div>
+  </section>
+
+  <section class="sa-section" aria-labelledby="sa-demo-h">
+    <div class="wrap sa-demo">
+      <div>
+        <div class="label">Real answer, real data</div>
+        <h2 class="sa-h" id="sa-demo-h">Ask Sagitta about your match</h2>
+        <p style="max-width:34em;margin:0">Sagitta is the Ballistics AI built into Bullseye. Ask it something like “Which stage is hardest and how should I prep for it?” and it answers with your own numbers. It uses your selected load and the conditions on your Solution screen to work out holds, drop, drift and first-round hit chances for each target. Then it gives you a prep plan for the stage. <b>Scroll the answer to see the whole response.</b></p>
+      </div>
+      <figure class="sa-phone">
+        <div class="sa-frame"><div class="sa-screen">
+          <img class="sa-bar sa-bar--top" src="../../assets/img/sagitta-header.webp" width="720" height="228" alt="Sagitta Ballistics AI header">
+          <div class="sa-scroll" tabindex="0" aria-label="Sagitta answer, scrollable">
+            <div class="sa-page">
+              <img src="../../assets/img/sagitta-content.webp" width="720" height="3341" loading="lazy"
+                   alt="Sagitta answer to 'Guy J Match: which stage is hardest and how should I prep for it?' with a stage difficulty assessment, hit probabilities, ballistic data and a preparation plan">
+              <div class="sa-table" tabindex="0" aria-label="Stage 1 ballistic data table, scrolls sideways" data-drag-x>
+                <img src="../../assets/img/sagitta-table.webp" width="1069" height="141" draggable="false"
+                     alt="Stage 1 Ballistic Data. Near target: 164 yd, drop 1.3 in, hold elevation 0.22 mil, drift 0.6 in, hold wind -0.09 mil. 500m KYL (10, 8, 6, 4, 2 in): 547 yd, drop 58 in, hold elevation 2.95 mil, drift 6.5 in, hold wind -0.33 mil.">
+              </div>
+            </div>
+          </div>
+          <div class="sa-fade" aria-hidden="true"></div>
+          <div class="sa-cue" aria-hidden="true">Scroll to read</div>
+          <img class="sa-bar sa-bar--bottom" src="../../assets/img/sagitta-inputbar.webp" width="720" height="160" alt="Ask Sagitta input bar">
+        </div></div>
+        <figcaption class="hint">Scroll the answer, swipe the table</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sa-section" aria-labelledby="sa-coach-h">
+    <div class="wrap">
+      <div class="label">Stage coaching</div>
+      <h2 class="sa-h" id="sa-coach-h">A stage coach in your pocket</h2>
+      <p class="sa-lead">Most shooters learn a stage's traps the hard way: a dropped plate on the clock, a blown reload, a wind call that was never going to hold on a 2 in plate. Sagitta works like a personal stage coach. It looks at the stage, your load and today's conditions. Before the buzzer, it tells you where the stage will beat you and what to do about it.</p>
+      <p class="sa-lead"><strong>One tap from the stage.</strong> Every match stage has a Coach button under its stats. Tap it and Sagitta opens with a plan for that stage: the holds for each target in order, a time budget and common mistakes. When Sagitta solves the stage, it adjusts the live wind for each target's direction.</p>
+      <figure class="sa-plan">
+        <figcaption>
+          <p class="sa-plan-ask"><b>Ask:</b> What's the hardest stage of this match and how should I prep for it?</p>
+          <h3>Sagitta's preparation plan for Stage 1</h3>
+          <p class="label">Quoted word for word from the Sagitta answer above</p>
+        </figcaption>
+        <blockquote>
+          <ol class="sa-plan-list">
+            <li><h4>Reticle Hold Management</h4><p>Do not dial between targets. Dial for the 547 yd KYL rack at 2.95 mil, and hold under in the reticle when engaging the 164 yd unlock plate, or dial zero and hold both in the reticle. <b>Dialing back and forth across five cycles burns time you need for magazine changes.</b></p></li>
+            <li><h4>Prone Magazine Staging</h4><p>Practice prone reloads with your support hand without lifting your head from the comb or breaking your natural point of aim. <b>Stage fresh magazines directly beside your support side</b> on the mat or ground.</p></li>
+            <li><h4>Parallax Setting</h4><p><b>Set side focus for 547 yd before the buzzer</b>. The 164 yd unlock target is large enough that minor optical defocus will not cost you an impact, but target clarity and parallax elimination on the 2 in and 4 in plates at 547 yd are critical.</p></li>
+            <li><h4>Pacing and Wind Strategy</h4><p>The 2 in plate at 547 yd subtends 0.10 mil, <b>where wind reading error (0.12 mil horizontal SD) exceeds plate width</b>. Use the impacts on the 10 in, 8 in, and 6 in plates to confirm wind hold before committing your shot to the 4 in and 2 in plates.</p></li>
+          </ol>
+        </blockquote>
+      </figure>
+      <h3 class="sa-why-h">Why it matters</h3>
+      <p style="max-width:46em;margin:0 0 18px">None of these tips are generic. Each one comes from the stage's real distances, target sizes and time limit, run through your own ballistics. Sagitta catches three things here:</p>
+      <ul class="sa-catches">
+        <li>the time you lose dialing back and forth</li>
+        <li>the reload that breaks your position</li>
+        <li>the plate that's smaller than your wind error</li>
+      </ul>
+      <p class="sa-pull">Those are lessons that usually cost a match or two to learn. With Sagitta you get them before you shoot the stage, so you can practice the fix instead of finding the problem on the clock.</p>
+    </div>
+  </section>
+
+  <section class="sa-section" aria-labelledby="sa-style">
+    <div class="wrap sa-style">
+      <div>
+        <h2 class="sa-h" id="sa-style">Same answers, your attitude</h2>
+        <div class="sa-voices">
+          <div class="sa-voice"><h3>Plain</h3><p>The default. Short answers first, details if you ask.</p></div>
+          <div class="sa-voice"><h3>Ballistician</h3><p>Figures, methods and technical terms.</p></div>
+          <div class="sa-voice"><h3>Caveman</h3><p>Straight dope, every term explained from scratch.</p></div>
+          <div class="sa-voice"><h3>Sassy</h3><p>Light jabs about your shooting and a sprinkle of humor.</p></div>
+        </div>
+      </div>
+      <figure class="sa-style-shot">
+        <div class="frame"><img src="../../assets/img/sagitta-caveman.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Sagitta answering the same Guy J match question in Caveman: Stage 1 is hardest stage in Guy J Match. KYL: Know Your Limits, steel rack with plates from big to tiny. Two inches at 547 yd is very tiny. Steps to prep: practice fast mag changes prone behind rifle (prone: lay belly on ground to shoot), know dope for 164 yd and 547 yd (dope: scope elevation to hit at distance), and practice support side shooting for Stage 5 (support side: shoot rifle from weak shoulder)."></div>
+        <figcaption><span class="label">The same match question, answered in Caveman</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sa-section" aria-labelledby="sa-data">
+    <div class="wrap">
+      <h2 class="sa-h" id="sa-data">Your data</h2>
+      <div class="sa-two">
+        <ul>
+          <li>Your conversations stay on your phone, and in your backup if you turn backup on.</li>
+          <li>We don't keep your questions or answers on our server.</li>
+          <li>Your question, and the records Sagitta needs to answer it, go through our server to Google's Gemini model, which writes the answer. Google can't use them to train its models.</li>
+        </ul>
+        <ul>
+          <li>Your longitude is never sent, and location details are removed from photos before they're sent.</li>
+          <li>A PDF or Word file is kept only until Sagitta reads it, and never more than a day. Photos aren't kept.</li>
+          <li>Sagitta is for adults 18 and older.</li>
+          <li><a href="../../next/privacy/">Read the privacy policy</a> for the full details.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-section">
+    <div class="wrap">
+      <div class="sa-callout">
+        <h3>Optional, always</h3>
+        <p>Sagitta needs an account and an internet connection. Everything else in Bullseye works without either, so you never need a signal at the range.</p>
+      </div>
+    </div>
+  </section>
+<nav class="next-page" aria-label="Next page">
+  <div class="wrap">
+    <a class="next-link" href="../../next/wind-corridor/"><span class="label">Next</span><b>Wind Corridor</b><span>See the wind downrange</span></a>
+  </div>
+</nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="label">Bullseye Ballistics is made by Core Bridge, LLC.</div>
+      <p>Questions or support: <a href="../../next/contact/">Contact us</a>. Have an idea? <a href="../../next/feature-request/">Request a feature</a>.</p>
+      <div class="social-wrap">
+        <div class="label">Follow us</div>
+        <ul class="social">
+          <li><a href="https://www.facebook.com/profile.php?id=61595733878721" target="_blank" rel="noopener" aria-label="Bullseye Ballistics on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a></li>
+          <li><a href="https://www.instagram.com/bullseyeballistics/" target="_blank" rel="noopener" aria-label="Bullseye Ballistics on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 2.5c-2.6 0-2.9 0-3.9.1-1 0-1.7.2-2.3.5-.6.2-1.2.6-1.7 1.1-.5.5-.9 1.1-1.1 1.7-.3.6-.4 1.3-.5 2.3 0 1-.1 1.3-.1 3.9s0 2.9.1 3.9c0 1 .2 1.7.5 2.3.2.6.6 1.2 1.1 1.7.5.5 1.1.9 1.7 1.1.6.3 1.3.4 2.3.5 1 0 1.3.1 3.9.1s2.9 0 3.9-.1c1 0 1.7-.2 2.3-.5.6-.2 1.2-.6 1.7-1.1.5-.5.9-1.1 1.1-1.7.3-.6.4-1.3.5-2.3 0-1 .1-1.3.1-3.9s0-2.9-.1-3.9c0-1-.2-1.7-.5-2.3-.2-.6-.6-1.2-1.1-1.7-.5-.5-1.1-.9-1.7-1.1-.6-.3-1.3-.4-2.3-.5-1 0-1.3-.1-3.9-.1zm0 1.7c2.5 0 2.8 0 3.8.1.9 0 1.4.2 1.8.3.4.2.7.4 1.1.7.3.3.6.7.7 1.1.1.3.3.8.3 1.8 0 1 .1 1.3.1 3.8s0 2.8-.1 3.8c0 .9-.2 1.4-.3 1.8-.2.4-.4.7-.7 1.1-.3.3-.7.6-1.1.7-.3.1-.8.3-1.8.3-1 0-1.3.1-3.8.1s-2.8 0-3.8-.1c-.9 0-1.4-.2-1.8-.3-.4-.2-.7-.4-1.1-.7-.3-.3-.6-.7-.7-1.1-.1-.3-.3-.8-.3-1.8 0-1-.1-1.3-.1-3.8s0-2.8.1-3.8c0-.9.2-1.4.3-1.8.2-.4.4-.7.7-1.1.3-.3.7-.6 1.1-.7.3-.1.8-.3 1.8-.3 1 0 1.3-.1 3.8-.1z"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="links" aria-label="Legal">
+      <a href="../../next/contact/">Contact us</a>
+      <a href="../../next/feature-request/">Request a feature</a>
+      <a href="../../next/terms/">Terms of Use</a>
+      <a href="../../next/privacy/">Privacy policy</a>
+      <a href="../../delete-account/">Delete your account</a>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p class="copyright">&copy; 2027 Core Bridge, LLC. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

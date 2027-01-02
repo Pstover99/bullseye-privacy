@@ -2,15 +2,22 @@
   <header class="bl-hero"><div class="wrap">
     <p class="label paper-eyebrow">Bullseye Ballistics</p>
     <h1>Factory Ammo Library</h1>
-    <p class="bl-lede">Shooting factory ammo? Pick the exact load you're shooting, and Bullseye fills in the bullet, length, weight, BC and muzzle velocity for you. 2,640 factory loads from 33 ammo makers, alongside the Bullet Library.</p>
+    <p class="bl-lede">Shooting factory ammo? Pick the exact load you're shooting, and Bullseye fills in the bullet, length, weight, BC and muzzle velocity for you. {{FA_LOADS}} factory loads from {{FA_MAKERS}} ammo makers, alongside the Bullet Library.</p>
   </div></header>
   <div class="wrap">
     <h2>Select the factory ammo you use</h2>
     <p>Find your ammo by maker, cartridge or name, tap it, and you're done. The bullet, its weight and BC, and the maker's published muzzle velocity are filled in for you, from an extensive library that's growing all the time.</p>
 
+    <div class="bl-shots">
+      <figure class="bl-shot"><div class="frame">{{SHOT|P-8|Pick a cartridge}}</div><figcaption class="label">Your bullet diameter first</figcaption></figure>
+      <figure class="bl-shot"><div class="frame">{{SHOT|P-9|Pick a load from one maker}}</div><figcaption class="label">Then the maker and the load</figcaption></figure>
+      <figure class="bl-shot"><div class="frame">{{SHOT|P-11|Factory ammo on the load}}</div><figcaption class="label">Your load, filled in</figcaption></figure>
+    </div>
+    <p>Want to look around first? Open <a href="{{ROOT}}libraries/">Libraries</a> on Home and browse every load, even for a rifle you haven't set up. Found one you like? Tap <strong>Use in a new load</strong>.</p>
+
     <h2>What's in it</h2>
-    <p>130 cartridges: 129 centerfire rifle cartridges, plus 22 LR competition loads. 2,615 centerfire loads and 25 rimfire loads.</p>
-    <h3 class="fa-h3">Factory ammo from 33 makers</h3>
+    <p>{{FA_CARTRIDGES}} cartridges: {{FA_CENTERFIRE_CARTRIDGES}} centerfire rifle cartridges, plus 22 LR competition loads. {{FA_CENTERFIRE}} centerfire loads and {{FA_RIMFIRE}} rimfire loads.</p>
+    <h3 class="fa-h3">Factory ammo from {{FA_MAKERS}} makers</h3>
     <ul class="fa-makers">
       <li>Alexander Arms</li><li>Barnaul</li><li>Barnes</li><li>Barrett</li>
       <li>Berger</li><li>Black Hills</li><li>Browning</li><li>CCI</li>
@@ -31,12 +38,15 @@
       <li><strong><a href="{{ROOT}}truing/">Truing</a></strong> matches the solver to where your shots actually land.</li>
     </ul>
 
+    <h2>Keep track of your lots</h2>
+    <p>Two lots of the same ammo can shoot at different speeds. Add each lot number you open, and Bullseye suggests a velocity check. Mark the lot you're shooting as current.</p>
+
     <h2>Hard-to-find loads stay in</h2>
     <p>Ammo comes and goes. Each load is marked with its status, so you know where it stands before you go looking for more.</p>
     <dl class="bl-summary">
-      <div><dt>Current</dt><dd>2,434 loads in the maker's lineup today</dd></div>
-      <div><dt>Unavailable</dt><dd>193 loads listed but not shipping right now</dd></div>
-      <div><dt>Discontinued</dt><dd>13 loads the maker has dropped</dd></div>
+      <div><dt>Current</dt><dd>{{FA_CURRENT}} loads in the maker's lineup today</dd></div>
+      <div><dt>Unavailable</dt><dd>{{FA_UNAVAILABLE}} loads listed but not shipping right now</dd></div>
+      <div><dt>Discontinued</dt><dd>{{FA_DISCONTINUED}} loads the maker has dropped</dd></div>
       <div><dt>Your box</dt><dd>Still in the library, whatever its status</dd></div>
     </dl>
 
@@ -48,8 +58,9 @@
 
     <h2>FAQ</h2>
     <p><strong>Where does the data come from?</strong> From each maker's published specifications.</p>
+    <p><strong>Does it work with no signal?</strong> Yes. The whole library is on your phone, and it's free to use.</p>
     <p><strong>Does it cover rimfire?</strong> 22 LR competition loads only, from makers like Lapua, Eley, RWS and SK.</p>
     <p><strong>My load isn't listed. What now?</strong> Pick the bullet from the Bullet Library and enter your velocity, or enter the load by hand using your own measurements. And <a href="{{ROOT}}feature-request/">let us know</a> which load is missing. We'll track it down and add it if we can.</p>
-    <p><strong>I handload. Is this for me?</strong> For your handloads, use the <a href="{{ROOT}}bullet-library/">Bullet Library</a>. It has 1,479 match and hunting bullets. However, factory ammo has come a long way, so if you find yourself shooting it, the Factory Ammo Library has you covered.</p>
+    <p><strong>I handload. Is this for me?</strong> For your handloads, use the <a href="{{ROOT}}bullet-library/">Bullet Library</a>. It has {{BULLETS}} match and hunting bullets. However, factory ammo has come a long way, so if you find yourself shooting it, the Factory Ammo Library has you covered.</p>
   </div>
 </article>
