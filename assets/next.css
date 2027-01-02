@@ -42,3 +42,7 @@
   .gn-panel a.gn-sub { break-before: avoid; }
 }
 .sg-title sup { color: inherit; }
+.paper.bl ol { list-style: none; counter-reset: nx; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; max-width: 80ch; }
+.paper.bl ol li { counter-increment: nx; padding-left: 34px; }
+.paper.bl ol li::before { content: counter(nx) "."; top: 0; width: auto; height: auto; background: none; color: var(--accent); font-weight: 600; }
+.paper.bl h2 + h3 { margin-top: 20px; }
