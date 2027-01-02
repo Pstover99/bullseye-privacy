@@ -96,7 +96,7 @@ COPIES = {
     "privacy/index.html": ("January 1, 2027", "1042bef1234b"),
     "terms/index.html": ("January 1, 2027", "241c4465b06f"),
     "delete-data/index.html": ("January 1, 2027", "f505539026ac"),
-    "app-update-history/index.html": ("January 1, 2027", "b08d0eb4dc98"),
+    "app-update-history/index.html": ("January 2, 2027", "336a8183fdd4"),
     "m/index.html": ("January 1, 2027", "80d2d37eaa05"),
 }
 
