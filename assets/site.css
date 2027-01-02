@@ -189,7 +189,7 @@ h2 {
       image-set(url("img/hm-private-bg-700.webp") type("image/webp"), url("img/hm-private-bg-700.jpg") type("image/jpeg"));
   }
 }
-.panel.tall .bt-callout { margin: 16px 0 26px; padding: 18px 22px; background: var(--panel-low); border-left: 3px solid var(--accent); }
+.panel.tall .bt-callout { margin: 16px 0 26px; padding: 18px 22px; --box-bg: var(--panel-low); }
 .panel.tall .bt-callout h3 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.1; letter-spacing: 0.02em; color: var(--accent); }
 .panel.tall .bt-callout p { color: var(--fg); }
 .panel.tall .bt-all { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }   /* the link to the Sensors page, ruled off like the Grey Line heading */
@@ -648,7 +648,7 @@ html.gn-lock .to-top { opacity: 0; visibility: hidden; }
 }
 .carousel.side-note figcaption { margin: 0 0 84px; }
 .carousel figcaption p.why {
-  margin-top: 16px; padding: 14px 16px; background: var(--panel-low); border-left: 2px solid var(--accent);
+  margin-top: 16px; padding: 14px 16px; --box-bg: var(--panel-low);
   font-size: 0.92rem; line-height: 1.6;
 }
 .carousel figcaption p.why strong { display: block; margin-bottom: 4px; color: var(--fg); font-weight: 500; }
@@ -1174,7 +1174,7 @@ html:not(.js) .hud-controls, html:not(.js) .hud-zero, html:not(.js) .hud-cmp { d
   .cmp-mark { width: 22px; height: 22px; }
 }
 /* The callout under the intro, and the jump links to each section. */
-.cmp-callout { margin-top: 28px; padding: 18px 22px; background: var(--panel); border-left: 3px solid var(--accent); max-width: 46em; }
+.cmp-callout { margin-top: 28px; padding: 18px 22px; --box-bg: var(--panel); max-width: 46em; }
 .cmp-callout .nowrap { white-space: nowrap; }
 .cmp-callout strong { display: block; font: 700 1.5rem/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--accent); }
 .cmp-callout p { margin: 6px 0 0; color: var(--fg); }
@@ -1781,7 +1781,7 @@ section.hero--photo p.lead { color: #DDE3D8; }
 .bb-tech ul, .bb-tech ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 68ch; }
 .bb-tech li::marker { color: var(--bb-accent-text); font-weight: 600; }
 .bb-tech .bb-summary {
-  background: var(--bb-panel); border: 1px solid var(--bb-line); border-left: 4px solid var(--bb-accent);
+  --box-bg: var(--bb-panel);
   padding: 16px 20px; font-size: 1.08rem;
 }
 .bb-tech .bb-path { font: 500 0.9em var(--bb-mono); white-space: nowrap; }
@@ -2208,7 +2208,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .sn-how h3 { font: 700 1.2rem/1.1 var(--font-display); text-transform: uppercase; margin: 0 0 6px; }
 .sn-how p { margin: 0; color: var(--muted); }
 .sn-open { padding-block: 0 48px; }
-.sn-callout { max-width: 46em; padding: 18px 22px; background: var(--panel-low); border-left: 3px solid var(--accent); }
+.sn-callout { max-width: 46em; padding: 18px 22px; --box-bg: var(--panel-low); }
 .sn-callout h3 { margin: 0 0 8px; font: 700 1.85rem/1.1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--accent); }
 .sn-callout p { margin: 0; color: var(--fg); font-size: 1.1rem; line-height: 1.6; }
 @media (max-width: 960px) { .sn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2236,7 +2236,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .sa-card li { margin-bottom: 8px; }
 .sa-card li b { color: var(--fg); font-weight: 600; }
 .sa-asks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.sa-ask { margin: 0; padding: 18px 22px; background: var(--panel-low); border-left: 3px solid var(--accent); font-size: 1.05rem; }
+.sa-ask { margin: 0; padding: 18px 22px; --box-bg: var(--panel-low); font-size: 1.05rem; }
 .sa-voices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
 .sa-voice { border-top: 1px solid var(--line-strong); padding-top: 14px; }
 .sa-voice h3 { font: 700 1.25rem/1.1 var(--font-display); text-transform: uppercase; margin: 0 0 6px; }
@@ -2252,7 +2252,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .sa-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; }
 .sa-two ul { margin: 0; padding-left: 1.1em; }
 .sa-two li { margin-bottom: 8px; }
-.sa-callout { max-width: 46em; padding: 18px 22px; background: var(--panel-low); border-left: 3px solid var(--accent); }
+.sa-callout { max-width: 46em; padding: 18px 22px; --box-bg: var(--panel-low); }
 .sa-callout h3 { margin: 0 0 8px; font: 700 1.85rem/1.1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--accent); }
 .sa-callout p { margin: 0; font-size: 1.1rem; line-height: 1.6; }
 .sa-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
@@ -2320,7 +2320,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .sa-plan figcaption, .sa-plan-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 20px; }
 .sa-plan figcaption h3, .sa-plan-head h3 { margin: 0; font: 700 1.5rem/1.1 var(--font-display); text-transform: uppercase; }
 .sa-plan figcaption .label, .sa-plan-head .label { margin: 0; }
-.sa-plan-ask { flex-basis: 100%; margin: 0 0 14px; padding: 14px 18px; background: var(--panel-low); border-left: 3px solid var(--accent); font-size: 1.05rem; }
+.sa-plan-ask { flex-basis: 100%; margin: 0 0 14px; padding: 14px 18px; --box-bg: var(--panel-low); font-size: 1.05rem; }
 .sa-plan-ask b { margin-right: 4px; font: 700 0.78rem/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .sa-plan blockquote { margin: 0; }
 /* Match page: the first half of the same answer, as text, between the question and the plan. */
@@ -2350,7 +2350,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .sa-why-h { margin: 40px 0 10px; font: 700 1.5rem/1.1 var(--font-display); text-transform: uppercase; }
 .sa-catches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .sa-catches li {
-  padding: 16px 20px; background: var(--panel-low); border-left: 3px solid var(--accent);
+  padding: 16px 20px; --box-bg: var(--panel-low);
   font: 700 1.3rem/1.15 var(--font-display); text-transform: uppercase;
 }
 .sa-pull { max-width: 40em; margin: 26px 0 0; font-size: 1.2rem; line-height: 1.55; color: var(--fg); }
@@ -3249,7 +3249,7 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 .ms-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ms-steps3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ms-steps3 strong, .ms-three strong { color: var(--fg); font-weight: 500; }
-.ms-result { justify-self: center; width: 100%; max-width: 360px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 18px 20px; }
+.ms-result { justify-self: center; width: 100%; max-width: 360px; --box-bg: var(--panel); padding: 18px 20px; }
 .ms-res-name { font: 700 1.3rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .03em; }
 .ms-res-meta, .ms-res-ver { color: var(--muted); font-size: .9rem; margin-top: 4px; }
 .ms-res-who { margin-top: 12px; font-weight: 500; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -3322,3 +3322,21 @@ h3 .sn-tag, .gl-t .sn-tag, .cmp-table tbody th strong .sn-tag, .sc-title .sn-tag
 /* At 900px and wider the coach is two columns and about 1,090px tall: show all of it. Narrower, it scrolls inside the frame. */
 @media (min-width: 900px) { .mt-demo iframe { height: 1100px; } }
 .mt-hint { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* Callout boxes: a thin even border with the top-left and bottom-right corners cut, like .open-note.
+   Each box sets its own fill in --box-bg. */
+.panel.tall .bt-callout,
+.carousel figcaption p.why,
+.cmp-callout,
+.bb-tech .bb-summary,
+.sn-callout,
+.sa-ask,
+.sa-callout,
+.sa-plan-ask,
+.sa-catches li,
+.ms-result {
+  --cut: 12px; --cut-line: linear-gradient(to bottom right, transparent calc(50% - .7px), var(--line-strong) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px));
+  border: 1px solid var(--line-strong);
+  background: var(--cut-line) top left / var(--cut) var(--cut) no-repeat border-box, var(--cut-line) bottom right / var(--cut) var(--cut) no-repeat border-box, var(--box-bg);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
