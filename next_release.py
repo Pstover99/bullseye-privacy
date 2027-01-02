@@ -76,15 +76,15 @@ RETAKE = {
 # Copies of live pages: live output -> (date copied, hash of the live source when copied).
 # The copy is _next/<name of the live source>.
 COPIES = {
-    "index.html": ("January 2, 2027", "b7edc193914b"),
+    "index.html": ("January 2, 2027", "80504f1fcc87"),
     "features/index.html": ("January 2, 2027", "228c0406557a"),
-    "sagitta/index.html": ("January 2, 2027", "e3263440c983"),
+    "sagitta/index.html": ("January 2, 2027", "4ba4d3dc9810"),
     "wind-corridor/index.html": ("January 1, 2027", "b81b76fdb30e"),
     "sensors/index.html": ("January 1, 2027", "eecc9d4ef9a8"),
     "chrono/index.html": ("January 1, 2027", "1ec347cd2180"),
     "bullet-library/index.html": ("January 2, 2027", "9e0e60e40df8"),
     "auto-logging/index.html": ("January 1, 2027", "3adaf9c9943b"),
-    "matches/index.html": ("January 2, 2027", "d0bb3c1fcecf"),
+    "matches/index.html": ("January 2, 2027", "6928af3943e3"),
     "moving-target/index.html": ("January 1, 2027", "effc0cf606ab"),
     "live-wind/index.html": ("January 1, 2027", "c3370daea614"),
     "load-development/index.html": ("January 1, 2027", "8368ad9de8fd"),
