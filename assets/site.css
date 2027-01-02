@@ -1575,9 +1575,13 @@ section.hero--photo h1,
 section.hero--photo p.lead { text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
 section.hero--photo p.lead { color: #DDE3D8; }
 /* The open-platform note above the hero's label, linking to Open vs. Closed. */
+/* Cut top-left and bottom-right corners, like the app's boxes; the gradients carry the border along each cut. */
 .open-note {
+  --cut: 12px; --cut-line: linear-gradient(to bottom right, transparent calc(50% - .7px), var(--line-strong) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px));
   display: inline-block; margin: 0 0 18px; padding: 8px 14px; font-size: 0.95rem; line-height: 1.4;
-  color: #DDE3D8; background: rgba(16, 19, 17, .72); border: 1px solid var(--line-strong);
+  color: #DDE3D8; border: 1px solid var(--line-strong);
+  background: var(--cut-line) top left / var(--cut) var(--cut) no-repeat border-box, var(--cut-line) bottom right / var(--cut) var(--cut) no-repeat border-box, rgba(16, 19, 17, .72);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
 }
 .open-note a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 .open-note a:hover { color: var(--fg); }
